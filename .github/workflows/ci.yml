@@ -54,7 +54,7 @@ jobs:
         run: flake8 app/ tests/ eval/
 
   # ─────────────────────────────────────────────────────────────────
-  # Stage 2 — Unit Tests (80% coverage threshold)
+  # Stage 2 — Unit Tests (90% coverage threshold)
   # ─────────────────────────────────────────────────────────────────
   test:
     name: Unit Tests
@@ -87,7 +87,7 @@ jobs:
             --cov=app \
             --cov-report=term-missing \
             --cov-report=xml:coverage.xml \
-            --cov-fail-under=80 \
+            --cov-fail-under=90 \
             -v
 
       - name: Upload coverage report
