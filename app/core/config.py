@@ -51,3 +51,11 @@ LLM_CACHE_SECONDS = int(os.getenv("LLM_CACHE_SECONDS", "1800"))
 # Abuse limits on /chat and /chat/stream, per signed-in user (or per IP when anonymous).
 CHAT_RATE_PER_MINUTE = int(os.getenv("CHAT_RATE_PER_MINUTE", "20"))
 CHAT_TURNS_PER_DAY = int(os.getenv("CHAT_TURNS_PER_DAY", "150"))
+
+# Seconds to sleep between each word-chunk token event in /chat/stream. Set to 0 in tests.
+TOKEN_STREAM_DELAY = float(os.getenv("TOKEN_STREAM_DELAY", "0.015"))
+
+# Comma-separated allowed CORS origins. Default "*" keeps dev permissive; set a specific list
+# in production (e.g. "https://multi-agent-chatbot-58ur.onrender.com").
+_cors_raw = os.getenv("CORS_ALLOWED_ORIGINS", "")
+CORS_ALLOWED_ORIGINS: list = [o.strip() for o in _cors_raw.split(",") if o.strip()] or ["*"]
