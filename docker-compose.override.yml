@@ -1,0 +1,15 @@
+# Local override for macOS + Colima (VZ driver).
+# The Colima VM cannot bind-mount paths under ~/Desktop, so the monitoring
+# stack (loki, promtail, prometheus, grafana) is excluded from the default
+# "up" target by assigning it to a "monitoring" profile.
+# Run with:  docker compose up -d db mock-carrier-api
+# Or all:    docker compose --profile monitoring up -d  (needs ~/Desktop access)
+services:
+  loki:
+    profiles: [monitoring]
+  promtail:
+    profiles: [monitoring]
+  prometheus:
+    profiles: [monitoring]
+  grafana:
+    profiles: [monitoring]
