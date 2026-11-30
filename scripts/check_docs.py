@@ -24,7 +24,7 @@ FAILURES: list[str] = []
 # Check source code and core docs only; plan docs, eval outputs, and cassettes may
 # contain the name as historical context or recorded LLM responses.
 _STALE_BRAND_SKIP = (
-    "docs/plans/",
+    "docs/internal/",
     "docs/history/",
     "eval/baseline_runs/",
     "eval/cassettes/",
@@ -68,8 +68,8 @@ _LINK_RE = re.compile(r"\[.*?\]\(([^)]+)\)")
 
 
 _LINK_SKIP_DIRS = (".git", "venv", "node_modules", "__pycache__")
-# Plan docs may reference files that don't exist yet (future work).
-_LINK_SKIP_FILES = ("docs/plans/",)
+# Internal docs may reference files that don't exist yet (future work).
+_LINK_SKIP_FILES = ("docs/internal/",)
 
 
 def check_markdown_links() -> None:

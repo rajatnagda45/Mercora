@@ -23,7 +23,7 @@
 - A broken merge reaches users within minutes, so the PR's CI is the real gate.
 - The first turn after an idle spell takes about 2 s longer while Neon wakes, and none fail.
 - A second always-on service would exceed the free hours.
-- The live checks are repeatable: the Neon suspend test and the judge path (`docs/plans/phase-5-ship-and-showcase.md`, Results).
+- The live checks are repeatable: the Neon suspend test and the judge path (`docs/internal/plans/phase-5-ship-and-showcase.md`, Results).
 
 ## Alternatives considered
 - **Render's own "wait for CI" option:** not checked on the free plan; the PR rule covers it.
