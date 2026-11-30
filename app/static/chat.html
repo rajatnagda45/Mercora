@@ -614,10 +614,10 @@
             noBtn.addEventListener('click', () => answer(false, 'No, keep it'));
         }
 
-        // Sends a turn to /chat/stream and shows each step ("Searching products…") through onStep.
-        // Resolves to { ok, status, data } with data shaped like /chat's reply. Falls back to /chat only
-        // when streaming never started, so a turn is never sent twice.
-        async function postChat(body, headers, onStep) {
+        // Sends a turn to /chat/stream. Calls onStep(label) for progress labels and
+        // onToken(text) for each streamed word chunk. Resolves to { ok, status, data }.
+        // Falls back to /chat only when streaming never started, so a turn is never sent twice.
+        async function postChat(body, headers, onStep, onToken) {
             let started = false;
             try {
                 const res = await fetch('/chat/stream', { method: 'POST', headers, body: JSON.stringify(body) });
@@ -640,6 +640,7 @@
                             if (!name || !raw) continue;
                             const data = JSON.parse(raw);
                             if (name === 'step') onStep(data.label);
+                            else if (name === 'token') onToken(data.text);
                             else if (name === 'reply') return { ok: true, status: 200, data };
                             else if (name === 'error') return { ok: false, status: 500, data };
                         }
@@ -777,14 +778,75 @@
                 if (token && !isGuest) headers['Authorization'] = `Bearer ${token}`;
                 if (sessionId) headers['X-Session-ID'] = sessionId;
 
-                const response = await postChat({ message, ...(extra || {}) }, headers, (label) => showStep(typingBubble, label));
+                // streamRow and streamText track the in-progress token-streaming bubble.
+                let streamRow = null;
+                let streamText = null;
+
+                const response = await postChat(
+                    { message, ...(extra || {}) },
+                    headers,
+                    (label) => showStep(typingBubble, label),
+                    (tokenText) => {
+                        if (!streamRow) {
+                            typingRow.remove();
+                            streamRow = document.createElement('div');
+                            streamRow.className = 'msg-row bot-row';
+                            const av = document.createElement('div');
+                            av.className = 'bot-avatar';
+                            av.textContent = '🤖';
+                            const col = document.createElement('div');
+                            col.className = 'msg-col';
+                            streamText = document.createElement('div');
+                            streamText.className = 'msg-bubble assistant';
+                            col.appendChild(streamText);
+                            streamRow.appendChild(av);
+                            streamRow.appendChild(col);
+                            chatContainer.appendChild(streamRow);
+                        }
+                        streamText.textContent += tokenText;
+                        chatContainer.scrollTop = chatContainer.scrollHeight;
+                    }
+                );
                 const data = response.data;
-                typingRow.remove();
+                if (!streamRow) typingRow.remove();
 
                 if (response.ok) {
                     sessionId = data.session_id;
                     localStorage.setItem('chat_session_id', sessionId);
-                    const msgRow = addMessage(data.response, 'assistant', data.run_id || null, data.orders || null);
+                    let msgRow;
+                    if (streamRow) {
+                        // Tokens already rendered; finalise with cards, chips and feedback bar.
+                        msgRow = streamRow;
+                        if (data.run_id) {
+                            const bar = document.createElement('div');
+                            bar.className = 'feedback-bar';
+                            const upBtn = document.createElement('button');
+                            upBtn.className = 'feedback-btn';
+                            upBtn.title = 'Helpful';
+                            upBtn.textContent = '👍';
+                            const downBtn = document.createElement('button');
+                            downBtn.className = 'feedback-btn';
+                            downBtn.title = 'Not helpful';
+                            downBtn.textContent = '👎';
+                            [upBtn, downBtn].forEach((btn, i) => {
+                                btn.addEventListener('click', async () => {
+                                    const score = i === 0 ? 1 : -1;
+                                    upBtn.classList.toggle('active-up', score === 1);
+                                    downBtn.classList.toggle('active-down', score === -1);
+                                    await fetch('/api/feedback', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json', ...(token && !isGuest ? { 'Authorization': `Bearer ${token}` } : {}) },
+                                        body: JSON.stringify({ run_id: data.run_id, score })
+                                    });
+                                });
+                            });
+                            bar.appendChild(upBtn);
+                            bar.appendChild(downBtn);
+                            msgRow.querySelector('.msg-col').appendChild(bar);
+                        }
+                    } else {
+                        msgRow = addMessage(data.response, 'assistant', data.run_id || null, data.orders || null);
+                    }
                     if (data.action && data.action.type === 'confirm_cancel') {
                         addConfirmButtons(msgRow);
                     } else {
