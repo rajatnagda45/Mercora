@@ -3,136 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercora - Sign in</title>
+    <title>Mercora — Sign in</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --brand:      #5b5fed;
+            --brand-dark: #4448d6;
+            --surface:    #ffffff;
+            --bg:         #f4f5f9;
+            --border:     #e4e6ed;
+            --text:       #1a1d23;
+            --text-2:     #6b7280;
+            --text-3:     #9ca3af;
         }
-        
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
             min-height: 100vh;
             display: flex;
-            align-items: center;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* ── Left panel ── */
+        .panel-left {
+            flex: 1;
+            background: linear-gradient(145deg, #4f46e5 0%, #7c3aed 100%);
+            display: flex;
+            flex-direction: column;
             justify-content: center;
+            padding: 3rem 3.5rem;
+            position: relative;
+            overflow: hidden;
         }
-        
-        .container {
-            background: white;
-            padding: 3rem;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
+
+        /* decorative circles */
+        .panel-left::before,
+        .panel-left::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
         }
-        
-        h1 {
-            font-size: 2rem;
-            color: #333;
-            margin-bottom: 0.5rem;
+        .panel-left::before { width: 400px; height: 400px; top: -120px; right: -100px; }
+        .panel-left::after  { width: 300px; height: 300px; bottom: -80px; left: -60px; }
+
+        .brand-mark {
+            display: inline-flex; align-items: center; gap: 10px;
+            margin-bottom: 3rem; position: relative; z-index: 1;
         }
-        
-        p {
-            color: #666;
-            margin-bottom: 2rem;
+        .brand-icon {
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,0.2);
         }
-        
-        .google-btn {
-            display: inline-flex;
-            align-items: center;
+        .brand-name { font-size: 22px; font-weight: 700; color: white; letter-spacing: -0.02em; }
+
+        .hero-headline {
+            font-size: 36px; font-weight: 800;
+            color: white; line-height: 1.2;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.2rem;
+            position: relative; z-index: 1;
+        }
+        .hero-sub {
+            font-size: 16px; color: rgba(255,255,255,0.75);
+            line-height: 1.65; max-width: 380px;
+            margin-bottom: 2.5rem;
+            position: relative; z-index: 1;
+        }
+
+        .feature-list { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+        .feature-item { display: flex; align-items: flex-start; gap: 12px; }
+        .feature-icon {
+            width: 32px; height: 32px; flex-shrink: 0;
+            background: rgba(255,255,255,0.12);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .feature-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5; padding-top: 6px; }
+        .feature-text strong { color: white; font-weight: 600; }
+
+        /* ── Right panel ── */
+        .panel-right {
+            width: 420px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
-            background: white;
-            border: 2px solid #ddd;
-            padding: 12px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            color: #333;
-            font-size: 16px;
-            font-weight: 500;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 3rem 3rem;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
         }
-        
-        .google-btn:hover {
-            background: #f8f9fa;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-            transform: translateY(-2px);
+
+        .sign-in-heading {
+            font-size: 22px; font-weight: 700;
+            color: var(--text); margin-bottom: 6px;
         }
-        
-        .google-icon {
-            width: 20px;
-            height: 20px;
-            margin-right: 12px;
+        .sign-in-sub {
+            font-size: 14px; color: var(--text-2);
+            margin-bottom: 2rem; line-height: 1.5;
         }
-        
-        .token-section {
-            margin-top: 2rem;
-            display: none;
-        }
-        
-        .token-box {
-            background: #f8f9fa;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            word-break: break-all;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            color: #333;
-        }
-        
-        .copy-btn {
-            margin-top: 1rem;
-            background: #667eea;
+
+        /* Demo button */
+        .demo-btn {
+            width: 100%;
+            background: var(--brand);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 15px; font-weight: 600;
             cursor: pointer;
-            font-size: 14px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: background 0.15s, transform 0.1s;
+            margin-bottom: 8px;
         }
-        
-        .copy-btn:hover {
-            background: #5568d3;
+        .demo-btn:hover:not(:disabled) { background: var(--brand-dark); transform: translateY(-1px); }
+        .demo-btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+        .demo-note {
+            font-size: 12.5px; color: var(--text-3);
+            text-align: center; margin-bottom: 20px;
         }
-        
-        .user-info {
-            margin-top: 1rem;
-            padding: 1rem;
-            background: #e8f4f8;
+
+        .error-msg {
+            font-size: 13px; color: #dc2626;
+            min-height: 18px; text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 20px;
+        }
+        .divider::before, .divider::after {
+            content: ''; flex: 1; height: 1px; background: var(--border);
+        }
+        .divider span { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+
+        /* Google button */
+        .google-btn {
+            width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 20px;
+            font-size: 14px; font-weight: 500; color: var(--text);
+            text-decoration: none; cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+        }
+        .google-btn:hover {
+            background: var(--bg);
+            border-color: #c0c0c0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .google-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* Post-auth token section */
+        .token-section { display: none; margin-top: 1.5rem; }
+        .token-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
             border-radius: 8px;
-            text-align: left;
+            padding: 10px 12px;
+            word-break: break-all;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 11px; color: var(--text-2);
+            margin: 8px 0;
         }
-        
-        .user-info strong {
-            color: #333;
+        .copy-btn {
+            background: var(--brand); color: white;
+            border: none; border-radius: 8px;
+            padding: 8px 16px; font-size: 13px; cursor: pointer;
         }
-        .demo-btn {
-            width: 100%; padding: 14px; margin-top: 0.5rem; background: #4f46e5; color: white;
-            border: none; border-radius: 10px; font-size: 17px; font-weight: 600; cursor: pointer;
+        .copy-btn:hover { background: var(--brand-dark); }
+        .user-info-box {
+            padding: 12px; background: #f0fdf4;
+            border: 1px solid #bbf7d0; border-radius: 8px;
+            font-size: 13px; color: #15803d;
         }
-        .demo-btn:hover { background: #4338ca; }
-        .demo-btn:disabled { opacity: 0.6; cursor: wait; }
-        .demo-note { font-size: 13px; color: #6b7280; margin-top: 0.5rem; }
-        .demo-error { font-size: 13px; color: #dc2626; min-height: 1em; }
+
+        .footer-links {
+            margin-top: 2.5rem;
+            font-size: 12px; color: var(--text-3);
+            text-align: center;
+        }
+        .footer-links a { color: var(--text-2); text-decoration: none; }
+        .footer-links a:hover { color: var(--brand); }
+
+        /* ── Responsive ── */
+        @media (max-width: 800px) {
+            .panel-left { display: none; }
+            .panel-right {
+                width: 100%; border-left: none;
+                padding: 2.5rem 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Mercora</h1>
-        <p>Electronics and home appliances, with an AI shopping assistant: find products, track orders, get support.</p>
 
-        <button class="demo-btn" id="demoBtn" onclick="startDemo()">🛍️ Try as a demo shopper</button>
-        <p class="demo-note">No sign-up. You get your own pretend account with 5 orders to track, report or cancel.</p>
-        <p class="demo-error" id="demoError"></p>
+    <!-- Left: brand / marketing panel -->
+    <div class="panel-left">
+        <div class="brand-mark">
+            <div class="brand-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+            </div>
+            <span class="brand-name">Mercora</span>
+        </div>
 
-        <div style="margin: 1.5rem 0; color: #999; font-size: 14px;">─── or ───</div>
-        
+        <h1 class="hero-headline">Your AI shopping<br>assistant</h1>
+        <p class="hero-sub">Find the right product, track your orders, and get support — all through natural conversation.</p>
+
+        <div class="feature-list">
+            <div class="feature-item">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-text"><strong>Semantic search</strong> — "something to keep my room warm under ₹2000" finds the right product even without exact keywords</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🧠</div>
+                <div class="feature-text"><strong>Multi-turn memory</strong> — "what about the first one, does it come with a warranty?" works because the assistant remembers what it showed you</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-text"><strong>Safe by design</strong> — order cancellations require your explicit confirmation; guardrails are in code, not prompts</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: sign-in panel -->
+    <div class="panel-right">
+        <h2 class="sign-in-heading">Get started</h2>
+        <p class="sign-in-sub">No sign-up required. Try a demo account to see all features instantly.</p>
+
+        <button class="demo-btn" id="demoBtn" onclick="startDemo()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Try as a demo shopper
+        </button>
+        <p class="demo-note">Instant access — your own pretend account with 5 orders to explore.</p>
+        <p class="error-msg" id="demoError"></p>
+
+        <div class="divider"><span>or sign in with</span></div>
+
         <a href="/auth/login" class="google-btn">
             <svg class="google-icon" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -140,88 +264,76 @@
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
             </svg>
-            Sign in with Google
+            Continue with Google
         </a>
 
+        <!-- shown only after OAuth callback -->
         <div class="token-section" id="tokenSection">
-            <div class="user-info" id="userInfo"></div>
-            <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Your Access Token:</strong></p>
+            <div class="user-info-box" id="userInfo"></div>
+            <p style="font-size:13px;color:var(--text-2);margin:12px 0 4px"><strong>Access token</strong></p>
             <div class="token-box" id="tokenBox"></div>
-            <button class="copy-btn" onclick="copyToken()">📋 Copy Token</button>
-            <p style="margin-top: 1rem; font-size: 14px; color: #666;">
-                Use this token in the <strong>Authorization</strong> header:<br>
-                <code style="background: #f0f0f0; padding: 4px 8px; border-radius: 4px;">Bearer &lt;your-token&gt;</code>
-            </p>
+            <button class="copy-btn" onclick="copyToken()">Copy token</button>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/rajatnagda45/Mercora" target="_blank" rel="noopener">GitHub</a>
+            &nbsp;·&nbsp;
+            <a href="/static/chat.html">Skip to chat</a>
         </div>
     </div>
-    
+
     <script>
-    // Check if already logged in
-    const token = localStorage.getItem('access_token');
+        const token = localStorage.getItem('access_token');
 
-    if (token) {
-        try {
-            const payload = JSON.parse(atob(token.split('.')[1]));
-            const now = Math.floor(Date.now() / 1000);
-
-            if (payload.exp > now) {
-                window.location.href = '/static/chat.html';
-            } else {
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                if (payload.exp > Math.floor(Date.now() / 1000)) {
+                    window.location.href = '/static/chat.html';
+                } else {
+                    localStorage.removeItem('access_token');
+                }
+            } catch (e) {
                 localStorage.removeItem('access_token');
             }
-        } catch (e) {
-            localStorage.removeItem('access_token');
         }
-    }
 
-    function displayToken(token) {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-
-        document.getElementById('userInfo').innerHTML = `
-            <strong>Logged in as:</strong><br>
-            ${payload.name}<br>
-            <small>${payload.email}</small>
-        `;
-
-        document.getElementById('tokenBox').textContent = token;
-        document.getElementById('tokenSection').style.display = 'block';
-
-        setTimeout(() => {
-            window.location.href = '/static/chat.html';
-        }, 3000);
-    }
-
-    function copyToken() {
-        const token = document.getElementById('tokenBox').textContent;
-        navigator.clipboard.writeText(token);
-
-        const btn = document.querySelector('.copy-btn');
-        btn.textContent = '✓ Copied!';
-        setTimeout(() => {
-            btn.textContent = '📋 Copy Token';
-        }, 2000);
-    }
-
-    async function startDemo() {
-        const btn = document.getElementById('demoBtn');
-        const error = document.getElementById('demoError');
-        btn.disabled = true;
-        btn.textContent = 'Setting up your demo account…';
-        error.textContent = '';
-        try {
-            const res = await fetch('/auth/demo-shopper', { method: 'POST' });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.detail || 'Could not start the demo');
-            localStorage.setItem('access_token', data.access_token);
-            localStorage.setItem('demo_orders', JSON.stringify(data.orders || []));
-            localStorage.removeItem('chat_session_id');
-            window.location.href = '/static/chat.html';
-        } catch (e) {
-            error.textContent = e.message;
-            btn.disabled = false;
-            btn.textContent = '🛍️ Try as a demo shopper';
+        function displayToken(tok) {
+            const payload = JSON.parse(atob(tok.split('.')[1]));
+            document.getElementById('userInfo').textContent = `Signed in as ${payload.name} (${payload.email})`;
+            document.getElementById('tokenBox').textContent = tok;
+            document.getElementById('tokenSection').style.display = 'block';
+            setTimeout(() => window.location.href = '/static/chat.html', 3000);
         }
-    }
-</script>
+
+        function copyToken() {
+            navigator.clipboard.writeText(document.getElementById('tokenBox').textContent);
+            const btn = document.querySelector('.copy-btn');
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = orig, 2000);
+        }
+
+        async function startDemo() {
+            const btn = document.getElementById('demoBtn');
+            const err = document.getElementById('demoError');
+            btn.disabled = true;
+            btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Setting up your account…`;
+            err.textContent = '';
+            try {
+                const res = await fetch('/auth/demo-shopper', { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Could not start demo');
+                localStorage.setItem('access_token', data.access_token);
+                localStorage.setItem('demo_orders', JSON.stringify(data.orders || []));
+                localStorage.removeItem('chat_session_id');
+                window.location.href = '/static/chat.html';
+            } catch (e) {
+                err.textContent = e.message;
+                btn.disabled = false;
+                btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Try as a demo shopper`;
+            }
+        }
+    </script>
 </body>
 </html>
