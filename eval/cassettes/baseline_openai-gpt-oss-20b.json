@@ -271,6 +271,28 @@
    "risk": "none"
   }
  },
+ "0abcc237d1712041d9d6bc08cf121618": {
+  "agent": "product",
+  "message": "User request: \"show me all electronics\"\n\nProducts:\n1. Acer 100 cm (40 inches) P Series Full HD Android Smart LED T | ₹18999 | 4.3★ | Acer\n2. APC Back-UPS BX600C-IN 600VA / 360W, 230V, UPS System, an I",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 666,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
  "0b1d21bb16b5843698fe3336cf92c3c9": {
   "agent": "product",
   "message": "User request: \"table\"\n\nProducts:\n1. SupCares Laptop Stand 7 Height Adjustable, Aluminium, Ventil | ₹499 | 4.5★ | SupCares\n2. STRIFF Laptop Stand Adjustable Laptop Computer Stand Multi-A | ₹299 | 4.2★ ",
@@ -280,6 +302,28 @@
   "value": {
    "exact": [],
    "same_kind": [
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "0c69228180db713827b7ff05be9e4592": {
+  "agent": "product",
+  "message": "User request: \"something to keep me warm this winter\"\n\nProducts:\n1. Room Heater Warmer Wall-Outlet 400 Watts Electric Handy Room | ₹799 | 4.3★ | N/A\n2. Melbon VM-905 2000-Watt Room Heater (ISI Certifi",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 644,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
     7,
     8,
     9,
@@ -1261,6 +1305,31 @@
    "risk": "none"
   }
  },
+ "3150c292daef343339863d2d06ca7165": {
+  "agent": "product",
+  "message": "User request: \"gaming ones under 2000\"\n\nProducts:\n1. Logitech G102 USB Light Sync Gaming Mouse with Customizable  | ₹1495 | 4.5★ | Logitech\n2. Logitech G402 Hyperion Fury USB Wired Gaming Mouse, 4,000",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 646,
+  "value": {
+   "exact": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ },
  "31684fdd99e873eaece402ca78e84a06": {
   "agent": "router",
   "message": "Their orders: not signed in.\nMessage: best rated air fryer",
@@ -1577,6 +1646,22 @@
    "min_rating": null,
    "not_carried": null,
    "product": "smartwatch"
+  }
+ },
+ "3b3a6f9e0e9aab10f878217f67e978fe": {
+  "agent": "product",
+  "message": "User request: \"calculator\"\n\nProducts:\n1. Casio FX-991ES Plus-2nd Edition Scientific Calculator, Black | ₹1295 | 4.5★ | Casio\n2. Casio MJ-12D 150 Steps Check and Correct Desktop Calculator | ₹440 | 4.5",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 609,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4
+   ]
   }
  },
  "3c83591b47138ad4adfe7836cce4c486": {
@@ -2557,6 +2642,21 @@
    ]
   }
  },
+ "60015375d7e35992e939c58008fee70a": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: something to keep me warm this winter\nAssistant: Here's what I found:\n\n1. **Melbon VM-905 2000W Room Heater** — Melbon\n   ₹998 · 4.6/5\n\n2. **100",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1186,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "602323ffb81682370e5c3f9c57c6eb2f": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: show me headphones\nAssistant: These don't match everything you asked for, but they're the closest options we have:\n\n1. **Redgear Cosmo 7.1 Wired",
@@ -3479,6 +3579,24 @@
    ]
   }
  },
+ "7f5eff9855f17982b96ec416950574cb": {
+  "agent": "product",
+  "message": "User request: \"show me laptop bags\"\n\nProducts:\n1. Gizga Essentials Laptop Bag Sleeve Case Cover Pouch with Han | ₹269 | 4.1★ | Gizga\n2. AirCase Protective Laptop Bag Sleeve fits Upto 14.1\" Laptop/ | ₹",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 605,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ },
  "7f6bf05d3c6902700430195eb540bd1a": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: I need a wireless mouse\nAssistant: These don't match everything you asked for, but they're the closest options we have:\n\n1. **Amazon Basics Wire",
@@ -3722,6 +3840,28 @@
    "risk": "none"
   }
  },
+ "88a92b251b021a6bb6256e30229d3db8": {
+  "agent": "product",
+  "message": "User request: \"under 6000\"\n\nProducts:\n1. Instant Pot Air Fryer, Vortex 2QT, Touch Control Panel, 360° | ₹4995 | 4.8★ | Instant Pot\n2. Pigeon Healthifry Digital Air Fryer, 360° High Speed Air Cir | ₹35",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 664,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
  "88e7c5a9a13030fab605756e65c6431b": {
   "agent": "product",
   "message": "User request: \"bajaj smartwatches\"\n\nProducts:\n1. Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth Ca | ₹2199 | 4.2★ | Fire-Boltt\n2. Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth C",
@@ -3775,6 +3915,19 @@
    "risk": "none"
   }
  },
+ "8b4f76d34a9b402115cd208d7f07e2bf": {
+  "agent": "product",
+  "message": "User request: \"amazon fire tv stick\"\n\nProducts:\n1. Realme Smart TV Stick 4K | ₹4699 | 4.5★ | realme\n2. Electvision Remote Control Compatible with Amazon Fire tv St | ₹1299 | 3.6★ | Electvision\n3. Remo",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 627,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1
+   ]
+  }
+ },
  "8d2f087b0a695a0f63048a18e5e58798": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: hi\nAssistant: Hi! I can help you find products, check an order, or sort out a problem with one. What do you need?\nUser: bose speakers\nAssistant:",
@@ -3787,6 +3940,28 @@
    "order_id": null,
    "reply": null,
    "risk": "none"
+  }
+ },
+ "8d86d9c1a13f25908dd6a4703cc024df": {
+  "agent": "product",
+  "message": "User request: \"geyser under 5000\"\n\nProducts:\n1. Havells Instanio 1-Litre 3KW Instant Water Heater (Geyser),  | ₹2599 | 4.4★ | Havells\n2. Havells Instanio 3-Litre 4.5KW Instant Water Heater (Geyser) | ",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 687,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
   }
  },
  "8d8d713bf80a6602b7ced3ad119236bf": {
@@ -4234,6 +4409,17 @@
    "order_id": null,
    "reply": null,
    "risk": "none"
+  }
+ },
+ "9c2712c5d7d4d74b5900346916d0d343": {
+  "agent": "product",
+  "message": "User request: \"usb hub with ethernet\"\n\nProducts:\n1. Portronics MPORT 31 4 Ports USB Hub (USB A to 4 USB-A Ports  | ₹499 | 4.3★ | Portronics\n2. Portronics MPORT 31C 4-in-1 USB Hub (Type C to 4 USB-A Po",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 690,
+  "value": {
+   "exact": [],
+   "same_kind": []
   }
  },
  "9c27d3f47d1115c8d4cddad10b47146e": {

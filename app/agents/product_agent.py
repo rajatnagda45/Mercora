@@ -24,6 +24,22 @@ logger = get_logger("app.agents.product_agent")
 CATALOG_BLURB = catalog_blurb()
 
 
+def _title_key(p: dict) -> str:
+    """Normalized title for deduplication — same normalization the eval runner uses."""
+    return re.sub(r"[^a-z0-9]+", " ", (p.get("title") or p.get("name") or "").lower()).strip()
+
+
+def _dedup_by_title(products: list) -> list:
+    seen: set = set()
+    out = []
+    for p in products:
+        k = _title_key(p)
+        if k not in seen:
+            seen.add(k)
+            out.append(p)
+    return out
+
+
 class ProductSearch(BaseModel):
     """What this message changes in the shopper's search filters. Code merges it into the previous ones."""
 
@@ -429,7 +445,9 @@ def rank_products(state: ProductState) -> dict:
         return {"ranked_products": []}
     if config.PRODUCT_RANKER == "off":  # the search order as it is (evals measure retrieval this way)
         prefs = state.get("preferences") or {}
-        return {"ranked_products": [{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates[:5]]}
+        return {
+            "ranked_products": _dedup_by_title([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[:5]
+        }
     listing = "\n".join(
         f"{i}. {p['name'][:60]} | ₹{p['price']} | {p['rating']}★ | {p.get('brand') or 'N/A'}"
         for i, p in enumerate(candidates, 1)
@@ -448,11 +466,15 @@ def rank_products(state: ProductState) -> dict:
 
     prefs = state.get("preferences") or {}
     exact = [i for i in ranking.exact if i in ranking.same_kind or not ranking.same_kind]
-    picked, seen = [], set()
+    picked, seen, seen_titles = [], set(), set()
     for tier, indices in ((0, exact), (1, ranking.same_kind)):
         for i in indices:
             if 1 <= i <= len(candidates) and i not in seen:
+                tk = _title_key(candidates[i - 1])
+                if tk in seen_titles:
+                    continue
                 seen.add(i)
+                seen_titles.add(tk)
                 picked.append({**candidates[i - 1], "llm_tier": tier, "score": score(candidates[i - 1], prefs)})
     picked.sort(key=lambda p: (p["llm_tier"], -p["score"]))
     if not picked and state.get("relaxed_filters"):
@@ -460,7 +482,7 @@ def rank_products(state: ProductState) -> dict:
         # type are what the shopper asked for, minus a spec ("usb hub with ethernet" -> usb hubs).
         wanted = search_filters(prefs)["product_type"]
         same_type = [p for p in candidates if wanted and p.get("type") == wanted]
-        picked = [{**p, "llm_tier": 1, "score": score(p, prefs)} for p in same_type]
+        picked = _dedup_by_title([{**p, "llm_tier": 1, "score": score(p, prefs)} for p in same_type])
     return {"ranked_products": picked[:5]}
 
 
@@ -484,7 +506,7 @@ def order_by_score(state: ProductState) -> dict:
     result already is what they asked for; order them by rating, budget fit and feature match."""
     prefs = state.get("preferences") or {}
     scored = [{**p, "llm_tier": 0, "score": score(p, prefs)} for p in (state.get("search_results") or [])[:10]]
-    return {"ranked_products": sorted(scored, key=lambda p: -p["score"])[:5]}
+    return {"ranked_products": _dedup_by_title(sorted(scored, key=lambda p: -p["score"]))[:5]}
 
 
 def route_after_search(state: ProductState) -> Literal["rank", "score"]:
