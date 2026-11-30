@@ -34,11 +34,12 @@ Open http://localhost:8000 and press **Try as a demo shopper**.
 | Method | Path | What it does |
 |---|---|---|
 | `POST` | `/chat` | One chat turn. `"confirm": true/false` answers a paused question (the cancel Yes/No), and `"remove_filter"` removes a filter chip. |
-| `POST` | `/chat/stream` | The same turn as server-sent events: `step` labels while the graph runs, then one `reply` event with the `/chat` body. |
+| `POST` | `/chat/stream` | The same turn as server-sent events: `step` labels while the graph runs, `token` events stream reply text word by word, then one `reply` event with the full `/chat` body. |
+| `POST` | `/api/feedback` | Store thumbs up/down for a turn (`run_id`, `score`). Stored in Postgres; forwarded to LangSmith when configured. Always returns 200 (ADR 0023). |
 | `POST` | `/auth/demo-shopper` | A fresh demo shopper with five orders of their own (5 per IP per hour). |
 | `GET` | `/auth/login`, `/auth/callback` | Google sign-in (optional). |
 | `GET` | `/messages/{session_id}` | Conversation history. |
-| `GET` | `/health`, `/metrics` | Health check, Prometheus metrics. |
+| `GET` | `/health`, `/ready`, `/metrics` | Health check, readiness probe (checks DB + LLM models), Prometheus metrics. |
 | `GET` | `/carrier/tracking/{id}` | Mock carrier API (demo tracking data). |
 
 A session continues with the `X-Session-ID` header or `session_id` in the body. Sessions expire after `SESSION_EXPIRY_MINUTES` of inactivity (HTTP 410).

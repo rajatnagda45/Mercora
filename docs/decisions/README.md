@@ -25,6 +25,10 @@ One file per decision that would be costly to reverse, or easy to undo by accide
 | [0019](0019-main-is-live.md) | `main` is the live site: change it through a PR; every pool checks its connections | Accepted, implemented |
 | [0020](0020-replies-claim-only-what-code-checked.md) | A reply claims only what code checked, and the evals check the claims | Accepted, implemented |
 | [0021](0021-replies-claim-only-what-code-did.md) | A reply claims only what code did; the page draws from data; session ids answer to their owner | Accepted, implemented (Phase 6, PR A) |
+| [0022](0022-token-streaming-architecture.md) | Token streaming via SSE: 4-word chunks before the final reply event | Accepted, implemented |
+| [0023](0023-db-backed-feedback.md) | DB-backed feedback, resilient LangSmith forwarding | Accepted, implemented |
+| [0024](0024-security-headers-middleware.md) | Security headers middleware on every response | Accepted, implemented |
+| [0025](0025-cors-and-startup-validation.md) | CORS config via env var + startup env-var validation | Accepted, implemented |
 
 ## Template
 ```markdown
