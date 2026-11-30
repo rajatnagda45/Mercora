@@ -74,3 +74,14 @@ chat_limited_total = Counter(
     "Chat turns refused by a rate limit or daily turn budget",
     ["limit"],
 )
+
+tool_calls_total = Counter(
+    "tool_calls_total",
+    "Product-QA tool invocations by tool name",
+    ["tool_name"],
+)
+
+input_sanitized_total = Counter(
+    "input_sanitized_total",
+    "User messages that were modified by the sanitizer (truncated or stripped)",
+)

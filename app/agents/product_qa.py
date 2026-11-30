@@ -19,6 +19,7 @@ from langgraph.prebuilt import InjectedState, ToolNode
 
 from app.core.llm import call_llm
 from app.core.logger import get_logger, get_request_id
+from app.core.metrics import tool_calls_total
 from app.core.prompt_loader import load_prompt
 from app.db.database import SessionLocal
 from app.models.product import Brand, Product
@@ -113,7 +114,15 @@ def qa_think(state: QAState) -> dict:
     else:  # enough lookups: answer from what's already there
         reply = AIMessage(content=call_llm("product", "answer_question", messages) or "")
     calls = [c.get("name") for c in (reply.tool_calls or [])]
-    logger.info(f"request_id={get_request_id()} | product_qa | round={rounds} | tool_calls={calls}")
+    args_list = [c.get("args", {}) for c in (reply.tool_calls or [])]
+    for name in calls:
+        tool_calls_total.labels(tool_name=name).inc()
+    if calls:
+        logger.info(
+            f"request_id={get_request_id()} | TOOL_CALL_AUDIT" f" | round={rounds} | tools={calls} | args={args_list}"
+        )
+    else:
+        logger.info(f"request_id={get_request_id()} | product_qa | round={rounds} | tool_calls={calls}")
     return {"messages": [*new, reply], "rounds": rounds + (1 if calls else 0)}
 
 
