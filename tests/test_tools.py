@@ -57,6 +57,47 @@ class TestOrderTools:
         assert len(result) == 1
         assert result[0]["order_id"] == "ORD-2001"
 
+    def test_cancel_order_returns_true_and_commits_when_processing(self):
+        mock_order = MagicMock()
+        mock_order.status = "processing"
+        mock_db = MagicMock()
+        mock_db.query.return_value.filter.return_value.first.return_value = mock_order
+
+        with patch("app.tools.order_tools.SessionLocal", return_value=mock_db):
+            from app.tools.order_tools import cancel_order_in_db
+
+            result = cancel_order_in_db("ORD-2001", "test-user")
+
+        assert result is True
+        assert mock_order.status == "cancelled"
+        mock_db.commit.assert_called_once()
+        mock_db.close.assert_called_once()
+
+    def test_cancel_order_returns_false_when_not_found_or_not_processing(self):
+        mock_db = MagicMock()
+        mock_db.query.return_value.filter.return_value.first.return_value = None
+
+        with patch("app.tools.order_tools.SessionLocal", return_value=mock_db):
+            from app.tools.order_tools import cancel_order_in_db
+
+            result = cancel_order_in_db("ORD-9999", "test-user")
+
+        assert result is False
+        mock_db.commit.assert_not_called()
+        mock_db.close.assert_called_once()
+
+    def test_cancel_order_always_closes_db_on_exception(self):
+        mock_db = MagicMock()
+        mock_db.query.side_effect = Exception("db error")
+
+        with patch("app.tools.order_tools.SessionLocal", return_value=mock_db):
+            from app.tools.order_tools import cancel_order_in_db
+
+            with pytest.raises(Exception, match="db error"):
+                cancel_order_in_db("ORD-2001", "test-user")
+
+        mock_db.close.assert_called_once()
+
 
 class TestSupportTools:
 
