@@ -49,6 +49,17 @@
    ]
   }
  },
+ "0a2677f2f95af5d0707041e0aa7e02d1": {
+  "agent": "product",
+  "message": "User request: \"does that one actually have active noise cancellation?\"\n\nProducts:\n1. Redgear Cosmo 7,1 Usb Gaming Wired Over Ear Headphones With  | ₹1990 | 4.3★ | Redgear\n2. Noise Agile 2 Buzz Bluetoo",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 583,
+  "value": {
+   "exact": [],
+   "same_kind": []
+  }
+ },
  "0ab8bac9854c3d72d629834605354e2d": {
   "agent": "product",
   "message": "Listed products:\n1. Redgear Cosmo 7.1 Wired Over Ear Gaming Headphones — ₹1990\n\nQuestion: tell me more about it",
@@ -367,6 +378,27 @@
    "product": "laptop"
   }
  },
+ "483e7eb1e17e51c8a23d0d58b17d9653": {
+  "agent": "product",
+  "message": "User request: \"smartwatch under 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. boAt Xtend Smartwatch with Alexa Built-in, 1.69” HD Disp",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 651,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
  "49b516b1e44afcfbd922893dd276e702": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -668,6 +700,26 @@
    "risk": "none"
   }
  },
+ "7be2e63f402daa24bf8cd86f5e5b5227": {
+  "agent": "product",
+  "message": "User request: \"smartwatch\"\n\nProducts:\n1. Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth Ca | ₹2199 | 4.2★ | Fire-Boltt\n2. Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwat | ₹399",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 586,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  }
+ },
  "7bfa6fcc44a998b95b7bedd84cdee5f1": {
   "agent": "router",
   "message": "Their orders: not signed in.\nMessage: where is my order ORD-68597",
@@ -753,6 +805,40 @@
    "order_id": "ORD-12345",
    "reply": null,
    "risk": "none"
+  }
+ },
+ "88a8a9cdf0a0de0439cda7094021cce0": {
+  "agent": "product",
+  "message": "User request: \"any over-ear ones instead of earbuds?\"\n\nProducts:\n1. Redgear Cosmo 7,1 Usb Gaming Wired Over Ear Headphones With  | ₹1990 | 4.3★ | Redgear\n2. Silicone Rubber Earbuds Tips, Eartips, Earp",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 583,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1
+   ]
+  }
+ },
+ "89affbf8876fd71028e669d69e001e2a": {
+  "agent": "product",
+  "message": "User request: \"mujhe 1500 ke andar achhe earphones chahiye\"\n\nProducts:\n1. boAt BassHeads 900 On-Ear Wired Headphones with Mic (White) | ₹849 | 4.2★ | boAt\n2. boAt BassHeads 122 Wired Earphones with He",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 618,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   }
  },
  "8ea1066e8457889022a4a3fe181ec079": {
@@ -999,6 +1085,25 @@
    "min_rating": null,
    "not_carried": null,
    "product": "headphones"
+  }
+ },
+ "c4d0ccc4f575e3397b41f4c69c3c5505": {
+  "agent": "product",
+  "message": "User request: \"these are all the same watch. show different brands, up to 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. Newly Launched",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 595,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
   }
  },
  "c5b728d62f10458d1896f599da3b9bc8": {

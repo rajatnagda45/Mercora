@@ -443,14 +443,18 @@ def rank_products(state: ProductState) -> dict:
     candidates = (state.get("search_results") or [])[:10]
     if not candidates:
         return {"ranked_products": []}
+    prefs = state.get("preferences") or {}
     if config.PRODUCT_RANKER == "off":  # the search order as it is (evals measure retrieval this way)
-        prefs = state.get("preferences") or {}
         return {
             "ranked_products": _dedup_by_title([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[:5]
         }
+    deduped = _dedup_by_title(candidates)
+    if len(deduped) == 1:
+        # Skip the ranker when there's only one distinct product — it can only confirm it.
+        return {"ranked_products": [{**deduped[0], "llm_tier": 0, "score": score(deduped[0], prefs)}]}
     listing = "\n".join(
         f"{i}. {p['name'][:60]} | ₹{p['price']} | {p['rating']}★ | {p.get('brand') or 'N/A'}"
-        for i, p in enumerate(candidates, 1)
+        for i, p in enumerate(deduped, 1)
     )
     ranking = call_llm(
         "product",
@@ -462,27 +466,22 @@ def rank_products(state: ProductState) -> dict:
         schema=Ranking,
     )
     if ranking is None:  # no usable answer: keep the search order, flagged as inexact
-        ranking = Ranking(same_kind=list(range(1, min(5, len(candidates)) + 1)))
+        ranking = Ranking(same_kind=list(range(1, min(5, len(deduped)) + 1)))
 
-    prefs = state.get("preferences") or {}
     exact = [i for i in ranking.exact if i in ranking.same_kind or not ranking.same_kind]
-    picked, seen, seen_titles = [], set(), set()
+    picked, seen = [], set()
     for tier, indices in ((0, exact), (1, ranking.same_kind)):
         for i in indices:
-            if 1 <= i <= len(candidates) and i not in seen:
-                tk = _title_key(candidates[i - 1])
-                if tk in seen_titles:
-                    continue
+            if 1 <= i <= len(deduped) and i not in seen:
                 seen.add(i)
-                seen_titles.add(tk)
-                picked.append({**candidates[i - 1], "llm_tier": tier, "score": score(candidates[i - 1], prefs)})
+                picked.append({**deduped[i - 1], "llm_tier": tier, "score": score(deduped[i - 1], prefs)})
     picked.sort(key=lambda p: (p["llm_tier"], -p["score"]))
     if not picked and state.get("relaxed_filters"):
         # The loop already widened the filters and says so in the reply; products of the requested
         # type are what the shopper asked for, minus a spec ("usb hub with ethernet" -> usb hubs).
         wanted = search_filters(prefs)["product_type"]
-        same_type = [p for p in candidates if wanted and p.get("type") == wanted]
-        picked = _dedup_by_title([{**p, "llm_tier": 1, "score": score(p, prefs)} for p in same_type])
+        same_type = [p for p in deduped if wanted and p.get("type") == wanted]
+        picked = [{**p, "llm_tier": 1, "score": score(p, prefs)} for p in same_type]
     return {"ranked_products": picked[:5]}
 
 

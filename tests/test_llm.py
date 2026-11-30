@@ -58,3 +58,47 @@ def test_missing_usage_metadata_is_tolerated():
     fake.invoke.return_value = msg
     with patch.object(llm_module, "llm", fake):
         assert llm_module.call_llm("order", "reply", ["msg"]) == "ok"
+
+
+class TestCallCounter:
+    def test_counter_records_calls(self):
+        fake = MagicMock()
+        fake.invoke.return_value = _message("hi")
+        counter = llm_module.reset_call_counter()
+        with patch.object(llm_module, "llm", fake):
+            llm_module.call_llm("router", "classify", ["msg"])
+            llm_module.call_llm("product", "extract", ["msg"])
+        assert counter == ["router.classify", "product.extract"]
+
+    def test_counter_is_empty_before_first_call(self):
+        counter = llm_module.reset_call_counter()
+        assert counter == []
+
+    def test_no_counter_set_does_not_crash(self):
+        llm_module._llm_calls_this_request.set(None)
+        fake = MagicMock()
+        fake.invoke.return_value = _message("hi")
+        with patch.object(llm_module, "llm", fake):
+            llm_module.call_llm("router", "classify", ["msg"])
+
+
+class TestJitterRetry:
+    def test_minute_quota_429_retries_before_fallback(self):
+        from groq import RateLimitError as GroqRateLimit
+
+        exc = GroqRateLimit.__new__(GroqRateLimit)
+        exc.args = ("rate limited per minute",)
+        exc.response = MagicMock()
+        exc.response.headers = {"retry-after": "1"}
+        exc.body = {}
+
+        good = MagicMock()
+        good.invoke.return_value = _message("ok")
+        # First call raises 429 (minute quota), second succeeds.
+        fake = MagicMock()
+        fake.invoke.side_effect = [exc, _message("ok")]
+
+        with patch.object(llm_module, "llm", fake), patch.object(llm_module, "_jitter_sleep"):
+            result = llm_module.call_llm("router", "classify", ["msg"])
+        assert result == "ok"
+        assert fake.invoke.call_count == 2  # retried once

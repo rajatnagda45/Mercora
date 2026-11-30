@@ -282,6 +282,27 @@
    ]
   }
  },
+ "483e7eb1e17e51c8a23d0d58b17d9653": {
+  "agent": "product",
+  "message": "User request: \"smartwatch under 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. boAt Xtend Smartwatch with Alexa Built-in, 1.69” HD Disp",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 651,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
  "4a5ca9c2e97bbe0be0d75e98b593d65f": {
   "agent": "product",
   "message": "User request: \"now show me mixer grinders\"\n\nProducts:\n1. Bosch Pro 1000W Mixer Grinder MGM8842MIN - Black | ₹6999 | 4.4★ | Bosch\n2. Sujata Dynamix DX Mixer Grinder, 900W, 3 Jars (White) | ₹6120 | 4.6★",

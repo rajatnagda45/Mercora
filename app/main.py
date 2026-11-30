@@ -30,7 +30,7 @@ from app.schemas.chat import ChatRequest, SessionMessagesResponse, ChatResponse
 from app.core.logger import get_logger, set_request_id, get_request_id
 from app.core.config import SESSION_EXPIRY_MINUTES
 from app.core import limits
-from app.core.llm import ModelsUnavailable
+from app.core.llm import ModelsUnavailable, reset_call_counter
 from app.core.redact import install_trace_anonymizer
 from app.core.jwt_utils import verify_access_token
 
@@ -344,6 +344,36 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/ready")
+def ready():
+    """Kubernetes / load-balancer readiness probe: DB reachable and at least one LLM model available."""
+    from sqlalchemy import text as sa_text
+    from app.core.llm import _chain
+
+    checks: dict = {}
+    db = SessionLocal()
+    try:
+        db.execute(sa_text("SELECT 1"))
+        checks["db"] = "ok"
+    except Exception as exc:
+        checks["db"] = f"error: {type(exc).__name__}"
+    finally:
+        db.close()
+
+    try:
+        chain = _chain()
+        checks["llm_models_ready"] = len(chain)
+    except Exception as exc:
+        checks["llm_models_ready"] = f"error: {type(exc).__name__}"
+
+    all_ok = checks["db"] == "ok" and isinstance(checks["llm_models_ready"], int)
+    if not all_ok:
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse(status_code=503, content={"status": "not ready", **checks})
+    return {"status": "ready", **checks}
+
+
 def check_resume(session: Session, user_id: str, thread: dict) -> Optional[str]:
     """A Yes/No answer resumes the paused graph only for the signed-in owner of the conversation, and
     only while a question is actually waiting. Returns the reason to refuse, or None."""
@@ -382,6 +412,7 @@ def _observe(turn: Turn, outcome: str) -> None:
 
 def start_turn(db, request_obj: Request, chat_request: ChatRequest, x_session_id: Optional[str]) -> Turn:
     """Shared by /chat and /chat/stream: user, session, the stored user message and the graph input."""
+    reset_call_counter()
     user_id = get_current_user_id(request_obj)
     logger.info(f"request_id={get_request_id()} | user_id={user_id} | message={chat_request.message}")
     get_or_create_user(db, user_id)
@@ -427,7 +458,13 @@ def finish_turn(db, turn: Turn, chat_request: ChatRequest, graph_result: dict, r
     paused = graph_result.get("__interrupt__") or []
     action = paused[0].value if paused else None
     text = (action or {}).get("question") or graph_result.get("final_response") or "Something went wrong."
-    logger.info(f"request_id={get_request_id()} | Graph completed | final_response_preview={text[:80]}")
+    from app.core.llm import _llm_calls_this_request
+
+    llm_calls = _llm_calls_this_request.get(None) or []
+    logger.info(
+        f"request_id={get_request_id()} | Graph completed | final_response_preview={text[:80]}"
+        f" | llm_calls={len(llm_calls)} | calls={llm_calls}"
+    )
     if run_id:  # per-turn feedback scores to LangSmith, fire-and-forget
         threading.Thread(target=_submit_turn_feedback, args=(run_id, chat_request.message, text), daemon=True).start()
     _store_reply(db, turn.session, text, run_id)
@@ -556,17 +593,24 @@ def chat_stream(
         db.close()
         raise
 
+    _KEEPALIVE_INTERVAL = 15.0  # seconds between SSE keep-alive comments
+
     def events():
         try:
             if turn.refusal:
                 yield _event("reply", _refused(db, turn).model_dump())
                 return
             last = None
+            last_ka = time.monotonic()
             # collect_runs() keeps its collector in a context variable, and Starlette steps this
             # generator from worker threads with different contexts: pass the collector directly.
             collector = RunCollectorCallbackHandler()
             config = {**turn.config, "callbacks": [collector]}
             for _, chunk in router_graph.stream(turn.graph_input, config=config, stream_mode="tasks", subgraphs=True):
+                now = time.monotonic()
+                if now - last_ka >= _KEEPALIVE_INTERVAL:
+                    yield ": keep-alive\n\n"
+                    last_ka = now
                 label = STEP_LABELS.get(chunk.get("name")) if "input" in chunk else None  # a task starting
                 if label and label != last:
                     last = label
