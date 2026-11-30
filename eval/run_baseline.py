@@ -311,6 +311,14 @@ def load_app():
 
     router_rec = GraphRecorder(app_main.router_graph)
     app_main.router_graph = router_rec
+    # After the A1 module split, the chat router holds its own reference — patch it too
+    try:
+        import app.routers.chat as _chat_mod
+
+        if hasattr(_chat_mod, "router_graph"):
+            _chat_mod.router_graph = router_rec
+    except ImportError:
+        pass
     reroute_rec = None
     if hasattr(app_main, "order_agent_graph"):
         reroute_rec = GraphRecorder(app_main.order_agent_graph)
