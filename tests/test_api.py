@@ -36,7 +36,9 @@ class TestReadyEndpoint:
 
         session = MagicMock()
         session.execute.side_effect = OperationalError("connect", {}, Exception("refused"))
-        with patch.object(main_module, "SessionLocal", return_value=session):
+        import app.routers.health as health_module
+
+        with patch.object(health_module, "SessionLocal", return_value=session):
             response = client.get("/ready")
         assert response.status_code == 503
 
@@ -52,7 +54,7 @@ class TestChatEndpoint:
         """Chat works with anonymous user"""
         mock_result = {"final_response": "How can I help you?"}
 
-        with patch("app.main.router_graph.invoke", return_value=mock_result):
+        with patch("app.routers.chat.router_graph.invoke", return_value=mock_result):
             response = client.post(
                 "/chat",
                 json={"message": "Hello"},
@@ -64,7 +66,7 @@ class TestChatEndpoint:
         """Chat response includes session_id"""
         mock_result = {"final_response": "Hello!"}
 
-        with patch("app.main.router_graph.invoke", return_value=mock_result):
+        with patch("app.routers.chat.router_graph.invoke", return_value=mock_result):
             response = client.post(
                 "/chat",
                 json={"message": "Hello"},
@@ -75,7 +77,7 @@ class TestChatEndpoint:
         """Chat works with X-User-ID header"""
         mock_result = {"final_response": "How can I help?"}
 
-        with patch("app.main.router_graph.invoke", return_value=mock_result):
+        with patch("app.routers.chat.router_graph.invoke", return_value=mock_result):
             response = client.post("/chat", json={"message": "Hello"}, headers={"x-user-id": "demo-user-1"})
         assert response.status_code == 200
         assert response.json()["user_id"] == "demo-user-1"
@@ -106,8 +108,8 @@ class TestTokenStreaming:
         mock_state.interrupts = []
 
         with (
-            patch("app.main.router_graph.stream", return_value=iter([])),
-            patch("app.main.router_graph.get_state", return_value=mock_state),
+            patch("app.routers.chat.router_graph.stream", return_value=iter([])),
+            patch("app.routers.chat.router_graph.get_state", return_value=mock_state),
         ):
             resp = client.post(
                 "/chat/stream",
@@ -139,8 +141,8 @@ class TestTokenStreaming:
         mock_state.interrupts = [mock_interrupt]
 
         with (
-            patch("app.main.router_graph.stream", return_value=iter([])),
-            patch("app.main.router_graph.get_state", return_value=mock_state),
+            patch("app.routers.chat.router_graph.stream", return_value=iter([])),
+            patch("app.routers.chat.router_graph.get_state", return_value=mock_state),
         ):
             resp = client.post(
                 "/chat/stream",
@@ -158,7 +160,7 @@ class TestFeedbackEndpoint:
     """Feedback is stored in DB and always returns 200 (no 503 without LangSmith)."""
 
     def test_feedback_returns_200_without_langsmith(self, client):
-        with patch("app.main._get_langsmith_client", return_value=None):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=None):
             resp = client.post(
                 "/api/feedback",
                 json={"run_id": "test-run-123", "score": 1},
@@ -170,7 +172,7 @@ class TestFeedbackEndpoint:
     def test_feedback_stored_in_db(self, client, test_db):
         from app.models.feedback import UserFeedback
 
-        with patch("app.main._get_langsmith_client", return_value=None):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=None):
             client.post(
                 "/api/feedback",
                 json={"run_id": "db-store-run-456", "score": -1},
@@ -182,7 +184,7 @@ class TestFeedbackEndpoint:
 
     def test_feedback_forwards_to_langsmith_when_configured(self, client):
         mock_client = MagicMock()
-        with patch("app.main._get_langsmith_client", return_value=mock_client):
+        with patch("app.routers.messages._get_langsmith_client", return_value=mock_client):
             client.post(
                 "/api/feedback",
                 json={"run_id": "ls-fwd-run-789", "score": 1},

@@ -187,7 +187,7 @@ class TestLimits:
 class TestChatEndpoint:
     def test_busy_reply_instead_of_an_error_page(self, client):
         busy = turns("/chat", "busy")
-        with patch("app.main.router_graph") as graph:
+        with patch("app.routers.chat.router_graph") as graph:
             graph.invoke.side_effect = llm_module.ModelsUnavailable("all down")
             r = client.post("/chat", json={"message": "tv under 30000"})
         assert r.status_code == 200
@@ -200,7 +200,7 @@ class TestChatEndpoint:
     def test_rate_limited_reply(self, client, monkeypatch):
         monkeypatch.setattr(config, "CHAT_RATE_PER_MINUTE", 1)
         limited = turns("/chat", "limited")
-        with patch("app.main.router_graph") as graph:
+        with patch("app.routers.chat.router_graph") as graph:
             graph.invoke.return_value = {"final_response": "ok"}
             first = client.post("/chat", json={"message": "hi"})
             second = client.post("/chat", json={"message": "hi again"})
@@ -213,7 +213,7 @@ class TestChatEndpoint:
 class TestIdentity:
     def test_x_user_id_is_ignored_unless_enabled(self, client, monkeypatch):
         monkeypatch.setenv("ALLOW_X_USER_ID", "false")
-        with patch("app.main.router_graph") as graph:
+        with patch("app.routers.chat.router_graph") as graph:
             graph.invoke.return_value = {"final_response": "ok"}
             r = client.post("/chat", json={"message": "where is my order"}, headers={"X-User-ID": "demo-user-2"})
         assert r.headers["X-User-ID"].startswith("anon-")  # treated as an anonymous caller

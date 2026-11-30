@@ -84,11 +84,11 @@ class TestResumeEndpoint:
         cancel.assert_not_called()
 
     def test_confirm_on_someone_elses_conversation_is_refused(self, client):
-        with patch("app.main.router_graph.invoke", return_value={"final_response": "Hello!"}):
+        with patch("app.routers.chat.router_graph.invoke", return_value={"final_response": "Hello!"}):
             session_id = client.post("/chat", json={"message": "hi"}, headers={"x-user-id": "demo-user-1"}).json()[
                 "session_id"
             ]
-        with patch("app.main.router_graph.invoke") as invoke:
+        with patch("app.routers.chat.router_graph.invoke") as invoke:
             r = client.post(
                 "/chat",
                 json={"message": "Yes", "confirm": True, "session_id": session_id},
@@ -98,7 +98,7 @@ class TestResumeEndpoint:
         assert r.status_code == 403 and "another account" in r.json()["detail"]
 
     def test_anonymous_confirm_is_refused(self, client):
-        with patch("app.main.router_graph.invoke") as invoke:
+        with patch("app.routers.chat.router_graph.invoke") as invoke:
             r = client.post("/chat", json={"message": "Yes", "confirm": True})
         invoke.assert_not_called()
         assert "sign in" in r.json()["response"]

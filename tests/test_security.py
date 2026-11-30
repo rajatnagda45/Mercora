@@ -21,7 +21,7 @@ class TestSecurityHeaders:
             assert resp.headers.get(header) == expected, f"missing or wrong {header}"
 
     def test_chat_response_has_security_headers(self, client):
-        with patch("app.main.router_graph.invoke", return_value={"final_response": "Hi"}):
+        with patch("app.routers.chat.router_graph.invoke", return_value={"final_response": "Hi"}):
             resp = client.post("/chat", json={"message": "hello"})
         for header, expected in REQUIRED_SECURITY_HEADERS.items():
             assert resp.headers.get(header) == expected, f"missing or wrong {header}"

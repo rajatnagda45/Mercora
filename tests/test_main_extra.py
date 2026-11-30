@@ -240,7 +240,7 @@ class TestChatEndpoint:
     def test_chat_returns_response_with_session_id(self):
         mock_result = {"final_response": "Here are some headphones."}
 
-        with patch("app.main.router_graph") as mock_graph:
+        with patch("app.routers.chat.router_graph") as mock_graph:
             mock_graph.invoke.return_value = mock_result
             response = client.post(
                 "/chat",
@@ -257,7 +257,7 @@ class TestChatEndpoint:
     def test_chat_reuses_session_across_turns(self):
         mock_result = {"final_response": "Order found."}
 
-        with patch("app.main.router_graph") as mock_graph:
+        with patch("app.routers.chat.router_graph") as mock_graph:
             mock_graph.invoke.return_value = mock_result
             resp1 = client.post(
                 "/chat",
@@ -276,7 +276,7 @@ class TestChatEndpoint:
         assert resp2.json()["session_id"] == session_id
 
     def test_chat_returns_500_on_agent_error(self):
-        with patch("app.main.router_graph") as mock_graph:
+        with patch("app.routers.chat.router_graph") as mock_graph:
             mock_graph.invoke.side_effect = RuntimeError("Agent crashed")
             response = client.post(
                 "/chat",
@@ -289,7 +289,7 @@ class TestChatEndpoint:
     def test_expired_session_returns_410(self):
         # Create a session then expire it via the DB
         mock_result = {"final_response": "Hello."}
-        with patch("app.main.router_graph") as mock_graph:
+        with patch("app.routers.chat.router_graph") as mock_graph:
             mock_graph.invoke.return_value = mock_result
             resp = client.post(
                 "/chat",
@@ -311,7 +311,7 @@ class TestChatEndpoint:
         finally:
             db.close()
 
-        with patch("app.main.router_graph") as mock_graph:
+        with patch("app.routers.chat.router_graph") as mock_graph:
             mock_graph.invoke.return_value = mock_result
             response = client.post(
                 "/chat",
@@ -329,7 +329,7 @@ class TestMessagesEndpoint:
     def test_messages_returns_history(self):
         # Create a chat first so the session and messages exist
         mock_result = {"final_response": "Product shown."}
-        with patch("app.main.router_graph") as mock_graph:
+        with patch("app.routers.chat.router_graph") as mock_graph:
             mock_graph.invoke.return_value = mock_result
             resp = client.post(
                 "/chat",
@@ -367,9 +367,9 @@ class TestRootEndpoint:
 
 class TestGetLangsmithClient:
     def setup_method(self):
-        import app.main as m
+        import app.core.langsmith as ls
 
-        m._LANGSMITH_CLIENT = None  # reset singleton before each test
+        ls._LANGSMITH_CLIENT = None  # reset singleton before each test
 
     def test_returns_client_when_key_set(self):
         mock_client = MagicMock()
@@ -380,9 +380,9 @@ class TestGetLangsmithClient:
 
     def test_returns_none_when_no_key(self):
         with patch.dict("os.environ", {}, clear=True):
-            import app.main as m
+            import app.core.langsmith as ls
 
-            m._LANGSMITH_CLIENT = None
+            ls._LANGSMITH_CLIENT = None
             # Remove both key vars from env
             with patch("os.getenv", return_value=None):
                 result = _get_langsmith_client()
@@ -390,9 +390,9 @@ class TestGetLangsmithClient:
 
     def test_singleton_not_reinitialised(self):
         existing = MagicMock()
-        import app.main as m
+        import app.core.langsmith as ls
 
-        m._LANGSMITH_CLIENT = existing
+        ls._LANGSMITH_CLIENT = existing
         result = _get_langsmith_client()
         assert result is existing
 
@@ -406,13 +406,13 @@ class TestSubmitTurnFeedback:
 
     def test_calls_create_feedback_three_times(self):
         mock_client = self._mock_client()
-        with patch("app.main._get_langsmith_client", return_value=mock_client):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=mock_client):
             _submit_turn_feedback("run-id-001", "show headphones", "Here are three headphones you might like.")
         assert mock_client.create_feedback.call_count == 3
 
     def test_quality_zero_for_short_response(self):
         mock_client = self._mock_client()
-        with patch("app.main._get_langsmith_client", return_value=mock_client):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=mock_client):
             _submit_turn_feedback("run-id-002", "hi", "Ok")
         calls = {c.kwargs["key"]: c.kwargs["score"] for c in mock_client.create_feedback.call_args_list}
         assert calls["response_quality"] == 0.0
@@ -420,7 +420,7 @@ class TestSubmitTurnFeedback:
     def test_relevance_penalised_for_fallback_response(self):
         mock_client = self._mock_client()
         fallback = "I didn't quite understand your request. Are you looking for a product?"
-        with patch("app.main._get_langsmith_client", return_value=mock_client):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=mock_client):
             _submit_turn_feedback("run-id-003", "xyz", fallback)
         calls = {c.kwargs["key"]: c.kwargs["score"] for c in mock_client.create_feedback.call_args_list}
         assert calls["relevance"] == 0.5
@@ -428,17 +428,17 @@ class TestSubmitTurnFeedback:
     def test_conciseness_decays_for_long_response(self):
         mock_client = self._mock_client()
         long_text = "word " * 700  # ~3500 chars
-        with patch("app.main._get_langsmith_client", return_value=mock_client):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=mock_client):
             _submit_turn_feedback("run-id-004", "q", long_text)
         calls = {c.kwargs["key"]: c.kwargs["score"] for c in mock_client.create_feedback.call_args_list}
         assert calls["conciseness"] == 0.0
 
     def test_no_error_when_client_is_none(self):
-        with patch("app.main._get_langsmith_client", return_value=None):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=None):
             _submit_turn_feedback("run-id-005", "hi", "response")  # must not raise
 
     def test_no_error_when_run_id_is_empty(self):
         mock_client = self._mock_client()
-        with patch("app.main._get_langsmith_client", return_value=mock_client):
+        with patch("app.core.langsmith._get_langsmith_client", return_value=mock_client):
             _submit_turn_feedback("", "hi", "response")  # must not raise
         mock_client.create_feedback.assert_not_called()
