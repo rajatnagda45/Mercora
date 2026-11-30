@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: multiagent-app
+    static_configs:
+      - targets:
+          - app:8000
+    metrics_path: /metrics
+
+  # The 20-user load test's own app container (eval/loadtest/run.sh); down when no test is running.
+  - job_name: multiagent-loadtest
+    static_configs:
+      - targets:
+          - multiagent-loadtest:8000
+    metrics_path: /metrics
