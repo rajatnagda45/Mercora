@@ -1,4 +1,19 @@
 {
+ "00612158c975b3ca89455184f3b485d1": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: hi\nAssistant: Hi! I'm the Mercora assistant. I can help you find products, check an order, or sort out a problem with one. What do you need?\nMes",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1130,
+  "value": {
+   "about_shown": false,
+   "intent": "unclear",
+   "issue": null,
+   "order_id": null,
+   "reply": "Hi! I can help you find products, check an order, or sort out a problem with one. What do you need?",
+   "risk": "none"
+  }
+ },
  "0074ba0752e32ebc9416b906baec51c0": {
   "agent": "product",
   "message": "So far: {} | Message: chair",
@@ -1989,6 +2004,21 @@
     9,
     10
    ]
+  }
+ },
+ "462348bff37db0b4013d5117b25962cf": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: hi\nAssistant: Hi! I'm the Mercora assistant. I can help you find products, check an order, or sort out a problem with one. What do you need?\nUse",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1257,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "46f9945f39c765e677fccaa91d1ca770": {
@@ -5902,6 +5932,21 @@
    ]
   }
  },
+ "cdc1236e8c432e727802e35a459714d4": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: hi\nAssistant: Hi! I'm the Mercora assistant. I can help you find products, check an order, or sort out a problem with one. What do you need?\nUse",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1184,
+  "value": {
+   "about_shown": false,
+   "intent": "unclear",
+   "issue": null,
+   "order_id": null,
+   "reply": "Hi! I can help you find products, check an order, or sort out a problem with one. What do you need?",
+   "risk": "none"
+  }
+ },
  "cdc9c7e81ecd6c5ae17c621e716d2d2f": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: telly\nAssistant: These don't match everything you asked for, but they're the closest options we have:\n\n1. **Samsung 43\" Crystal 4K Smart LED TV*",
@@ -6365,6 +6410,21 @@
    "min_rating": null,
    "not_carried": null,
    "product": "mixer grinder"
+  }
+ },
+ "dfe86a4d721828eb700b4180b688901e": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: show me headphones\nAssistant: Here's what I found:\n\n1. **Redgear Cosmo 7.1 Wired Over Ear Gaming Headphones** — Redgear\n   ₹1,990 · 4.3/5\n\n2. **",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1228,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "e05dde0ca82eb209f1765129857b012e": {
