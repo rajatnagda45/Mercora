@@ -21,7 +21,6 @@ from app.models.product import Brand, Product, ProductType
 from app.tools.product_tools import _fix_image_url, product_dict, search_products
 from scripts import enrich_catalog as ec
 
-
 # ── fixtures ─────────────────────────────────────────────────────────────────
 
 PRODUCTS = [
@@ -163,7 +162,9 @@ class TestBrandFallback:
         assert result["brand"] == "Xiaomi"
 
     def test_product_dict_brand_none_does_not_use_raw(self):
-        p = Product(product_id="X3", name="Time Office USB Cable", title="Time Office USB", brand="Time", price=199, rating=3.5)
+        p = Product(
+            product_id="X3", name="Time Office USB Cable", title="Time Office USB", brand="Time", price=199, rating=3.5
+        )
         result = product_dict(p, type_name="cable", brand_name=None)
         assert result["brand"] is None
 
@@ -173,13 +174,9 @@ class TestBrandFallback:
 
 class TestImageUrl:
     WEBP_URL = (
-        "https://m.media-amazon.com/images/W/WEBP_402378-T1/images/I/"
-        "51qCVJjUDDL._SX300_SY300_QL70_FMwebp_.jpg"
+        "https://m.media-amazon.com/images/W/WEBP_402378-T1/images/I/" "51qCVJjUDDL._SX300_SY300_QL70_FMwebp_.jpg"
     )
-    CANONICAL = (
-        "https://m.media-amazon.com/images/I/"
-        "51qCVJjUDDL._SX300_SY300_QL70_FMwebp_.jpg"
-    )
+    CANONICAL = "https://m.media-amazon.com/images/I/" "51qCVJjUDDL._SX300_SY300_QL70_FMwebp_.jpg"
 
     def test_webp_proxy_url_is_rewritten(self):
         assert _fix_image_url(self.WEBP_URL) == self.CANONICAL
