@@ -7,6 +7,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 os.environ.setdefault("ALLOW_X_USER_ID", "true")  # tests name the caller with X-User-ID
+os.environ.setdefault("TOKEN_STREAM_DELAY", "0")  # no sleep in unit tests
 
 from app.db.database import Base  # noqa: E402
 from app.main import app  # noqa: E402

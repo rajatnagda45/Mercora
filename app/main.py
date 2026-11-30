@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from fastapi.responses import RedirectResponse, StreamingResponse
 
 from fastapi import FastAPI, HTTPException, Header, Request, Response
+from starlette.middleware.base import BaseHTTPMiddleware
 from pydantic import BaseModel
 from sqlalchemy.exc import OperationalError
 from fastapi.middleware.cors import CORSMiddleware
@@ -30,7 +31,7 @@ from app.agents.router import new_turn, router_graph
 from app.schemas.chat import ChatRequest, SessionMessagesResponse, ChatResponse
 from app.core.logger import get_logger, set_request_id, get_request_id
 from app.core.config import SESSION_EXPIRY_MINUTES
-from app.core import limits
+from app.core import limits, config
 from app.core.llm import ModelsUnavailable, reset_call_counter
 from app.core.sanitize import sanitize_user_input
 from app.core.redact import install_trace_anonymizer
@@ -138,9 +139,20 @@ def _warm_search() -> None:
             logger.warning(f"hybrid search warm-up failed: {type(exc).__name__}")
 
 
+_REQUIRED_ENV = {
+    "GROQ_API_KEY": "LLM calls will fail without it",
+    "DATABASE_URL": "DB calls will fail without it; SQLite is used in tests",
+    "JWT_SECRET_KEY": "sessions reset on every restart when this is not set",
+}
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Application startup")
+    for var, reason in _REQUIRED_ENV.items():
+        val = os.getenv(var, "")
+        if not val or val.startswith("ci-"):
+            logger.warning(f"STARTUP | env var {var!r} missing or test-only ({reason})")
     threading.Thread(target=_warm_search, daemon=True).start()
     yield
     logger.info("Application shutdown")
@@ -160,14 +172,33 @@ app.mount("/carrier", carrier_app)
 # Session middleware (required for OAuth)
 app.add_middleware(SessionMiddleware, secret_key=os.getenv("JWT_SECRET_KEY", secrets.token_urlsafe(32)))
 
-# CORS middleware
+# CORS middleware — origins from CORS_ALLOWED_ORIGINS env var ("*" by default for dev)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=config.CORS_ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Session-ID", "X-User-ID"],
 )
+
+# Security headers on every response
+_SECURITY_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "X-XSS-Protection": "1; mode=block",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
+
+
+class _SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        response = await call_next(request)
+        for name, value in _SECURITY_HEADERS.items():
+            response.headers.setdefault(name, value)
+        return response
+
+
+app.add_middleware(_SecurityHeadersMiddleware)
 
 
 # Include auth router
@@ -608,8 +639,10 @@ def chat_stream(
             # collect_runs() keeps its collector in a context variable, and Starlette steps this
             # generator from worker threads with different contexts: pass the collector directly.
             collector = RunCollectorCallbackHandler()
-            config = {**turn.config, "callbacks": [collector]}
-            for _, chunk in router_graph.stream(turn.graph_input, config=config, stream_mode="tasks", subgraphs=True):
+            run_config = {**turn.config, "callbacks": [collector]}
+            for _, chunk in router_graph.stream(
+                turn.graph_input, config=run_config, stream_mode="tasks", subgraphs=True
+            ):
                 now = time.monotonic()
                 if now - last_ka >= _KEEPALIVE_INTERVAL:
                     yield ": keep-alive\n\n"
@@ -626,7 +659,6 @@ def chat_stream(
             # Skip for confirm_cancel (awaiting user input) and very short replies.
             reply_text = response.response or ""
             _TOKEN_CHUNK = 4  # words per token event
-            _TOKEN_SLEEP = float(os.getenv("TOKEN_STREAM_DELAY", "0.015"))
             if not response.action and len(reply_text) > 15:
                 words = reply_text.split()
                 for i in range(0, len(words), _TOKEN_CHUNK):
@@ -634,8 +666,8 @@ def chat_stream(
                     if i + _TOKEN_CHUNK < len(words):
                         chunk += " "
                     yield _event("token", {"text": chunk})
-                    if _TOKEN_SLEEP:
-                        time.sleep(_TOKEN_SLEEP)
+                    if config.TOKEN_STREAM_DELAY:
+                        time.sleep(config.TOKEN_STREAM_DELAY)
             yield _event("reply", response.model_dump())
         except ModelsUnavailable as e:
             yield _event("reply", _busy(db, turn, e).model_dump())

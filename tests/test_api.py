@@ -1,10 +1,7 @@
 import json
-import os
 import pytest
 from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
-
-os.environ.setdefault("TOKEN_STREAM_DELAY", "0")  # no sleep in unit tests
 
 
 class TestHealthEndpoint:
