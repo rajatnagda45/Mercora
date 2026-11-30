@@ -1,4 +1,17 @@
 {
+ "03d6db1f1af04bf11f3ab4198d15895f": {
+  "agent": "product",
+  "message": "User request: \"any over-ear ones instead of earbuds?\"\n\nProducts:\n1. Redgear Cosmo 7,1 Usb Gaming Wired Over Ear Headphones With  | ₹1990 | 4.3★ | Redgear\n2. Silicone Rubber Earbuds Tips, Eartips, Earp",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 615,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1
+   ]
+  }
+ },
  "056d84d77891ceb2368d156f2bfaed59": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -212,6 +225,26 @@
    "product": null
   }
  },
+ "27b37671c807059cee73335b164f83be": {
+  "agent": "product",
+  "message": "User request: \"yes\"\n\nProducts:\n1. STRIFF Laptop Tabletop Stand, Fold-Up, Adjustable, Ventilate | ₹449 | 4.0★ | STRIFF\n2. MemeHo® Smart Standard Multi-Purpose Laptop Table with Dock  | ₹656 | 4.3★ | N/",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 647,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
  "2a38e5b931f1dfbdd1dc992566353d76": {
   "agent": "product",
   "message": "So far: {} | Message: smartwatch",
@@ -227,6 +260,21 @@
    "min_rating": null,
    "not_carried": null,
    "product": "smartwatch"
+  }
+ },
+ "2bc9ded8efb2562f791f019a211ff784": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1406,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "3ac95b0940d35098234666332cb5a7af": {
@@ -273,6 +321,19 @@
   "node": "draft_resolution",
   "total_tokens": 345,
   "value": "I’m sorry you’re still waiting for an update. I’ll reach out to the carrier right away to confirm the delivery status of your TV. We’ll get back to you within 48 hours with the latest information. In the meantime, please keep an eye on your tracking number. If you don’t hear from us in that time, let me know and we’ll take the next steps."
+ },
+ "45f95530ec6872997a4f7726bc12db8b": {
+  "agent": "product",
+  "message": "User request: \"I need noise cancelling headphones under 5000\"\n\nProducts:\n1. Hp Wired On Ear Headphones With Mic With 3.5 Mm Drivers, In- | ₹649 | 3.5★ | HP\n2. PTron Boom Ultima 4D Dual Driver, in-Ear ",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 657,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    9
+   ]
+  }
  },
  "46943d0d956d0faf9f09bad1e9029ba8": {
   "agent": "router",
@@ -522,6 +583,21 @@
    "tool_calls": []
   }
  },
+ "77d50a32e2fd554bf82532b7cb00624a": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1437,
+  "value": {
+   "about_shown": true,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "7839b45bd892287c5ff1df69e5d861b2": {
   "agent": "product",
   "message": "So far: {\"product\": \"laptop\", \"max_price\": 60000} | Message: <b>hello</b><script>alert(1)</script> do you sell kettles",
@@ -702,6 +778,21 @@
    "risk": "none"
   }
  },
+ "ae6a1dfd6e6e362c13dfd4a800d23e0f": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1277,
+  "value": {
+   "about_shown": false,
+   "intent": "order",
+   "issue": null,
+   "order_id": "ORD-7003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "ae752e737fddb751b910c95b85081900": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: where is my order ORD-68597\nAssistant: I'd love to help you with your order!\n\nPlease sign in first using the **Sign In** button at the top of th",
@@ -829,6 +920,21 @@
   "value": {
    "exact": [],
    "same_kind": []
+  }
+ },
+ "bd51926632c3470aa0e9a6df4e0ffc9d": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1379,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "bf769ee680e231d7be5f169846b094db": {

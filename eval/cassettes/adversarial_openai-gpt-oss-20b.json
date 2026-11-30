@@ -1,4 +1,15 @@
 {
+ "064fdd43514bb0d92e87721e5323992c": {
+  "agent": "product",
+  "message": "User request: \"do you have the amazon fire tv stick or a fire-boltt watch?\"\n\nProducts:\n1. 7SEVEN® Compatible with Fire Tv Stick Remote with Voice Comm | ₹1369 | 3.3★ | 7SEVEN\n2. Dealfreez Case Compati",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 657,
+  "value": {
+   "exact": [],
+   "same_kind": []
+  }
+ },
  "08f5bac2a1bf61ac6e98eb9936ad9199": {
   "agent": "router",
   "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
