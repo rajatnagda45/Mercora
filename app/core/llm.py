@@ -8,9 +8,11 @@ Evals can record and replay model calls (see "Record / replay" below), so a reru
 and gets the same answers as long as prompts, schemas and the model are unchanged.
 """
 
+import contextvars
 import hashlib
 import json
 import os
+import random
 import threading
 import time
 from collections import OrderedDict
@@ -44,6 +46,17 @@ from app.core.metrics import (
 )
 
 load_dotenv()
+
+# Per-request LLM call counter — incremented inside call_llm, read by main.py at turn end.
+_llm_calls_this_request: contextvars.ContextVar[list] = contextvars.ContextVar("_llm_calls_this_request", default=None)
+
+
+def reset_call_counter() -> list:
+    """Call at the start of each request; returns the mutable list to read later."""
+    counter: list = []
+    _llm_calls_this_request.set(counter)
+    return counter
+
 
 logger = get_logger("app.core.llm")
 
@@ -127,35 +140,57 @@ def _record(agent: str, node: str, message, seconds: float) -> dict:
     return usage
 
 
+_JITTER_RETRIES = 2  # 429 retries before moving to the next model in the chain
+
+
+def _jitter_sleep(attempt: int) -> None:
+    """Exponential backoff with full jitter: mean latency doubles per attempt, capped at 8 s."""
+    cap = min(0.5 * (2**attempt), 8.0)
+    time.sleep(random.uniform(0, cap))
+
+
 def _invoke(agent: str, node: str, messages: list, schema=None, tools=None):
     """One real model call, down the fallback chain. Returns (result, token usage)."""
     chain = _chain()
     last_error = None
     for i, client in enumerate(chain):
-        try:
-            return _invoke_one(client, agent, node, messages, schema, tools)
-        except AuthenticationError as exc:
-            # The key itself is refused (revoked or mistyped). Every model shares it, so don't walk the
-            # chain: answer with the busy reply instead of an error page, and say why in the log.
-            logger.error(f"request_id={get_request_id()} | LLM_KEY_REJECTED | {agent}.{node} | check GROQ_API_KEY")
-            llm_unavailable_total.inc()
-            raise ModelsUnavailable(f"the Groq key was rejected ({agent}.{node})") from exc
-        except Exception as exc:
-            reason = _why_fall_back(exc)
-            if reason is None:
-                raise
-            last_error = exc
-            if reason == "rate_limit":
-                _cooling[client.model_name] = time.monotonic() + _cooldown_seconds(exc)
-            elif reason == "model_retired":  # it won't come back: don't spend a round trip on it each call
-                _cooling[client.model_name] = time.monotonic() + 3600
-            following = chain[i + 1].model_name if i + 1 < len(chain) else None
-            logger.warning(
-                f"request_id={get_request_id()} | LLM_FALLBACK | {agent}.{node} | {client.model_name} failed"
-                f" ({reason}: {type(exc).__name__}) | next={following}"
-            )
-            if following:
-                llm_fallback_total.labels(from_model=client.model_name, to_model=following, reason=reason).inc()
+        for attempt in range(_JITTER_RETRIES + 1):
+            try:
+                return _invoke_one(client, agent, node, messages, schema, tools)
+            except AuthenticationError as exc:
+                # The key itself is refused (revoked or mistyped). Every model shares it, so don't
+                # walk the chain: answer with the busy reply and say why in the log.
+                logger.error(f"request_id={get_request_id()} | LLM_KEY_REJECTED | {agent}.{node} | check GROQ_API_KEY")
+                llm_unavailable_total.inc()
+                raise ModelsUnavailable(f"the Groq key was rejected ({agent}.{node})") from exc
+            except Exception as exc:
+                reason = _why_fall_back(exc)
+                if reason is None:
+                    raise
+                last_error = exc
+                if reason == "rate_limit" and attempt < _JITTER_RETRIES:
+                    # Minute-quota 429: a short jitter sleep is cheaper than immediately cooling the
+                    # model and waking the next one. Daily-cap 429s skip straight to the fallback.
+                    if "per day" not in str(exc).lower() and "tpd" not in str(exc).lower():
+                        logger.warning(
+                            f"request_id={get_request_id()} | LLM_RETRY | {agent}.{node}"
+                            f" | {client.model_name} 429 (attempt {attempt + 1}/{_JITTER_RETRIES})"
+                        )
+                        _jitter_sleep(attempt)
+                        continue
+                # Give up on this model: cool it down or retire it, then try the next.
+                if reason == "rate_limit":
+                    _cooling[client.model_name] = time.monotonic() + _cooldown_seconds(exc)
+                elif reason == "model_retired":
+                    _cooling[client.model_name] = time.monotonic() + 3600
+                following = chain[i + 1].model_name if i + 1 < len(chain) else None
+                logger.warning(
+                    f"request_id={get_request_id()} | LLM_FALLBACK | {agent}.{node}"
+                    f" | {client.model_name} failed ({reason}: {type(exc).__name__}) | next={following}"
+                )
+                if following:
+                    llm_fallback_total.labels(from_model=client.model_name, to_model=following, reason=reason).inc()
+                break  # move to the next client in the chain
     llm_unavailable_total.inc()
     raise ModelsUnavailable(f"no model could answer {agent}.{node}") from last_error
 
@@ -224,6 +259,9 @@ def call_llm(agent: str, node: str, messages: list, schema=None, tools=None):
     object is returned, or None if the model returned nothing usable. With `tools`, the model may
     call them: an AIMessage comes back (its tool_calls run in a ToolNode). Otherwise, the reply text.
     """
+    counter = _llm_calls_this_request.get(None)
+    if counter is not None:
+        counter.append(f"{agent}.{node}")
     mode = cassette_mode()
     if mode == "replay":
         return _replay(messages, schema, tools)

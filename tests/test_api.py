@@ -16,6 +16,30 @@ class TestHealthEndpoint:
         assert client.head("/health").status_code == 200
 
 
+class TestReadyEndpoint:
+    def test_ready_returns_200_when_db_and_llm_ok(self, client):
+        from app.core import llm as llm_module
+        from unittest.mock import MagicMock
+
+        with patch.object(llm_module, "_chain", return_value=[MagicMock(), MagicMock()]):
+            response = client.get("/ready")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["status"] == "ready"
+        assert body["db"] == "ok"
+        assert body["llm_models_ready"] == 2
+
+    def test_ready_returns_503_when_db_fails(self, client):
+        from sqlalchemy.exc import OperationalError
+        import app.main as main_module
+
+        session = MagicMock()
+        session.execute.side_effect = OperationalError("connect", {}, Exception("refused"))
+        with patch.object(main_module, "SessionLocal", return_value=session):
+            response = client.get("/ready")
+        assert response.status_code == 503
+
+
 class TestChatEndpoint:
 
     def test_chat_requires_message(self, client):

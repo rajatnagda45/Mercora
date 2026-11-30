@@ -103,6 +103,21 @@ class TestRankProducts:
             assert pa.rank_products({"search_results": []}) == {"ranked_products": []}
         call.assert_not_called()
 
+    def test_single_unique_candidate_skips_the_llm(self):
+        with patch.object(pa, "call_llm") as call:
+            out = pa.rank_products({"search_results": [_product(1)], "preferences": {}, "user_message": "x"})
+        call.assert_not_called()
+        assert len(out["ranked_products"]) == 1
+        assert out["ranked_products"][0]["llm_tier"] == 0
+
+    def test_duplicate_titles_collapsed_before_llm_call(self):
+        p1 = _product(1, name="boAt Wave Call Pro")
+        p2 = {**_product(2), "name": "boAt Wave Call Pro"}  # same title, different id
+        with patch.object(pa, "call_llm") as call:
+            out = pa.rank_products({"search_results": [p1, p2], "preferences": {}, "user_message": "x"})
+        call.assert_not_called()  # only 1 unique title → skipped
+        assert len(out["ranked_products"]) == 1
+
     def test_unusable_ranking_keeps_search_order_as_maybe(self):
         out = self._rank(None, [_product(1), _product(2)])
         assert [p["llm_tier"] for p in out["ranked_products"]] == [1, 1]
