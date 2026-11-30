@@ -4,7 +4,7 @@ Unit tests run on SQLite with a fake embedder; the pgvector SQL itself is covere
 integration test at the end (needs the local Postgres with embeddings loaded)."""
 
 import os
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -206,6 +206,315 @@ def test_hybrid_search_on_postgres():
         results = hybrid.hybrid_search(query="remove fuzz balls from my sweaters", limit=5)
         assert results and all(r["type"] == "lint remover" for r in results[:3])
         assert hybrid.catalog_match("lint remover")["similarity"] > 0.75
+
+
+class TestHybridAvailable:
+    def setup_method(self):
+        hybrid._ready = False
+
+    def teardown_method(self):
+        hybrid._ready = False
+
+    def test_returns_true_immediately_when_already_ready(self):
+        hybrid._ready = True
+        assert hybrid.hybrid_available() is True
+
+    def test_returns_false_when_non_postgres_dialect(self):
+        mock_engine = MagicMock()
+        mock_engine.dialect.name = "mysql"
+        with patch.object(hybrid, "engine", mock_engine):
+            assert hybrid.hybrid_available() is False
+
+    def test_queries_embedding_meta_when_postgres_embeddings_found(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.scalar.return_value = 100
+        mock_engine = MagicMock()
+        mock_engine.dialect.name = "postgresql"
+        with (
+            patch.object(hybrid, "engine", mock_engine),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+        ):
+            result = hybrid.hybrid_available()
+        assert result is True
+        assert hybrid._ready is True
+        mock_db.close.assert_called_once()
+
+    def test_handles_db_exception_gracefully(self):
+        mock_db = MagicMock()
+        mock_db.execute.side_effect = Exception("connection refused")
+        mock_engine = MagicMock()
+        mock_engine.dialect.name = "postgresql"
+        with (
+            patch.object(hybrid, "engine", mock_engine),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+        ):
+            result = hybrid.hybrid_available()
+        assert result is False
+        assert hybrid._ready is False
+        mock_db.rollback.assert_called_once()
+        mock_db.close.assert_called_once()
+
+    def test_embeddings_not_found_returns_false(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.scalar.return_value = 0
+        mock_engine = MagicMock()
+        mock_engine.dialect.name = "postgresql"
+        with (
+            patch.object(hybrid, "engine", mock_engine),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+        ):
+            assert hybrid.hybrid_available() is False
+
+
+class TestWhereClause:
+    def test_served_only_with_no_filters(self):
+        clause, params = hybrid._where(None, None, None, None, None)
+        assert clause == "t.served"
+        assert params == {}
+
+    def test_brand_filter(self):
+        clause, params = hybrid._where(42, None, None, None, None)
+        assert "p.brand_id = :brand_id" in clause
+        assert params["brand_id"] == 42
+
+    def test_max_price_filter(self):
+        clause, params = hybrid._where(None, 500, None, None, None)
+        assert "p.price <= :max_price" in clause
+        assert params["max_price"] == 500
+
+    def test_min_price_filter(self):
+        clause, params = hybrid._where(None, None, 100, None, None)
+        assert "p.price >= :min_price" in clause
+        assert params["min_price"] == 100
+
+    def test_min_rating_filter(self):
+        clause, params = hybrid._where(None, None, None, 4.0, None)
+        assert "p.rating >= :min_rating" in clause
+        assert params["min_rating"] == 4.0
+
+    def test_keyword_filter_wraps_in_percent(self):
+        clause, params = hybrid._where(None, None, None, None, ["wireless"])
+        assert "p.name ILIKE :kw0" in clause
+        assert params["kw0"] == "%wireless%"
+
+    def test_multiple_keywords_get_indexed_params(self):
+        clause, params = hybrid._where(None, None, None, None, ["wireless", "noise"])
+        assert "p.name ILIKE :kw0" in clause and "p.name ILIKE :kw1" in clause
+        assert params["kw0"] == "%wireless%" and params["kw1"] == "%noise%"
+
+    def test_all_filters_combined(self):
+        clause, params = hybrid._where(5, 999, 100, 4.0, ["gaming"])
+        for fragment in ["p.brand_id", "p.price <=", "p.price >=", "p.rating >=", "ILIKE :kw0"]:
+            assert fragment in clause
+        assert len(params) == 5
+
+    def test_empty_keywords_list_adds_no_clauses(self):
+        clause, params = hybrid._where(None, None, None, None, [])
+        assert clause == "t.served"
+        assert params == {}
+
+
+class TestQueryVector:
+    def setup_method(self):
+        hybrid._query_vector.cache_clear()
+
+    def teardown_method(self):
+        hybrid._query_vector.cache_clear()
+
+    def test_delegates_to_recorded_vector(self):
+        with patch("app.core.llm.recorded_vector", return_value="[0.1,0.2]") as mock_rv:
+            result = hybrid._query_vector("test query")
+        assert result == "[0.1,0.2]"
+        mock_rv.assert_called_once()
+
+    def test_caches_result_on_repeated_calls(self):
+        with patch("app.core.llm.recorded_vector", return_value="[0.3,0.4]") as mock_rv:
+            r1 = hybrid._query_vector("repeated query")
+            r2 = hybrid._query_vector("repeated query")
+        assert r1 == r2 == "[0.3,0.4]"
+        assert mock_rv.call_count == 1
+
+
+class TestHybridSearchUnit:
+    def setup_method(self):
+        hybrid._ready = False
+        hybrid._query_vector.cache_clear()
+
+    def teardown_method(self):
+        hybrid._ready = False
+        hybrid._query_vector.cache_clear()
+
+    def test_returns_empty_list_when_brand_not_found(self):
+        with patch("app.search.hybrid.get_catalog") as mock_catalog:
+            mock_catalog.return_value.resolve_brand.return_value = None
+            result = hybrid.hybrid_search(brand="UnknownBrand")
+        assert result == []
+
+    def test_returns_empty_when_all_candidate_lists_empty(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.scalars.return_value.all.return_value = []
+        with patch.object(hybrid, "SessionLocal", return_value=mock_db):
+            result = hybrid.hybrid_search()
+        assert result == []
+
+    def test_always_rolls_back_and_closes_on_exception(self):
+        mock_db = MagicMock()
+        mock_db.execute.side_effect = Exception("db error")
+        with patch.object(hybrid, "SessionLocal", return_value=mock_db):
+            with pytest.raises(Exception, match="db error"):
+                hybrid.hybrid_search(query="headphones")
+        mock_db.rollback.assert_called_once()
+        mock_db.close.assert_called_once()
+
+    def test_vector_and_text_queries_fire_for_non_empty_query(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.scalars.return_value.all.return_value = []
+        with (
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            hybrid.hybrid_search(query="headphones")
+        assert mock_db.execute.call_count >= 3
+
+    def test_category_param_added_when_no_product_type(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.scalars.return_value.all.return_value = []
+        with (
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            hybrid.hybrid_search(query="heater", category="appliances")
+        all_params = [c.args[1] for c in mock_db.execute.call_args_list if len(c.args) > 1]
+        assert any("category" in p for p in all_params)
+
+    def test_full_pipeline_returns_product_dicts(self):
+        mock_db = MagicMock()
+        vec_res = MagicMock()
+        vec_res.scalars.return_value.all.return_value = [1, 2]
+        txt_res = MagicMock()
+        txt_res.scalars.return_value.all.return_value = [2, 3]
+        join_res = MagicMock()
+        join_res.all.return_value = [(1, "headphones", "Sony"), (2, "headphones", None)]
+        mock_db.execute.side_effect = [MagicMock(), vec_res, txt_res, join_res]
+
+        mock_p1 = MagicMock()
+        mock_p1.id = 1
+        mock_p1.attributes = {}
+        mock_p2 = MagicMock()
+        mock_p2.id = 2
+        mock_p2.attributes = {}
+        mock_db.query.return_value.filter.return_value.all.return_value = [mock_p1, mock_p2]
+
+        with (
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+            patch("app.tools.product_tools.product_dict", side_effect=lambda p, t, b: {"product_id": p.id, "type": t}),
+        ):
+            results = hybrid.hybrid_search(query="headphones", limit=10)
+
+        assert len(results) == 2
+        assert all(r["type"] == "headphones" for r in results)
+
+    def test_type_query_fires_when_product_type_given(self):
+        mock_db = MagicMock()
+        type_res = MagicMock()
+        type_res.all.return_value = [(1, {}), (2, {})]
+        join_res = MagicMock()
+        join_res.all.return_value = [(1, "tv", None), (2, "tv", None)]
+        mock_db.execute.side_effect = [MagicMock(), type_res, join_res]
+
+        mock_p1 = MagicMock()
+        mock_p1.id = 1
+        mock_p1.attributes = {}
+        mock_p2 = MagicMock()
+        mock_p2.id = 2
+        mock_p2.attributes = {}
+        mock_db.query.return_value.filter.return_value.all.return_value = [mock_p1, mock_p2]
+
+        with (
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch("app.tools.product_tools.product_dict", side_effect=lambda p, t, b: {"product_id": p.id, "type": t}),
+        ):
+            results = hybrid.hybrid_search(product_type="tv", limit=5)
+
+        assert len(results) == 2
+        assert all(r["type"] == "tv" for r in results)
+
+
+class TestCatalogMatchUnit:
+    def setup_method(self):
+        hybrid._ready = False
+        hybrid._query_vector.cache_clear()
+
+    def teardown_method(self):
+        hybrid._ready = False
+        hybrid._query_vector.cache_clear()
+
+    def test_returns_none_for_empty_phrase(self):
+        assert hybrid.catalog_match("") is None
+
+    def test_returns_none_for_whitespace_phrase(self):
+        assert hybrid.catalog_match("   ") is None
+
+    def test_returns_none_when_not_available(self):
+        with patch.object(hybrid, "hybrid_available", return_value=False):
+            assert hybrid.catalog_match("headphones") is None
+
+    def test_returns_none_when_no_db_result(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.first.return_value = None
+        with (
+            patch.object(hybrid, "hybrid_available", return_value=True),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            result = hybrid.catalog_match("sofa")
+        assert result is None
+
+    def test_returns_match_dict_using_kind(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.first.return_value = ("lint remover", "fabric shaver", 0.87)
+        with (
+            patch.object(hybrid, "hybrid_available", return_value=True),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            result = hybrid.catalog_match("remove fuzz")
+        assert result == {"type": "lint remover", "word": "fabric shaver", "similarity": 0.87}
+
+    def test_falls_back_to_type_name_when_kind_is_other(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.first.return_value = ("headphones", "other", 0.75)
+        with (
+            patch.object(hybrid, "hybrid_available", return_value=True),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            result = hybrid.catalog_match("earpods")
+        assert result["word"] == "headphones"
+
+    def test_falls_back_to_type_name_when_kind_is_none(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.first.return_value = ("headphones", None, 0.80)
+        with (
+            patch.object(hybrid, "hybrid_available", return_value=True),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            result = hybrid.catalog_match("buds")
+        assert result["word"] == "headphones"
+
+    def test_always_closes_db(self):
+        mock_db = MagicMock()
+        mock_db.execute.return_value.first.side_effect = Exception("db error")
+        with (
+            patch.object(hybrid, "hybrid_available", return_value=True),
+            patch.object(hybrid, "SessionLocal", return_value=mock_db),
+            patch.object(hybrid, "_query_vector", return_value="[0.1,0.2]"),
+        ):
+            with pytest.raises(Exception):
+                hybrid.catalog_match("headphones")
+        mock_db.close.assert_called_once()
 
 
 class TestRankerAfterWidening:
