@@ -13,6 +13,23 @@ env:
 
 jobs:
   # ─────────────────────────────────────────────────────────────────
+  # Stage 0 — Secrets scan (gitleaks over the full git history)
+  # ─────────────────────────────────────────────────────────────────
+  secrets-scan:
+    name: Secrets Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0  # full history so gitleaks can scan all commits
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+
+  # ─────────────────────────────────────────────────────────────────
   # Stage 1 — Lint & Format Check
   # ─────────────────────────────────────────────────────────────────
   lint:

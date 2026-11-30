@@ -1,0 +1,21 @@
+[extend]
+# Start from the gitleaks default ruleset
+useDefault = true
+
+[allowlist]
+description = "Known non-secret patterns used in this repo"
+# CI placeholder keys — deliberately not real secrets
+regexes = [
+    '''ci-mock-key''',
+    '''ci-test-secret''',
+    '''ci-mock''',
+]
+# Files that deliberately contain placeholder values or historical LLM outputs
+paths = [
+    '''.env.example''',
+    '''eval/cassettes/''',
+    '''eval/baseline_runs/''',
+    '''docs/PROGRESS.md''',
+    '''CHANGELOG.md''',
+    '''helm/values.yaml''',
+]
