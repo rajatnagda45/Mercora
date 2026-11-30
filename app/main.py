@@ -21,6 +21,7 @@ from app.db.migrate_schema import ensure_support_ticket_priority_column
 from app.models.user import User
 from app.models.session import Session
 from app.models.message import Message
+from app.models.feedback import UserFeedback
 
 from langgraph.types import Command
 
@@ -620,7 +621,22 @@ def chat_stream(
             run_id = str(collector.traced_runs[0].id) if collector.traced_runs else None
             state = router_graph.get_state(turn.config)
             result = {**state.values, "__interrupt__": list(state.interrupts)}
-            yield _event("reply", finish_turn(db, turn, chat_request, result, run_id).model_dump())
+            response = finish_turn(db, turn, chat_request, result, run_id)
+            # Stream the reply text as word-chunk tokens before the final reply event.
+            # Skip for confirm_cancel (awaiting user input) and very short replies.
+            reply_text = response.response or ""
+            _TOKEN_CHUNK = 4  # words per token event
+            _TOKEN_SLEEP = float(os.getenv("TOKEN_STREAM_DELAY", "0.015"))
+            if not response.action and len(reply_text) > 15:
+                words = reply_text.split()
+                for i in range(0, len(words), _TOKEN_CHUNK):
+                    chunk = " ".join(words[i : i + _TOKEN_CHUNK])
+                    if i + _TOKEN_CHUNK < len(words):
+                        chunk += " "
+                    yield _event("token", {"text": chunk})
+                    if _TOKEN_SLEEP:
+                        time.sleep(_TOKEN_SLEEP)
+            yield _event("reply", response.model_dump())
         except ModelsUnavailable as e:
             yield _event("reply", _busy(db, turn, e).model_dump())
         except Exception as e:
@@ -641,17 +657,25 @@ class FeedbackRequest(BaseModel):
 
 
 @app.post("/api/feedback")
-def submit_feedback(body: FeedbackRequest):
-    """Submit explicit user thumbs-up/down feedback to LangSmith for the given run."""
-    client = _get_langsmith_client()
-    if not client:
-        raise HTTPException(status_code=503, detail="Feedback service unavailable")
+def submit_feedback(body: FeedbackRequest, request: Request):
+    """Store thumbs-up/down in the DB; also forward to LangSmith when configured."""
+    user_id = get_current_user_id(request)
+    db = SessionLocal()
     try:
-        client.create_feedback(run_id=body.run_id, key="user_feedback", score=body.score)
-        return {"ok": True}
+        db.add(UserFeedback(id=str(uuid.uuid4()), run_id=body.run_id, user_id=user_id, score=body.score))
+        db.commit()
     except Exception as e:
-        logger.error(f"LangSmith feedback error | run_id={body.run_id} | error={e}")
-        raise HTTPException(status_code=500, detail="Failed to submit feedback")
+        db.rollback()
+        logger.error(f"Feedback DB error | run_id={body.run_id} | error={e}")
+    finally:
+        db.close()
+    client = _get_langsmith_client()
+    if client:
+        try:
+            client.create_feedback(run_id=body.run_id, key="user_feedback", score=body.score)
+        except Exception as e:
+            logger.warning(f"LangSmith feedback skipped | run_id={body.run_id} | error={e}")
+    return {"ok": True}
 
 
 @app.get("/messages/{session_id}", response_model=SessionMessagesResponse)
