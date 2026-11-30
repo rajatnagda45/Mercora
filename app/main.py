@@ -145,10 +145,43 @@ _REQUIRED_ENV = {
     "JWT_SECRET_KEY": "sessions reset on every restart when this is not set",
 }
 
+_JWT_PLACEHOLDERS = {
+    "change-me-to-a-long-random-string",
+    "secret",
+    "jwt-secret",
+    "jwt_secret",
+}
+
+
+def _is_dev_env() -> bool:
+    """SQLite DATABASE_URL means a local dev or test run; loosen startup checks."""
+    return os.getenv("DATABASE_URL", "").startswith("sqlite:")
+
+
+def check_jwt_secret() -> None:
+    """Fail fast in production when JWT_SECRET_KEY is missing or a known placeholder.
+
+    Tokens signed with a placeholder are insecure — any process that knows the
+    placeholder can forge them. In dev/test (SQLite DB) this is just a warning
+    because the key is irrelevant to what the tests exercise.
+    """
+    val = os.getenv("JWT_SECRET_KEY", "")
+    if _is_dev_env() or val.startswith("ci-"):
+        if not val:
+            logger.warning("STARTUP | JWT_SECRET_KEY not set (dev/test mode)")
+        return
+    if not val or val.lower() in _JWT_PLACEHOLDERS or len(val) < 32:
+        raise RuntimeError(
+            "JWT_SECRET_KEY must be set to a strong random secret in production "
+            "(≥ 32 chars, not a placeholder). "
+            "Generate one with: python -c \"import secrets; print(secrets.token_hex(32))\""
+        )
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Application startup")
+    check_jwt_secret()
     for var, reason in _REQUIRED_ENV.items():
         val = os.getenv(var, "")
         if not val or val.startswith("ci-"):

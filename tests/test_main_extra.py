@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 
 from app.main import (
     app,
+    check_jwt_secret,
     get_current_user_id,
     get_or_create_session,
     get_or_create_user,
@@ -22,6 +23,57 @@ from app.main import (
 from app.core.jwt_utils import create_access_token
 
 client = TestClient(app, raise_server_exceptions=False)
+
+
+# ── check_jwt_secret (C1 — fail-fast at startup) ─────────────────────────────
+
+
+class TestCheckJwtSecret:
+    """check_jwt_secret() must raise RuntimeError in production for weak/missing keys."""
+
+    def test_raises_when_key_missing_in_production(self):
+        with patch.dict("os.environ", {"DATABASE_URL": "postgresql://host/db", "JWT_SECRET_KEY": ""}, clear=False):
+            with pytest.raises(RuntimeError, match="JWT_SECRET_KEY"):
+                check_jwt_secret()
+
+    def test_raises_for_known_placeholder_in_production(self):
+        with patch.dict(
+            "os.environ",
+            {"DATABASE_URL": "postgresql://host/db", "JWT_SECRET_KEY": "change-me-to-a-long-random-string"},
+            clear=False,
+        ):
+            with pytest.raises(RuntimeError, match="JWT_SECRET_KEY"):
+                check_jwt_secret()
+
+    def test_raises_for_short_key_in_production(self):
+        with patch.dict(
+            "os.environ",
+            {"DATABASE_URL": "postgresql://host/db", "JWT_SECRET_KEY": "tooshort"},
+            clear=False,
+        ):
+            with pytest.raises(RuntimeError, match="JWT_SECRET_KEY"):
+                check_jwt_secret()
+
+    def test_passes_with_strong_key_in_production(self):
+        strong = "a" * 32
+        with patch.dict(
+            "os.environ",
+            {"DATABASE_URL": "postgresql://host/db", "JWT_SECRET_KEY": strong},
+            clear=False,
+        ):
+            check_jwt_secret()  # must not raise
+
+    def test_no_raise_in_sqlite_dev_env_without_key(self):
+        with patch.dict("os.environ", {"DATABASE_URL": "sqlite:///./test.db", "JWT_SECRET_KEY": ""}, clear=False):
+            check_jwt_secret()  # dev environment — only logs a warning, never raises
+
+    def test_no_raise_for_ci_prefixed_key(self):
+        with patch.dict(
+            "os.environ",
+            {"DATABASE_URL": "postgresql://host/db", "JWT_SECRET_KEY": "ci-mock-key"},
+            clear=False,
+        ):
+            check_jwt_secret()  # CI exemption — must not raise
 
 
 # ── get_current_user_id ──────────────────────────────────────────────────────
