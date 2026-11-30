@@ -31,6 +31,7 @@ from app.core.logger import get_logger, set_request_id, get_request_id
 from app.core.config import SESSION_EXPIRY_MINUTES
 from app.core import limits
 from app.core.llm import ModelsUnavailable, reset_call_counter
+from app.core.sanitize import sanitize_user_input
 from app.core.redact import install_trace_anonymizer
 from app.core.jwt_utils import verify_access_token
 
@@ -413,6 +414,7 @@ def _observe(turn: Turn, outcome: str) -> None:
 def start_turn(db, request_obj: Request, chat_request: ChatRequest, x_session_id: Optional[str]) -> Turn:
     """Shared by /chat and /chat/stream: user, session, the stored user message and the graph input."""
     reset_call_counter()
+    chat_request.message = sanitize_user_input(chat_request.message)
     user_id = get_current_user_id(request_obj)
     logger.info(f"request_id={get_request_id()} | user_id={user_id} | message={chat_request.message}")
     get_or_create_user(db, user_id)
