@@ -6,7 +6,7 @@ Multi-agent e-commerce chat assistant: FastAPI, a LangGraph router with product,
 
 ## Every session
 - **Start:** run `/resume`. It reads the current phase plan, the latest progress entry and the relevant decisions, then proposes the next task.
-- **One chat per phase** (or per large task). A new phase starts in plan mode: refine its file in `docs/plans/` and get approval before writing code.
+- **One chat per phase** (or per large task). A new phase starts in plan mode: refine its file in `docs/internal/plans/` and get approval before writing code.
 - **End, or when the context gets long:** run `/handoff`. It ticks the plan, adds a progress entry, writes ADRs for new decisions and updates the roadmap.
 - Trust the docs unless the code contradicts them. If it does, say so and fix the doc.
 
@@ -15,7 +15,7 @@ Multi-agent e-commerce chat assistant: FastAPI, a LangGraph router with product,
 |---|---|
 | `ROADMAP.md` | Phases, status, scorecard, definition of done |
 | `docs/SETUP.md`, `docs/CASE_STUDY.md` | Local setup, every eval command, deploy steps; the project story with measured numbers |
-| `docs/plans/` | One plan per phase: tasks, acceptance criteria, results |
+| `docs/internal/plans/` | One plan per phase: tasks, acceptance criteria, results |
 | `docs/decisions/` | ADRs. Read the relevant one before reversing a design choice |
 | `docs/PROGRESS.md` | Session log, newest first |
 | `docs/visual/` | Scroll-driven 3D explainer (claude.ai artifact). Update it in Phase 5 |
