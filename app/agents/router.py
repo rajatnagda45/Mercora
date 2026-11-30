@@ -45,7 +45,7 @@ class RouteDecision(BaseModel):
     reply: Optional[str] = Field(None, description="unclear only: the reply to send")
 
 
-STORE = "Wattnest"
+STORE = "Mercora"
 GREETING_REPLY = (
     f"Hi! I'm the {STORE} assistant. I can help you find products, check an order, or sort out a problem "
     "with one. What do you need?"

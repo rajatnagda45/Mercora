@@ -91,7 +91,7 @@ class TestTerminalNodes:
         assert reply["final_response"] == router.OUT_OF_SCOPE_REPLY
         for greeting in ("hi", "Hello!", "hey there", "thanks", "good morning"):
             assert router.clarify({"user_message": greeting})["final_response"] == router.GREETING_REPLY
-        assert "Wattnest" in router.GREETING_REPLY and "only help" in router.OUT_OF_SCOPE_REPLY
+        assert "Mercora" in router.GREETING_REPLY and "only help" in router.OUT_OF_SCOPE_REPLY
 
     def test_sign_in_mentions_sign_in(self):
         for intent in ("order", "support"):

@@ -4,6 +4,8 @@ A production-deployed conversational AI system for e-commerce. It routes natural
 
 **Live:** https://multi-agent-chatbot-58ur.onrender.com/static/login.html — press **Try as a demo shopper** (no sign-up, five real-ish orders per account).
 
+> **Free-tier note:** The site runs on Render's free tier with Groq's free LLM quota (~5 product searches/minute across all visitors). If you see a **"busy"** reply, wait 30 seconds and try again — the quota resets. After 15 minutes of inactivity Render sleeps the service; the first request takes ~20 seconds to wake it. An UptimeRobot monitor pings `/health` every 5 minutes to minimise cold starts.
+
 **Things to try:**
 1. `something to keep my room warm under 2000` → then `which of these is the most powerful?` *(follow-up Q&A over shown products via a ToolNode loop)*
 2. `remove fuzz balls from my sweaters` *(semantic "not carried" detection: no product word, resolved by vector similarity)*
@@ -183,6 +185,36 @@ scripts/
 **Free-tier quota.** ~200K tokens/day per model, ~5 product searches/minute. The fallback chain and answer cache extend this; past the ceiling the assistant says it's busy — no 500s. A 20-user load test found 0 failures and 29% real answers at peak ([ADR 0017](docs/decisions/0017-free-tier-capacity.md)).
 
 **One known retrieval miss.** "table" retrieves laptop stands rather than "we don't sell furniture" — the Amazon dataset has no furniture types, so the vector is ambiguous.
+
+---
+
+## LangSmith evaluation
+
+A router intent-classification dataset (`multi-agent-ecommerce-eval`, 35 examples across product / order / support / unclear intents and multi-turn follow-ups) lives in LangSmith. To run it:
+
+```bash
+# One-time: push the dataset
+python app/evaluation/create_dataset.py      # needs LANGCHAIN_API_KEY in .env
+
+# Evaluate the live router against it
+make eval-langsmith
+```
+
+The scripts in `app/evaluation/` are production evaluators: they call the app's own `router.classify` function so the eval always measures the prompt and schema that actually run.
+
+---
+
+## Development quick-start
+
+```bash
+make install   # create venv + install deps
+make up        # start DB in Docker, run migrations, start the server
+make test      # unit tests + coverage gate
+make lint      # black (check) + flake8
+make eval      # replay all evals at 0 tokens (needs CI_DATABASE_URL)
+make load      # smoke load test
+make help      # full target list
+```
 
 ---
 
