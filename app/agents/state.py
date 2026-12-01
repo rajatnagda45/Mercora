@@ -35,6 +35,9 @@ class RouterState(TypedDict, total=False):
     escalation: Optional[dict]
     ticket: Optional[dict]
 
+    # A waiting offer the shopper can answer yes/no to: {"type": "offer", "search": {"product": "..."}, "text": "..."}
+    pending_question: Optional[dict]
+
     final_response: Optional[str]
 
 
@@ -55,6 +58,7 @@ class ProductOutput(TypedDict, total=False):
     ranked_products: Optional[List[dict]]
     shown_products: Optional[List[dict]]
     relaxed_filters: Optional[List[str]]
+    pending_question: Optional[dict]
     final_response: Optional[str]
 
 

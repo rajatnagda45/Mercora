@@ -1,5 +1,6 @@
 """Per-request turn lifecycle: start, finish, refusal, busy reply."""
 
+import json
 import threading
 import time
 from dataclasses import dataclass, field
@@ -29,6 +30,10 @@ logger = get_logger("app.main")
 
 CARD_FIELDS = ("product_id", "title", "brand", "price", "rating", "image", "link")
 BUSY_REPLY = "I'm getting a lot of questions right now and couldn't answer this one. " "Please try again in a minute."
+
+# Closed word lists for detecting a typed yes/no answer to a pending question or cancel interrupt.
+_YES_WORDS = frozenset({"yes", "y", "haan", "yeah", "yep", "confirm"})
+_NO_WORDS = frozenset({"no", "n", "nahi", "nope"})
 
 
 @dataclass
@@ -61,8 +66,17 @@ def check_resume(session: Session, user_id: str, thread: dict) -> Optional[str]:
     return None
 
 
-def _store_reply(db, session: Session, text: str, run_id=None) -> None:
-    db.add(Message(session_id=session.session_id, role="assistant", content=text, langsmith_run_id=run_id))
+def _store_reply(db, session: Session, text: str, run_id=None, payload: dict = None) -> None:
+    payload_str = json.dumps(payload) if payload else None
+    db.add(
+        Message(
+            session_id=session.session_id,
+            role="assistant",
+            content=text,
+            langsmith_run_id=run_id,
+            payload=payload_str,
+        )
+    )
     db.commit()
     logger.info(f"request_id={get_request_id()} | Assistant message stored")
 
@@ -97,6 +111,24 @@ def start_turn(db, request_obj: Request, chat_request: ChatRequest, x_session_id
     if turn.refusal:
         return turn
     if chat_request.confirm is None:
+        word = chat_request.message.strip().lower()
+        is_yes = word in _YES_WORDS
+        is_no = word in _NO_WORDS
+        if is_yes or is_no:
+            graph_state = router_graph.get_state(thread)
+            if graph_state.interrupts:
+                # Typed yes/no during a cancel interrupt → same owner check as the button
+                turn.refusal = check_resume(session, user_id, thread)
+                if not turn.refusal:
+                    turn.graph_input = Command(resume={"confirm": is_yes, "user_id": user_id})
+                return turn
+            pending_q = graph_state.values.get("pending_question") or {}
+            if is_yes and pending_q.get("type") == "offer":
+                # "yes" to an unavailable-product offer → search for the suggestion
+                suggestion = (pending_q.get("search") or {}).get("product") or ""
+                history = load_conversation_history(db, session.session_id)
+                turn.graph_input = new_turn(suggestion, user_id, session.session_id, history)
+                return turn
         history = load_conversation_history(db, session.session_id)
         turn.graph_input = new_turn(
             chat_request.message, user_id, session.session_id, history, filter_edit=chat_request.remove_filter
@@ -122,7 +154,16 @@ def finish_turn(db, turn: Turn, chat_request: ChatRequest, graph_result: dict, r
     )
     if run_id:
         threading.Thread(target=_submit_turn_feedback, args=(run_id, chat_request.message, text), daemon=True).start()
-    _store_reply(db, turn.session, text, run_id)
+    products = product_cards(graph_result) if not action else None
+    orders = graph_result.get("listed_orders") if not action else None
+    active_filters = graph_result.get("active_filters")
+    payload = {
+        "active_filters": active_filters,
+        "products": products,
+        "orders": orders,
+        "action": action,
+    }
+    _store_reply(db, turn.session, text, run_id, payload=payload)
     _observe(turn, "answered")
     return ChatResponse(
         session_id=turn.session.session_id,
@@ -130,9 +171,9 @@ def finish_turn(db, turn: Turn, chat_request: ChatRequest, graph_result: dict, r
         response=text,
         action=action,
         run_id=run_id,
-        active_filters=graph_result.get("active_filters"),
-        products=product_cards(graph_result) if not action else None,
-        orders=graph_result.get("listed_orders") if not action else None,
+        active_filters=active_filters,
+        products=products,
+        orders=orders,
     )
 
 

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text
 from sqlalchemy.sql import func
 from app.db.database import Base
 
@@ -12,3 +12,4 @@ class Message(Base):
     content = Column(String, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     langsmith_run_id = Column(String, nullable=True)
+    payload = Column(Text, nullable=True)  # JSON: active_filters, products, orders, action

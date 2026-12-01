@@ -276,6 +276,7 @@ def new_turn(user_message: str, user_id: str, session_id: str, conversation_hist
         "listed_orders": None,
         "escalation": None,
         "ticket": None,
+        "pending_question": None,
         "final_response": None,
     }
 
