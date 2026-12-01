@@ -188,12 +188,7 @@ def ground_product(patch: dict, message: str, previous: dict) -> dict:
         # name doesn't appear in that word, the model is guessing — use the message word directly.
         msg_word = message.strip().lower()
         extracted = (patch.get("product") or "").lower()
-        if (
-            msg_word
-            and " " not in msg_word
-            and extracted
-            and msg_word not in extracted
-        ):
+        if msg_word and " " not in msg_word and extracted and msg_word not in extracted:
             return {**patch, "product": None, "not_carried": msg_word}
         return patch
     product = patch.get("product")
@@ -485,12 +480,16 @@ def rank_products(state: ProductState) -> dict:
     prefs = state.get("preferences") or {}
     if config.PRODUCT_RANKER == "off":  # the search order as it is (evals measure retrieval this way)
         return {
-            "ranked_products": _dedup_for_display([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[:5]
+            "ranked_products": _dedup_for_display([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[
+                :5
+            ]
         }
     deduped = _dedup_by_title(candidates)
     if len(deduped) == 1:
         # Skip the ranker when there's only one distinct product — it can only confirm it.
-        return {"ranked_products": _dedup_for_display([{**deduped[0], "llm_tier": 0, "score": score(deduped[0], prefs)}])}
+        return {
+            "ranked_products": _dedup_for_display([{**deduped[0], "llm_tier": 0, "score": score(deduped[0], prefs)}])
+        }
     listing = "\n".join(
         f"{i}. {p['name'][:60]} | ₹{p['price']} | {p['rating']}★ | {p.get('brand') or 'N/A'}"
         for i, p in enumerate(deduped, 1)
