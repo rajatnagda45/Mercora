@@ -12,6 +12,21 @@ Newest first. `/handoff` adds an entry at the end of every session. Keep entries
 - **Commits:**
 -->
 
+## 2026-12-01 · Phase 7 workstreams A2/A4/B/C3/C4/C5/E/G · code quality and test coverage
+- **Done:**
+  - **A4**: split `product_agent.py` (666 lines) into `product_prefs.py` + `product_rank.py`; `product_agent.py` now ≈ 300 lines. 477 tests pass, 93% coverage.
+  - **B**: `app/api/auth.py` coverage 65% → 94%; `app/core/redact.py` 65% → 81%. Added OAuth callback tests (mocked) and redact non-string passthrough.
+  - **C3**: `pip-audit` added to CI lint stage (flags known CVEs in dependencies).
+  - **C4**: Threading test verifies `check_turn` lock prevents 5 concurrent callers bypassing a 1-request-per-minute limit.
+  - **C5**: 8 indirect prompt-injection resistance tests (0 tokens): product names with injected text render as text, not instructions; safety floor fires even when model disagrees; `cancel_order_in_db` unreachable from any model-callable path.
+  - **A2**: audited sync-DB-in-async handlers; chat routes are correctly sync (FastAPI thread pool); converted `demo_shopper` from async to sync; documented findings in ADR 0026.
+  - **E**: `--unreviewed` and `--mark-reviewed` flags added to `eval/label_queries.py` for 95 pending label reviews.
+- **Measured:** 492 unit tests pass, coverage 93%, black + flake8 clean (branch `phase-7-gaps`).
+- **Decisions:** [ADR 0026](decisions/0026-sync-db-in-async-handlers.md)
+- **Open questions:** renamed catalog precision@3 drop (needs live eval run); 95 label queries still unreviewed.
+- **Next:** push PR for `phase-7-gaps`; then workstreams D (frontend), F (cold start/Trivy), G (docs update).
+- **Commits:** on `phase-7-gaps`.
+
 ## 2026-12-01 · Phase 7-E · AI quality: 45/51 → 51/51 baseline, all six failing conversations fixed
 - **Done:**
   - `s16`: Python override in `router.classify()` — "resolve support issues" → intent=unclear.
