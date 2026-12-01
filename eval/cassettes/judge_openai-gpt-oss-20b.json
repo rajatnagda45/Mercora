@@ -140,6 +140,21 @@
    "risk": "none"
   }
  },
+ "16c30df5322db64537a63afaa569c25c": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1400,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "other",
+   "order_id": "ORD-7003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "17a44abfa63dbae28049c88df318885b": {
   "agent": "product",
   "message": "So far: {} | Message: mujhe 1500 ke andar achhe earphones chahiye",
@@ -284,6 +299,21 @@
     8,
     9
    ]
+  }
+ },
+ "289ab2433b2c93fc1e67a653eadfb27a": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1285,
+  "value": {
+   "about_shown": false,
+   "intent": "order",
+   "issue": null,
+   "order_id": "ORD-7003",
+   "reply": null,
+   "risk": "none"
   }
  },
  "2a38e5b931f1dfbdd1dc992566353d76": {
@@ -597,6 +627,21 @@
   "model": "openai/gpt-oss-20b",
   "node": "classify",
   "total_tokens": 1370,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "6b1b43fa03115613f8233b0970b8df85": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1363,
   "value": {
    "about_shown": false,
    "intent": "product",
@@ -1058,6 +1103,21 @@
    "risk": "none"
   }
  },
+ "aea5f5dcd89e446d3b4f0687933e12a2": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1327,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "refund_request",
+   "order_id": "ORD-7003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "b0d1659ad3cc72005095217b581466e5": {
   "agent": "product",
   "message": "User request: \"these are all the same watch. show different brands, up to 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. Newly Launched",
@@ -1174,6 +1234,21 @@
     9,
     10
    ]
+  }
+ },
+ "bb001e31b8e9d2e9c72ce9bdb9b8e6e1": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1342,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "policy_question",
+   "order_id": null,
+   "reply": "Our return policy allows you to return any item within 30 days of delivery. You can initiate a return through your order history or by contacting our support team. Let me know if you need help starting a return or have any other questions!",
+   "risk": "none"
   }
  },
  "bc3b7fadee6beba725d9e479847186a6": {
@@ -1518,6 +1593,21 @@
    "min_rating": null,
    "not_carried": null,
    "product": "electric kettle"
+  }
+ },
+ "f093ecde3544a8df19e260f0915e4dd8": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1401,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "f0e344addd4807dd2ddbbb7dcbff8db7": {
