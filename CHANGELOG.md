@@ -23,7 +23,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `app/api/auth.py`: `demo_shopper` from `async def` → `def` (no awaitables in that path)
 - auth.py coverage: 65% → 96%; redact.py: 65% → 81%
 - `hybrid.py` coverage: 97%; `order_tools.py`: 100%
-- Unit test count: 430 → 492; overall coverage: 89% → 94%
+- Unit test count: 430 → 498; overall coverage: 89% → 95%
 - README and CASE_STUDY updated with current numbers
 
 ---

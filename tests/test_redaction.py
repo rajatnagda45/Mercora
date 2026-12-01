@@ -59,3 +59,38 @@ def test_trace_anonymizer_returns_false_when_import_fails(monkeypatch):
 
     monkeypatch.setattr(builtins, "__import__", _fail_langsmith)
     assert redact.install_trace_anonymizer() is False
+
+
+def test_trace_anonymizer_installs_when_langsmith_available(monkeypatch):
+    """install_trace_anonymizer returns True when langsmith is importable."""
+    monkeypatch.setenv("LANGCHAIN_TRACING_V2", "true")
+    monkeypatch.setenv("LANGCHAIN_API_KEY", "ci-mock-key")
+
+    mock_client = object()
+    mock_anonymizer = object()
+
+    class _FakeRunTrees:
+        _CLIENT = None
+
+    class _FakeClient:
+        def __new__(cls, *a, **kw):
+            return mock_client
+
+    import sys
+    import types
+
+    ls_mod = types.ModuleType("langsmith")
+    ls_mod.Client = _FakeClient
+    ls_anon = types.ModuleType("langsmith.anonymizer")
+    ls_anon.create_anonymizer = lambda patterns: mock_anonymizer
+    ls_rt = types.ModuleType("langsmith.run_trees")
+    ls_rt._CLIENT = None
+
+    with monkeypatch.context() as mp:
+        mp.setitem(sys.modules, "langsmith", ls_mod)
+        mp.setitem(sys.modules, "langsmith.anonymizer", ls_anon)
+        mp.setitem(sys.modules, "langsmith.run_trees", ls_rt)
+        result = redact.install_trace_anonymizer()
+
+    assert result is True
+    assert ls_rt._CLIENT is mock_client

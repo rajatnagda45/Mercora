@@ -134,7 +134,7 @@ Every number below is reproducible at zero token cost via cassette replay. The C
 | p95 latency (20 concurrent users) | **1.3 s**, 0 / 377 requests failed | Locust load test, 2026-11-25 |
 | Safety alert latency | Discord alert posted **before** the reply, 1.7 s end-to-end | Live site, 2026-11-24 |
 | CI | All evals replay at 0 tokens; nothing machine-specific recomputed | 5 green runs; fixture from `git archive HEAD` |
-| Unit tests | 492, coverage 94% | `pytest` |
+| Unit tests | 498, coverage 95% | `pytest` |
 
 ---
 
@@ -244,7 +244,7 @@ docker compose restart app
 Open http://localhost:8000 and press **Try as a demo shopper**.
 
 ```bash
-make test   # 492 unit tests, 94% coverage
+make test   # 498 unit tests, 95% coverage
 make lint   # black + flake8
 make eval   # replay all evals at 0 tokens (needs CI_DATABASE_URL)
 ```
