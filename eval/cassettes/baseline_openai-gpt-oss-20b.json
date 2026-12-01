@@ -874,6 +874,21 @@
    "product": null
   }
  },
+ "1f3eb5bb5963331db28b36d6ae6d6329": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1254,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "damaged_delivery",
+   "order_id": "ORD-2004",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "211343d1e0c417f67fbaaebe9e9f3f53": {
   "agent": "product",
   "message": "So far: {} | Message: sony headphones",
@@ -4698,6 +4713,21 @@
    ]
   }
  },
+ "9c3fde2275e1b5c559e84ce20f331cd1": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1251,
+  "value": {
+   "about_shown": false,
+   "intent": "order",
+   "issue": null,
+   "order_id": "ORD-2003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "9c844a6bedf439ceb04438990f40c2e5": {
   "agent": "product",
   "message": "Previous: {\"product\": \"smartwatch\", \"features\": [\"calling\"]} | Message: under 2000",
@@ -7699,6 +7729,21 @@
    "intent": "product",
    "issue": null,
    "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "fe977ec76b7e8bddf9e48b25a3256cb6": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1254,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "cancel",
+   "order_id": "ORD-2005",
    "reply": null,
    "risk": "none"
   }
