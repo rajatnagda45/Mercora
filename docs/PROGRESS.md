@@ -12,6 +12,18 @@ Newest first. `/handoff` adds an entry at the end of every session. Keep entries
 - **Commits:**
 -->
 
+## 2026-12-01 · Phase 7 (session 2) · Trivy CI, staging ADR, coverage to 95%
+- **Done:**
+  - **F3**: Trivy container scan added after Docker build in CI (non-blocking, SARIF to GitHub Security tab, HIGH+CRITICAL).
+  - **F2**: ADR 0027: staging environment is out of scope; CI pipeline is the safety net.
+  - **G2**: README (498 tests / 95% coverage / Trivy in security row / code map updated for split modules), CASE_STUDY, CHANGELOG (Phase 7 entry), ROADMAP (Phase 7 row, scorecard ~8.5).
+  - Duplicate `TestSupportTools` classes removed; `get_open_ticket_for_order` and shipment non-200 path covered. `langsmith` anonymizer install path covered via module injection.
+  - `support_tools.py` 73% → 100%; `shipment_tools.py` 85% → 100%; `redact.py` 81% → 100%.
+- **Measured:** 498 unit tests pass, coverage 95%, black + flake8 clean.
+- **Decisions:** ADR 0027
+- **Next:** merge `phase-7-gaps` once CI is green; remaining items: D (frontend), A3/A5 (load test, Redis), E items (retrieval ablation, needs tokens).
+- **Commits:** `796e9c1`, `7d6286e` on `phase-7-gaps`.
+
 ## 2026-12-01 · Phase 7 workstreams A2/A4/B/C3/C4/C5/E/G · code quality and test coverage
 - **Done:**
   - **A4**: split `product_agent.py` (666 lines) into `product_prefs.py` + `product_rank.py`; `product_agent.py` now ≈ 300 lines. 477 tests pass, 93% coverage.
