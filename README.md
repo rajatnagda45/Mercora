@@ -173,7 +173,7 @@ Every number below is reproducible at zero token cost via cassette replay. The C
 | Observability | Prometheus metrics (`/metrics`), structured JSON logs, LangSmith traces, Grafana + Loki |
 | Evals | 100 labelled queries, 51 + 15 + 6 conversation sets, cassette record/replay, CI gate |
 | Load test | Locust, 20 users, 3-min run, 0 errors |
-| Security | Security headers middleware, CORS env config, startup env-var validation, gitleaks + pip-audit + Trivy in CI |
+| Security | Security headers middleware, CORS env config, JWT fail-fast, CSRF origin check, startup env-var validation, gitleaks + pip-audit + Trivy in CI (report-only: 68 upstream CVEs across 17 packages require a coordinated chain upgrade; tracked in Phase 8) |
 | Infra | Docker Compose (local), GitHub Actions CI, Render (live), Neon (serverless Postgres), Helm chart |
 
 ---
