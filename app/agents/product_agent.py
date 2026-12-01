@@ -134,7 +134,8 @@ def ask_for_preferences(state: ProductState) -> dict:
 
 
 def respond_unavailable(state: ProductState) -> dict:
-    """Deterministic reply for a kind of product we don't sell."""
+    """Deterministic reply for a kind of product we don't sell. Clears preferences so the refused
+    type never leaks into the next search turn."""
     info = state.get("not_carried") or {}
     item = info.get("item") or "that"
     suggestion = info.get("suggestion")
@@ -143,7 +144,22 @@ def respond_unavailable(state: ProductState) -> dict:
         reply += f" Would you like to see our {suggestion} range instead?"
     else:
         reply += f" Here's what we do carry:\n\n{CATALOG_BLURB}"
-    return {"final_response": reply}
+    pending = (
+        {
+            "type": "offer",
+            "search": {"product": suggestion},
+            "text": f"Would you like to see our {suggestion} range instead?",
+        }
+        if suggestion
+        else None
+    )
+    return {
+        "final_response": reply,
+        "preferences": EMPTY_PREFERENCES,
+        "active_filters": [],
+        "relaxed_filters": [],
+        "pending_question": pending,
+    }
 
 
 def route_after_extraction(state: ProductState) -> Literal["search", "ask", "unavailable"]:

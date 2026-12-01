@@ -81,5 +81,52 @@ def ensure_support_ticket_priority_column() -> None:
         conn.commit()
 
 
+def ensure_order_date_columns() -> None:
+    """Add ordered_at / delivered_at / expected_at to orders on older databases."""
+    inspector = inspect(engine)
+    if "orders" not in inspector.get_table_names():
+        return
+
+    existing = {c["name"] for c in inspector.get_columns("orders")}
+    new_cols = ["ordered_at", "delivered_at", "expected_at"]
+    missing = [c for c in new_cols if c not in existing]
+    if not missing:
+        return
+
+    # Postgres uses TIMESTAMPTZ; SQLite accepts DATETIME (type affinity NUMERIC).
+    is_pg = engine.dialect.name == "postgresql"
+    col_type = "TIMESTAMPTZ" if is_pg else "DATETIME"
+    with engine.connect() as conn:
+        for col in missing:
+            conn.execute(text(f"ALTER TABLE orders ADD COLUMN {col} {col_type}"))
+        conn.commit()
+
+
+def ensure_product_variant_group_column() -> None:
+    """Add variant_group_id to products on databases that pre-date Task 10."""
+    inspector = inspect(engine)
+    if "products" not in inspector.get_table_names():
+        return
+    existing = {c["name"] for c in inspector.get_columns("products")}
+    if "variant_group_id" in existing:
+        return
+    with engine.connect() as conn:
+        conn.execute(text("ALTER TABLE products ADD COLUMN variant_group_id VARCHAR"))
+        conn.commit()
+
+
+def ensure_message_payload_column() -> None:
+    """Add the payload column to messages on databases that pre-date Task 9."""
+    inspector = inspect(engine)
+    if "messages" not in inspector.get_table_names():
+        return
+    existing = {c["name"] for c in inspector.get_columns("messages")}
+    if "payload" in existing:
+        return
+    with engine.connect() as conn:
+        conn.execute(text("ALTER TABLE messages ADD COLUMN payload TEXT"))
+        conn.commit()
+
+
 if __name__ == "__main__":
     migrate_schema()

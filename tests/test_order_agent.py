@@ -1,10 +1,12 @@
 """Order agent: deterministic lookup (owner-only) and status replies."""
 
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import pytest
 
 import app.agents.order_agent as oa
+from app.core import clock as _clock
 
 ORDERS = [
     {"order_id": "ORD-2004", "product_name": "Croma 500W Mixer Grinder", "status": "delivered"},
@@ -76,7 +78,7 @@ class TestOrderStatus:
     @pytest.mark.parametrize(
         "status,phrase",
         [
-            ("delivered", "has been delivered"),
+            ("delivered", "was delivered"),
             ("shipped", "has shipped"),
             ("out_for_delivery", "is out for delivery"),
             ("processing", "being prepared"),
@@ -88,7 +90,9 @@ class TestOrderStatus:
         with patch.object(oa, "fetch_tracking_info", return_value=None):
             assert phrase in oa.order_status({"order_data": _order(status)})["final_response"]
 
-    def test_shipped_with_carrier_and_live_tracking(self):
+    def test_shipped_with_carrier_and_live_tracking(self, monkeypatch):
+        frozen = datetime(2026, 1, 1, tzinfo=timezone.utc)  # so "2026-06-06" formats as "6 Jun"
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
         live = {"status": "In Transit", "current_location": "Mumbai Hub", "estimated_delivery": "2026-06-06"}
         order = _order("shipped", carrier="DTDC", tracking_id="TRK-1")
         with patch.object(oa, "fetch_tracking_info", return_value=live) as track:
@@ -96,7 +100,51 @@ class TestOrderStatus:
         track.assert_called_once_with("TRK-1")
         text = out["final_response"]
         assert "with DTDC" in text and "In Transit at Mumbai Hub" in text
-        assert "Expected delivery: 2026-06-06" in text and "Tracking ID: TRK-1" in text
+        assert "6 Jun" in text and "Tracking ID: TRK-1" in text
+
+    def test_delivered_with_date_includes_return_window(self, monkeypatch):
+        frozen = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        delivered = (frozen - timedelta(days=7)).isoformat()
+        out = oa.order_status({"order_data": _order("delivered", delivered_at=delivered)})
+        text = out["final_response"]
+        assert "was delivered on 25 Nov" in text
+        # Return window: 30 - 7 = 23 days left
+        assert "23 days left" in text
+
+    def test_delivered_expired_window(self, monkeypatch):
+        frozen = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        delivered = (frozen - timedelta(days=35)).isoformat()
+        text = oa.order_status({"order_data": _order("delivered", delivered_at=delivered)})["final_response"]
+        assert "return window" in text and "closed" in text
+
+    def test_processing_includes_cancel_note(self):
+        with patch.object(oa, "fetch_tracking_info", return_value=None):
+            text = oa.order_status({"order_data": _order("processing")})["final_response"]
+        assert "can still be cancelled" in text
+
+    def test_in_transit_late_flag(self, monkeypatch):
+        frozen = datetime(2026, 12, 5, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        past = (frozen - timedelta(days=2)).isoformat()
+        order = _order("in transit", expected_at=past, carrier="FakeExpress", tracking_id=None)
+        with patch.object(oa, "fetch_tracking_info", return_value=None):
+            text = oa.order_status({"order_data": order})["final_response"]
+        assert "running late" in text
+
+    def test_in_transit_with_expected_at_uses_it_over_carrier(self, monkeypatch):
+        """order's expected_at takes priority over carrier estimated_delivery."""
+        frozen = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        future = (frozen + timedelta(days=4)).isoformat()
+        order = _order("shipped", expected_at=future, carrier="X", tracking_id="TRK-X")
+        live = {"status": "In Transit", "current_location": "Hub", "estimated_delivery": "2026-06-06"}
+        with patch.object(oa, "fetch_tracking_info", return_value=live):
+            text = oa.order_status({"order_data": order})["final_response"]
+        # 6 Jun is the carrier date; order expected_at is "6 Dec" — only the order date should appear
+        assert "6 Dec" in text
+        assert "6 Jun" not in text
 
 
 def test_graph_end_to_end():
@@ -104,6 +152,5 @@ def test_graph_end_to_end():
         oa, "fetch_order_from_db", return_value=dict(ORDERS[0], carrier="BlueDart", tracking_id="TRK-2004")
     ), patch.object(oa, "fetch_tracking_info", return_value=None):
         out = oa.order_agent_graph.invoke({"user_id": "demo-user-1", "order_id": "ORD-2004"})
-    assert out["final_response"].startswith(
-        "**Croma 500W Mixer Grinder** (order ORD-2004) has been delivered."  # neutral: no "Good news!"
-    )
+    # neutral: no "Good news!", includes policy line
+    assert out["final_response"].startswith("**Croma 500W Mixer Grinder** (order ORD-2004) was delivered.")

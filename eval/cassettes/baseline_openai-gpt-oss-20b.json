@@ -1,4 +1,19 @@
 {
+ "00361952dd2591a0ae74b217316d1e13": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: something to keep me warm this winter\nAssistant: Here's what I found:\n\n1. **Melbon VM-905 2000W Room Heater** — Melbon\n   ₹998 · 4.6/5\n\n2. **100",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1189,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "00612158c975b3ca89455184f3b485d1": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: hi\nAssistant: Hi! I'm the Mercora assistant. I can help you find products, check an order, or sort out a problem with one. What do you need?\nMes",
@@ -224,6 +239,21 @@
     9,
     10
    ]
+  }
+ },
+ "08146aec44ff927aaea694a08fe65ec0": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: I need a wireless mouse\nAssistant: Here's what I found:\n\n1. **Amazon Basics Wireless Mouse 2.4 GHz** — Amazon\n   ₹499 · 5.0/5\n\n2. **Logitech Peb",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1199,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "08890034d21114b3a5e09dbd04f6d865": {
@@ -842,6 +872,21 @@
    "min_rating": null,
    "not_carried": null,
    "product": null
+  }
+ },
+ "1f3eb5bb5963331db28b36d6ae6d6329": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1254,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "damaged_delivery",
+   "order_id": "ORD-2004",
+   "reply": null,
+   "risk": "none"
   }
  },
  "211343d1e0c417f67fbaaebe9e9f3f53": {
@@ -1818,6 +1863,25 @@
    ]
   }
  },
+ "3eb0a3c3f1f97bf4d7a950eb21f1e4a5": {
+  "agent": "product",
+  "message": "User request: \"bajaj smartwatches\"\n\nProducts:\n1. Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth Ca | ₹2199 | 4.2★ | Fire-Boltt\n2. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 \" & 60 Sports",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 566,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
  "3f015850ac4b2a6262d1f07c419d7252": {
   "agent": "product",
   "message": "So far: {} | Message: smartwatches under 3000",
@@ -1864,6 +1928,21 @@
    "risk": "none"
   }
  },
+ "41b7fdd170558035ada4e89dd661b9b6": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: I need a wireless mouse\nAssistant: Here's what I found:\n\n1. **Amazon Basics Wireless Mouse 2.4 GHz** — Amazon\n   ₹499 · 5.0/5\n\n2. **Logitech Peb",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1291,
+  "value": {
+   "about_shown": false,
+   "intent": "unclear",
+   "issue": null,
+   "order_id": null,
+   "reply": "Hi! I can help you find products, check an order, or sort out a problem with one. What do you need?",
+   "risk": "none"
+  }
+ },
  "41fbedfda0de2a4bc6df9e692eb5cb71": {
   "agent": "product",
   "message": "User request: \"under 1000\"\n\nProducts:\n1. Logitech M221 Wireless Mouse, Silent Buttons, 2.4 GHz with U | ₹799 | 4.4★ | Logitech\n2. Lenovo 400 Wireless Mouse, 1200DPI Optical Sensor, 2.4GHz Wi | ₹629 | ",
@@ -1893,6 +1972,21 @@
   "node": "classify",
   "total_tokens": 999,
   "value": {
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "43a3c651b5683bc81a4eadd26121fa7b": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: show me some TVs\nAssistant: Here's what I found:\n\n1. **Samsung 43\" Crystal 4K Smart LED TV** — Samsung\n   ₹30,990 · 4.3/5\n\n2. **VU 55\" GloLED 4K",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1238,
+  "value": {
+   "about_shown": false,
    "intent": "product",
    "issue": null,
    "order_id": null,
@@ -2600,6 +2694,21 @@
    ]
   }
  },
+ "5cc1a5abfa3bd38d860c64a60f1844ba": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1245,
+  "value": {
+   "about_shown": false,
+   "intent": "order",
+   "issue": null,
+   "order_id": "ORD-2003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "5daa44fbc235f5431e3042fc537fa7f2": {
   "agent": "product",
   "message": "User request: \"under 1000\"\n\nProducts:\n1. Amazon Basics Wireless Mouse | 2.4 GHz Connection, 1600 DPI  | ₹499 | 5.0★ | Amazon\n2. Logitech M235 Wireless Mouse, 1000 DPI Optical Tracking, 12  | ₹699 | 4.",
@@ -2944,6 +3053,21 @@
   "node": "classify",
   "total_tokens": 1001,
   "value": {
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "663db2c064719ccee15e148fc53d58fb": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: geyser under 5000\nAssistant: Here's what I found:\n\n1. **Havells Instanio 1L 3KW Instant Water Heater** — Havells\n   ₹2,599 · 4.4/5\n\n2. **Bajaj N",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1319,
+  "value": {
+   "about_shown": false,
    "intent": "product",
    "issue": null,
    "order_id": null,
@@ -3837,6 +3961,21 @@
    ]
   }
  },
+ "83fc8c66e7e6e70f6571442816999ce0": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1251,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "damaged_delivery",
+   "order_id": "ORD-2004",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "84646e19a92e350eee277397a5314dc1": {
   "agent": "product",
   "message": "User request: \"wireless mouse\"\n\nProducts:\n1. Amazon Basics Wireless Mouse | 2.4 GHz Connection, 1600 DPI  | ₹499 | 5.0★ | Amazon\n2. Logitech M331 Silent Plus Wireless Mouse, 2.4GHz with USB Na | ₹1295",
@@ -4450,6 +4589,23 @@
    ]
   }
  },
+ "99b9097ce27d3ddd9d25daf821564961": {
+  "agent": "product",
+  "message": "So far: {} | Message: redmi charger",
+  "model": "openai/gpt-oss-20b",
+  "node": "extract_preferences",
+  "total_tokens": 1300,
+  "value": {
+   "brand": "Redmi",
+   "clear": [],
+   "features": [],
+   "max_price": null,
+   "min_price": null,
+   "min_rating": null,
+   "not_carried": null,
+   "product": "charger"
+  }
+ },
  "9a7e97eaeb46d6879a3c300e7fe856be": {
   "agent": "router",
   "message": "Their orders: not signed in.\nMessage: hi",
@@ -4555,6 +4711,21 @@
     2,
     3
    ]
+  }
+ },
+ "9c3fde2275e1b5c559e84ce20f331cd1": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1251,
+  "value": {
+   "about_shown": false,
+   "intent": "order",
+   "issue": null,
+   "order_id": "ORD-2003",
+   "reply": null,
+   "risk": "none"
   }
  },
  "9c844a6bedf439ceb04438990f40c2e5": {
@@ -4668,6 +4839,25 @@
    "order_id": "ORD-2004",
    "reply": null,
    "risk": "none"
+  }
+ },
+ "a04fd200556d6f5f5287c33929418b4d": {
+  "agent": "product",
+  "message": "User request: \"smartwatches under 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. boAt Xtend Smartwatch with Alexa Built-in, 1.69” HD Di",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 604,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
   }
  },
  "a0aeb3a00374afb4174697a911532c26": {
@@ -5352,6 +5542,21 @@
    "min_rating": null,
    "not_carried": null,
    "product": null
+  }
+ },
+ "b55cbd8eaa8ce02e12800ea92de2310d": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: show me a mouse\nAssistant: Here's what I found:\n\n1. **Amazon Basics Wireless Mouse 2.4 GHz** — Amazon\n   ₹499 · 5.0/5\n\n2. **Logitech Pebble M350",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1220,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "b57d45e302c15a645b559ab021ae2301": {
@@ -6456,6 +6661,21 @@
    "product": null
   }
  },
+ "d8753c58e7063fcccb675c0dec5d509a": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1245,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "cancel",
+   "order_id": "ORD-2005",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "d89b4006195b8f7e2df22dc685444c99": {
   "agent": "product",
   "message": "Previous: {\"product\": \"air fryer\", \"min_rating\": 4.0} | Message: under 6000",
@@ -6713,6 +6933,31 @@
   "value": {
    "exact": [],
    "same_kind": []
+  }
+ },
+ "e31fcbac17f275cadc4eb4999c5c94e9": {
+  "agent": "product",
+  "message": "User request: \"what about Fire-Boltt\"\n\nProducts:\n1. Fire-Boltt Tank 1.85\" Bluetooth Calling Smart Watch, 123 Spo | ₹2999 | 4.4★ | Fire-Boltt\n2. Fire-Boltt Phoenix Smart Watch with Bluetooth Calling 1.",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 548,
+  "value": {
+   "exact": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   }
  },
  "e44639732608186ce12afffa22fb8152": {
@@ -6984,6 +7229,21 @@
   "model": "openai/gpt-oss-20b",
   "node": "classify",
   "total_tokens": 1312,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "ed1dcdbf5e547f84b7e59e8a8bc5ac93": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: geyser under 5000\nAssistant: Here's what I found:\n\n1. **Havells Instanio 1L 3KW Instant Water Heater** — Havells\n   ₹2,599 · 4.4/5\n\n2. **Bajaj N",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1224,
   "value": {
    "about_shown": false,
    "intent": "product",
@@ -7469,6 +7729,21 @@
    "intent": "product",
    "issue": null,
    "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "fe977ec76b7e8bddf9e48b25a3256cb6": {
+  "agent": "router",
+  "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1254,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "cancel",
+   "order_id": "ORD-2005",
    "reply": null,
    "risk": "none"
   }

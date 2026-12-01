@@ -39,23 +39,36 @@ def _display_key(p: dict) -> str:
     return re.sub(r"[^a-z0-9]+", " ", _COLOUR_WORDS.sub(" ", raw)).strip()
 
 
+def _group_key(p: dict) -> str:
+    """The key used to collapse colour/size variants of the same model into one card.
+    Uses the DB-assigned variant_group_id when available, otherwise falls back to the
+    colour-stripped display key — same logic as the eval runner's COLOUR_WORDS check."""
+    return p.get("variant_group_id") or _display_key(p)
+
+
 def _dedup_by_title(products: list) -> list:
-    seen: set = set()
+    """Remove exact-title duplicates AND variant-group duplicates before the LLM ranker sees
+    candidates. Keeps the first representative of each group by title order."""
+    seen_title: set = set()
+    seen_group: set = set()
     out = []
     for p in products:
-        k = _title_key(p)
-        if k not in seen:
-            seen.add(k)
-            out.append(p)
+        tk = _title_key(p)
+        gk = _group_key(p)
+        if tk in seen_title or gk in seen_group:
+            continue
+        seen_title.add(tk)
+        seen_group.add(gk)
+        out.append(p)
     return out
 
 
 def _dedup_for_display(products: list) -> list:
-    """Like _dedup_by_title but strips colour words — removes colour-variant duplicates from the reply."""
+    """Remove colour/size variants from reply candidates using the group key."""
     seen: set = set()
     out = []
     for p in products:
-        k = _display_key(p)
+        k = _group_key(p)
         if k not in seen:
             seen.add(k)
             out.append(p)
@@ -197,9 +210,28 @@ def differences(prefs: dict, shown: list, relaxed: list) -> list:
     return notes
 
 
+def _brand_diverse(products: list, prefs: dict) -> list:
+    """When no specific brand was requested, pick the top 3 from different brands.
+    Keeps the ranked order: iterate in rank order, pick the first of each brand, then append the rest.
+    Does not reorder when a brand was requested (the shopper chose that brand)."""
+    if prefs.get("brand") or len(products) <= 3:
+        return products
+    top3, rest = [], []
+    seen_brands: set = set()
+    for p in products:
+        brand = (p.get("brand") or "").lower()
+        if len(top3) < 3 and brand not in seen_brands:
+            top3.append(p)
+            seen_brands.add(brand)
+        else:
+            rest.append(p)
+    return top3 + rest
+
+
 def format_recommendations(state: ProductState) -> dict:
     prefs = state.get("preferences") or {}
-    top3 = (state.get("ranked_products") or [])[:3]
+    ranked = state.get("ranked_products") or []
+    top3 = _brand_diverse(ranked[:5], prefs)[:3]
     relaxed = state.get("relaxed_filters") or []
     notes = [n for n in [_brand_note(prefs, top3).strip(), *differences(prefs, top3, relaxed)] if n]
     lines = ["\n".join(notes) + "\n" if notes else "Here's what I found:\n"]

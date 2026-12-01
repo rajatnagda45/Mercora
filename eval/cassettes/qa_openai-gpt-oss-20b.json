@@ -175,6 +175,30 @@
    "product": "iron"
   }
  },
+ "2873faf666f4042802c764d0cb77245d": {
+  "agent": "product",
+  "message": "Listed products:\n1. JBL Go 2 Portable Bluetooth Speaker — ₹1999\n2. boAt Stone 650 Bluetooth Speaker — ₹1799\n3. Fuze Pint Wireless Mini Bluetooth Speaker with Mic — ₹899\n\nQuestion: which of these has t",
+  "model": "openai/gpt-oss-20b",
+  "node": "answer_question",
+  "total_tokens": 442,
+  "value": {
+   "content": "",
+   "tool_calls": [
+    {
+     "args": {
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     },
+     "id": "fc_aa20184f-d4e9-4be3-9e46-fd5d49fb1889",
+     "name": "compare_products",
+     "type": "tool_call"
+    }
+   ]
+  }
+ },
  "2ca49a85b52ec030a02c470f0b913175": {
   "agent": "product",
   "message": "So far: {\"product\": \"mouse\", \"features\": [\"wireless\"]} | Message: only logitech",
@@ -225,6 +249,21 @@
    ]
   }
  },
+ "34463041cbc9396e38e89ffd75ff63e6": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: bluetooth speaker under 3000\nAssistant: Here's what I found:\n\n1. **JBL Go 2 Portable Bluetooth Speaker** — JBL\n   ₹1,999 · 4.3/5\n\n2. **boAt Ston",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1184,
+  "value": {
+   "about_shown": true,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "38ec617f20598364b94f5dfd3bf8d31e": {
   "agent": "router",
   "message": "Their orders: not signed in.\nRecent conversation:\nUser: bluetooth speaker under 3000\nAssistant: Here are my top recommendations for you:\n\n1. **JBL Go 2 Portable Bluetooth Speaker** — JBL\n   ₹1,999 · 4",
@@ -258,6 +297,17 @@
      "type": "tool_call"
     }
    ]
+  }
+ },
+ "3e7b4c4a98a9dbec274d58bc5771db0b": {
+  "agent": "product",
+  "message": "[{\"position\": 1, \"title\": \"JBL Go 2 Portable Bluetooth Speaker\", \"brand\": \"JBL\", \"price_rupees\": 1999, \"rating\": 4.3, \"attributes\": {\"kind\": \"bluetooth speaker\"}, \"description\": \"5 Hours of Playtime u",
+  "model": "openai/gpt-oss-20b",
+  "node": "answer_question",
+  "total_tokens": 1022,
+  "value": {
+   "content": "The JBL Go 2 has the highest rating at 4.3.  \nThe boAt Stone 650 follows with 4.2, and the Fuze Pint is 4.1.",
+   "tool_calls": []
   }
  },
  "468997d1721a9de61c74be62a8b85a74": {
@@ -475,6 +525,21 @@
    "risk": "none"
   }
  },
+ "8f9b612c0cefc13a9d27b49c1f2afc3d": {
+  "agent": "router",
+  "message": "Their orders: not signed in.\nRecent conversation:\nUser: wireless mouse\nAssistant: Here's what I found:\n\n1. **Amazon Basics Wireless Mouse 2.4 GHz** — Amazon\n   ₹499 · 5.0/5\n\n2. **Logitech Pebble M350 ",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1171,
+  "value": {
+   "about_shown": true,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "9313760a98448b52d03aed774e182313": {
   "agent": "router",
   "message": "Their orders: not signed in.\nMessage: iron under 1500",
@@ -509,6 +574,33 @@
     8,
     9,
     10
+   ]
+  }
+ },
+ "a0020ed8d1b7750b2575b4a43dcd3998": {
+  "agent": "product",
+  "message": "User request: \"smartwatch under 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. boAt Xtend Smartwatch with Alexa Built-in, 1.69” HD Disp",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 576,
+  "value": {
+   "exact": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
    ]
   }
  },

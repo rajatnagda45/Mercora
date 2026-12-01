@@ -1,4 +1,6 @@
-from pydantic import BaseModel, ConfigDict
+import json
+
+from pydantic import BaseModel, ConfigDict, field_validator
 from typing import List, Optional
 from datetime import datetime
 
@@ -20,6 +22,17 @@ class MessageResponse(BaseModel):
     role: str
     content: str
     created_at: datetime
+    payload: Optional[dict] = None
+
+    @field_validator("payload", mode="before")
+    @classmethod
+    def _parse_payload(cls, v):
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except (ValueError, TypeError):
+                return None
+        return v
 
 
 class SessionMessagesResponse(BaseModel):

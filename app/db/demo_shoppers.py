@@ -14,6 +14,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+from app.core import clock as _clock
 from app.core.logger import get_logger
 from app.models.message import Message
 from app.models.order import Order
@@ -28,13 +29,14 @@ DEMO_SHOPPER_DAYS = 2
 # Raised only for the local load test (eval/loadtest), where every simulated user shares one address.
 PER_IP_PER_HOUR = int(os.getenv("DEMO_SHOPPERS_PER_IP_HOUR", "5"))
 
-# (product name, status, carrier, tracking id): tracking ids the mock carrier API knows.
+# (product name, status, carrier, tracking id, ordered_days_ago, delivered_days_ago, expected_days_from_now)
+# None for dates that don't apply (e.g. delivered_at for processing orders).
 ORDERS = (
-    ("Philips GC1920/28 1440W Steam Iron", "delivered", "FakeExpress", "TRK-9002"),
-    ("boAt Rockerz 255 Pro+ Bluetooth Neckband", "in transit", "FakeExpress", "TRK-9001"),
-    ("Mi 108cm Full HD Android LED TV", "shipped", "FakeExpress", "TRK-9003"),
-    ("Logitech M221 Wireless Mouse", "processing", None, None),
-    ("Havells Aqua Plus 1.2L Electric Kettle", "processing", None, None),
+    ("Philips GC1920/28 1440W Steam Iron", "delivered", "FakeExpress", "TRK-9002", 10, 7, None),
+    ("boAt Rockerz 255 Pro+ Bluetooth Neckband", "in transit", "FakeExpress", "TRK-9001", 5, None, 3),
+    ("Mi 108cm Full HD Android LED TV", "shipped", "FakeExpress", "TRK-9003", 4, None, 4),
+    ("Logitech M221 Wireless Mouse", "processing", None, None, 1, None, 7),
+    ("Havells Aqua Plus 1.2L Electric Kettle", "processing", None, None, 1, None, 7),
 )
 
 _lock = threading.Lock()
@@ -71,8 +73,12 @@ def create_demo_shopper(db) -> tuple:
     user_id = f"{PREFIX}{secrets.token_hex(4)}"
     db.add(User(user_id=user_id, auth_provider="demo", name="Demo shopper"))
     order_ids = []
-    for product, status, carrier, tracking in ORDERS:
+    now = _clock._now()
+    for product, status, carrier, tracking, ordered_ago, delivered_ago, expected_in in ORDERS:
         order_id = _new_order_id(db)
+        ordered_at = now - timedelta(days=ordered_ago) if ordered_ago is not None else None
+        delivered_at = now - timedelta(days=delivered_ago) if delivered_ago is not None else None
+        expected_at = now + timedelta(days=expected_in) if expected_in is not None else None
         db.add(
             Order(
                 order_id=order_id,
@@ -81,6 +87,9 @@ def create_demo_shopper(db) -> tuple:
                 status=status,
                 carrier=carrier,
                 tracking_id=tracking,
+                ordered_at=ordered_at,
+                delivered_at=delivered_at,
+                expected_at=expected_at,
             )
         )
         db.flush()
