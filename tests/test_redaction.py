@@ -34,7 +34,28 @@ def test_app_loggers_have_the_filter():
     assert any(isinstance(f, redact.RedactingFilter) for f in get_logger("app.test.redaction").filters)
 
 
+def test_redact_passthrough_on_non_string():
+    assert redact.redact(None) is None
+    assert redact.redact("") == ""
+    assert redact.redact(42) == 42  # type: ignore[arg-type]
+
+
 def test_trace_anonymizer_only_when_tracing(monkeypatch):
     monkeypatch.setenv("LANGCHAIN_TRACING_V2", "false")
     monkeypatch.setenv("LANGSMITH_TRACING", "false")
+    assert redact.install_trace_anonymizer() is False
+
+
+def test_trace_anonymizer_returns_false_when_import_fails(monkeypatch):
+    monkeypatch.setenv("LANGCHAIN_TRACING_V2", "true")
+    import builtins
+
+    real_import = builtins.__import__
+
+    def _fail_langsmith(name, *args, **kwargs):
+        if "langsmith" in name:
+            raise ImportError("no langsmith")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", _fail_langsmith)
     assert redact.install_trace_anonymizer() is False
