@@ -88,6 +88,27 @@ class TestClassify:
         )
         assert result["intent"] == "product"
 
+    # Guard: typical order-management messages are not rerouted even with no order_id.
+    def test_show_my_orders_not_rerouted_to_product(self, monkeypatch):
+        monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")
+        close = {"type": "some product", "word": "product", "similarity": 0.80}
+        result = _classify(
+            RouteDecision(intent="order", order_id=None),
+            "show my orders",
+            close,
+        )
+        assert result["intent"] == "order"
+
+    def test_track_my_order_not_rerouted_to_product(self, monkeypatch):
+        monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")
+        close = {"type": "some product", "word": "product", "similarity": 0.80}
+        result = _classify(
+            RouteDecision(intent="order", order_id=None),
+            "where is my TV order?",
+            close,
+        )
+        assert result["intent"] == "order"
+
     # Guard: when an order IS identified, the catalog match must not override.
     def test_order_with_order_id_is_not_overridden_by_catalog(self, monkeypatch):
         monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")

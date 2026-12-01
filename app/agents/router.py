@@ -69,6 +69,17 @@ SAFETY_STEPS = (
 )
 SAFETY_RESPONSE = SAFETY_STEPS  # the reply when no ticket could be opened
 
+# Messages that describe order management, not product needs.  Used to skip the
+# catalog-match fallback for messages like "show my orders" or "track my order":
+# those never map to a product even though the LLM may return intent="order" with
+# no order_id (e.g. the user hasn't given an order number yet).
+_ORDER_MGMT = re.compile(
+    r"\b(my orders?|your orders?|track(?:ing)?|return|refund|cancell?|"
+    r"delivery|deliveries|package|shipment|invoice|receipt|order status|"
+    r"status of my|where is my|show (?:all |my )?orders?|list (?:all |my )?orders?)\b",
+    re.IGNORECASE,
+)
+
 
 # The safety floor (ADR 0008): phrases that only describe something dangerous happening. It can only
 # escalate, never route a message anywhere else, so a rare false match costs one extra ticket.
@@ -141,8 +152,15 @@ def classify(state: RouterState) -> dict:
     # couldn't name a specific order, check whether the catalog recognises the message as
     # a product need.  "remove fuzz balls from my sweaters" can reach here as 'order' with
     # no order_id; the catalog maps it to lint remover.
-    # Safety messages are never rerouted: "my power bank caught fire" must escalate, not search.
-    if decision.intent in ("unclear", "order", "support") and not decision.order_id and decision.risk != "safety":
+    # Skip for safety messages (must escalate) and for messages that clearly describe order
+    # management ("show my orders", "track my order"): those won't match the product catalog
+    # and the vector embedding would be an unnecessary replay-cassette dependency.
+    if (
+        decision.intent in ("unclear", "order", "support")
+        and not decision.order_id
+        and decision.risk != "safety"
+        and not _ORDER_MGMT.search(message)
+    ):
         if _sells_what_this_describes(message):
             decision.intent, decision.reply = "product", None
     # "resolve support issues", "support issues" etc. are meta-requests, not actionable support tasks.
