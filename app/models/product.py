@@ -67,3 +67,4 @@ class Product(Base):
     title = Column(String, nullable=True)  # short, clean name
     extracted_by = Column(String, nullable=True)  # regex | llm | human
     confidence = Column(Float, nullable=True)
+    variant_group_id = Column(String, nullable=True, index=True)  # colour/size variants share one id

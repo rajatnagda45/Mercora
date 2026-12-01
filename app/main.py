@@ -41,7 +41,12 @@ from app.core.users import (  # noqa: F401 — re-exported for tests
     owner_refusal,
 )
 from app.db.database import Base, engine
-from app.db.migrate_schema import ensure_support_ticket_priority_column
+from app.db.migrate_schema import (
+    ensure_message_payload_column,
+    ensure_order_date_columns,
+    ensure_product_variant_group_column,
+    ensure_support_ticket_priority_column,
+)
 from app.db.seed import seed_demo_data
 from app.agents.router import router_graph  # noqa: F401 — re-exported for eval harness
 from app.routers import chat as chat_router
@@ -50,6 +55,9 @@ from app.routers import messages as messages_router
 
 Base.metadata.create_all(bind=engine)
 ensure_support_ticket_priority_column()
+ensure_order_date_columns()
+ensure_product_variant_group_column()
+ensure_message_payload_column()
 seed_demo_data()
 
 
