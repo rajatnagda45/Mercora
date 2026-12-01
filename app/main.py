@@ -5,11 +5,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.api.auth import router as auth_router
+from app.core import cache as _cache_module
 from app.core import config
 from app.core.langsmith import _get_langsmith_client, _submit_turn_feedback  # noqa: F401 — re-exported
 from app.core.logger import get_logger, set_request_id
@@ -105,6 +107,7 @@ def check_jwt_secret() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Application startup")
+    _cache_module.set_backend(_cache_module.build_backend())
     check_jwt_secret()
     for var, reason in _REQUIRED_ENV.items():
         val = os.getenv(var, "")
@@ -148,6 +151,29 @@ class _SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 
+# CSRF / Origin enforcement (ADR 0025): when CORS_ALLOWED_ORIGINS is a specific list (not "*"),
+# reject state-changing browser requests whose Origin header doesn't match any allowed origin.
+# GET/HEAD/OPTIONS are safe methods — not checked. Requests with no Origin header are API or
+# server-to-server calls that are immune to CSRF. OAuth paths are exempt because OAuth redirects
+# arrive from accounts.google.com, not the app origin.
+_CSRF_SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+_CSRF_EXEMPT_PATHS = frozenset({"/auth/callback", "/auth/login", "/health", "/metrics", "/ready"})
+
+
+class _OriginCheckMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        allowed = config.CORS_ALLOWED_ORIGINS
+        if request.method not in _CSRF_SAFE_METHODS and allowed != ["*"] and request.url.path not in _CSRF_EXEMPT_PATHS:
+            origin = request.headers.get("origin")
+            if origin and origin not in allowed:
+                return Response(
+                    "Cross-origin request blocked: Origin not in CORS_ALLOWED_ORIGINS",
+                    status_code=403,
+                )
+        return await call_next(request)
+
+
+app.add_middleware(_OriginCheckMiddleware)
 app.add_middleware(_SecurityHeadersMiddleware)
 
 app.include_router(auth_router)

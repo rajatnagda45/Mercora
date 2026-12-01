@@ -36,30 +36,30 @@ class TestCORSConfig:
     """CORS_ALLOWED_ORIGINS env var is read at startup; wildcard by default."""
 
     def test_default_cors_allows_wildcard(self):
-        from app.core import config
+        import importlib
+        import app.core.config as cfg_mod
 
         # With no env var set, the default is ["*"]
         with patch.dict(os.environ, {"CORS_ALLOWED_ORIGINS": ""}, clear=False):
-            import importlib
-            import app.core.config as cfg_mod
-
             importlib.reload(cfg_mod)
             assert cfg_mod.CORS_ALLOWED_ORIGINS == ["*"]
-            importlib.reload(cfg_mod)  # restore after test
+        # reload AFTER patch.dict exits so the env var is back to its original value
+        importlib.reload(cfg_mod)
 
     def test_cors_parses_comma_separated_origins(self):
+        import importlib
+        import app.core.config as cfg_mod
+
         with patch.dict(
             os.environ,
             {"CORS_ALLOWED_ORIGINS": "https://a.com,https://b.com"},
             clear=False,
         ):
-            import importlib
-            import app.core.config as cfg_mod
-
             importlib.reload(cfg_mod)
             assert "https://a.com" in cfg_mod.CORS_ALLOWED_ORIGINS
             assert "https://b.com" in cfg_mod.CORS_ALLOWED_ORIGINS
-            importlib.reload(cfg_mod)  # restore
+        # reload AFTER patch.dict exits so subsequent tests see ["*"] again
+        importlib.reload(cfg_mod)
 
 
 class TestStartupValidation:
@@ -137,40 +137,91 @@ class TestJWTSecretValidation:
 
 
 class TestCSRFOriginProtection:
-    """State-changing endpoints must reject cross-origin requests in locked-down configs."""
+    """_OriginCheckMiddleware rejects cross-origin state-changing requests when a specific
+    origin list is configured; falls back to permissive when CORS_ALLOWED_ORIGINS=["*"]."""
 
-    def test_cross_origin_post_to_chat_allowed_server_side(self, client):
-        """CORS does not block server-side; browsers enforce origin restrictions via headers.
-
-        With allow_credentials=True and allow_origins=["*"], Starlette echoes the Origin back
-        (the CORS spec forbids the "*" wildcard with credentials).  What we verify is that the
-        server returns 200 for any origin — the browser is the enforcer, not the server.
-        """
+    def test_wildcard_cors_allows_any_origin(self, client):
+        """With CORS_ALLOWED_ORIGINS=["*"] (default dev), any origin is allowed through."""
+        import app.core.config as cfg
         from unittest.mock import patch as _patch
 
-        with _patch("app.routers.chat.router_graph.invoke", return_value={"final_response": "Hi"}):
-            resp = client.post(
-                "/chat",
-                json={"message": "hello"},
-                headers={"Origin": "https://untrusted.example.com"},
-            )
-        assert resp.status_code == 200
-        assert resp.headers.get("access-control-allow-origin") is not None
+        orig = cfg.CORS_ALLOWED_ORIGINS
+        cfg.CORS_ALLOWED_ORIGINS = ["*"]
+        try:
+            with _patch("app.routers.chat.router_graph.invoke", return_value={"final_response": "Hi"}):
+                resp = client.post(
+                    "/chat",
+                    json={"message": "hello"},
+                    headers={"Origin": "https://untrusted.example.com"},
+                )
+            assert resp.status_code == 200
+        finally:
+            cfg.CORS_ALLOWED_ORIGINS = orig
 
-    def test_options_preflight_allowed_for_known_origin(self, client):
-        """OPTIONS request from a configured origin gets CORS approval headers."""
-        import importlib
+    def test_locked_cors_blocks_unknown_origin(self, client):
+        """With a specific origin list, a cross-origin POST is rejected with 403."""
         import app.core.config as cfg
 
         orig = cfg.CORS_ALLOWED_ORIGINS
         cfg.CORS_ALLOWED_ORIGINS = ["https://multi-agent-chatbot-58ur.onrender.com"]
-        resp = client.options(
-            "/chat",
-            headers={
-                "Origin": "https://multi-agent-chatbot-58ur.onrender.com",
-                "Access-Control-Request-Method": "POST",
-            },
-        )
-        cfg.CORS_ALLOWED_ORIGINS = orig
-        # 200 or 204 is fine; the key thing is we did not 403
-        assert resp.status_code in (200, 204, 400)  # TestClient may short-circuit
+        try:
+            resp = client.post(
+                "/chat",
+                json={"message": "hello"},
+                headers={"Origin": "https://evil.example.com"},
+            )
+            assert resp.status_code == 403
+        finally:
+            cfg.CORS_ALLOWED_ORIGINS = orig
+
+    def test_locked_cors_allows_known_origin(self, client):
+        """The allowed origin passes through the Origin check."""
+        import app.core.config as cfg
+        from unittest.mock import patch as _patch
+
+        orig = cfg.CORS_ALLOWED_ORIGINS
+        cfg.CORS_ALLOWED_ORIGINS = ["https://multi-agent-chatbot-58ur.onrender.com"]
+        try:
+            with _patch("app.routers.chat.router_graph.invoke", return_value={"final_response": "Hi"}):
+                resp = client.post(
+                    "/chat",
+                    json={"message": "hello"},
+                    headers={"Origin": "https://multi-agent-chatbot-58ur.onrender.com"},
+                )
+            assert resp.status_code == 200
+        finally:
+            cfg.CORS_ALLOWED_ORIGINS = orig
+
+    def test_no_origin_header_always_allowed(self, client):
+        """API/server-to-server calls without Origin are never blocked (not a browser request)."""
+        from unittest.mock import patch as _patch
+
+        import app.core.config as cfg
+
+        orig = cfg.CORS_ALLOWED_ORIGINS
+        cfg.CORS_ALLOWED_ORIGINS = ["https://multi-agent-chatbot-58ur.onrender.com"]
+        try:
+            with _patch("app.routers.chat.router_graph.invoke", return_value={"final_response": "Hi"}):
+                resp = client.post("/chat", json={"message": "hello"})
+            assert resp.status_code == 200
+        finally:
+            cfg.CORS_ALLOWED_ORIGINS = orig
+
+    def test_options_preflight_allowed_for_known_origin(self, client):
+        """OPTIONS (safe method) is never blocked by _OriginCheckMiddleware."""
+        import app.core.config as cfg
+
+        orig = cfg.CORS_ALLOWED_ORIGINS
+        cfg.CORS_ALLOWED_ORIGINS = ["https://multi-agent-chatbot-58ur.onrender.com"]
+        try:
+            resp = client.options(
+                "/chat",
+                headers={
+                    "Origin": "https://evil.example.com",
+                    "Access-Control-Request-Method": "POST",
+                },
+            )
+            # OPTIONS is a safe method — Origin check middleware skips it entirely
+            assert resp.status_code != 403
+        finally:
+            cfg.CORS_ALLOWED_ORIGINS = orig
