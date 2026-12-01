@@ -35,7 +35,7 @@
   - app memory about 315 MB, search about 90 ms;
   - product replies show cards with photos.
 - **Roadmap reset (2026-11-23, [0013](docs/decisions/0013-judge-facing-priorities.md)):** the remaining phases are ordered by what a judge sees: a demo that never breaks (4), then a live link that stays up with a one-click demo and a showcase README (5).
-- **Next action:** push PR A and open its PR (needs the user's go-ahead), CI green on GitHub, merge; then PR B (dates migration first).
+- **Next action:** Phase 6B PR B — Task 7 (dates migration), then Tasks 8–10 (complete order answers, state = screen, variant dedup); Task 11 to fill cassettes and open PR after all pass.
 - **For the user:** nothing now. Before the judge's retest, reconnect the Chrome extension the judge runs in.
 - **Still open:** the user's review of the Phase 0 labels; the user skipped the 50-product spot check.
 - **Blocked on:** nothing.
