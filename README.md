@@ -1,8 +1,6 @@
-# Mercora — Multi-Agent E-Commerce Assistant
+# Mercora — Multi-Agent Commerce Intelligence Platform
 
 A production-deployed conversational AI that finds products, answers questions about them, tracks orders, and handles cancellations — built to show how multi-agent systems are actually engineered: measured, guardrailed, and deployed.
-
-**Live demo:** https://multi-agent-chatbot-58ur.onrender.com — press **Try as a demo shopper** (no account needed, pre-loaded orders included).
 
 ---
 
