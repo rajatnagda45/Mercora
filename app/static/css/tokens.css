@@ -1,0 +1,121 @@
+/* Design tokens — single source of truth for all CSS values */
+
+:root {
+  /* Brand */
+  --brand:       #5b5fed;
+  --brand-dark:  #4448d6;
+  --brand-light: #eef0fd;
+  --brand-muted: #c7caff;
+
+  /* Surfaces */
+  --surface:     #ffffff;
+  --bg:          #f4f5f9;
+  --overlay:     rgba(0, 0, 0, 0.3);
+
+  /* Borders */
+  --border:      #e4e6ed;
+
+  /* Text */
+  --text:        #1a1d23;
+  --text-2:      #6b7280;
+  --text-3:      #9ca3af;
+
+  /* Radius */
+  --radius:      14px;
+  --radius-sm:   8px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm:   0 1px 4px rgba(0, 0, 0, 0.07);
+  --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.10);
+
+  /* Focus ring */
+  --focus-ring:  0 0 0 3px rgba(91, 95, 237, 0.35);
+
+  /* Semantic status colours */
+  --status-delivered-fg:  #15803d;
+  --status-delivered-bg:  #dcfce7;
+  --status-shipped-fg:    #1d4ed8;
+  --status-shipped-bg:    #dbeafe;
+  --status-cancelled-fg:  #dc2626;
+  --status-cancelled-bg:  #fee2e2;
+  --status-processing-fg: #92400e;
+  --status-processing-bg: #fef3c7;
+  --status-pending-fg:    #6b7280;
+  --status-pending-bg:    #f3f4f6;
+
+  /* Type scale */
+  --text-xs:   11px;
+  --text-sm:   12.5px;
+  --text-base: 13.5px;
+  --text-ui:   13px;
+
+  /* Button brand colors — fixed values so white text always passes 4.5:1 */
+  --brand-btn:       #5b5fed; /* don't set a lighter value in dark mode */
+  --brand-btn-hover: #4448d6;
+
+  /* Z-index stack */
+  --z-header:  10;
+  --z-overlay: 20;
+  --z-sidebar: 30;
+  --z-toast:   50;
+
+  /* Transition */
+  --t-fast:    0.12s;
+  --t-normal:  0.2s;
+
+  /* Skeleton shimmer */
+  --skeleton-base: #e9eaf0;
+  --skeleton-shine: #f4f5f9;
+}
+
+/* ── Dark mode ── */
+/* Automatic: respects OS preference unless overridden by [data-theme] */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand:       #7b7ff2;
+    --brand-dark:  #9195f8;
+    --brand-light: #1e1e35;
+    --brand-muted: #3a3a5c;
+
+    --surface:     #1a1a26;
+    --bg:          #0f0f18;
+    --overlay:     rgba(0, 0, 0, 0.6);
+    --border:      #2d2d44;
+
+    --text:        #e2e3ed;
+    --text-2:      #9ca3af;
+    --text-3:      #6b7280;
+
+    --shadow-sm:   0 1px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.4);
+    --focus-ring:  0 0 0 3px rgba(123, 127, 242, 0.4);
+
+    --skeleton-base:  #1e1e2e;
+    --skeleton-shine: #252538;
+  }
+}
+
+/* Explicit [data-theme="dark"] — overrides OS preference */
+[data-theme="dark"] {
+  --brand:       #7b7ff2;
+  --brand-dark:  #9195f8;
+  --brand-light: #1e1e35;
+  --brand-muted: #3a3a5c;
+
+  --surface:     #1a1a26;
+  --bg:          #0f0f18;
+  --overlay:     rgba(0, 0, 0, 0.6);
+  --border:      #2d2d44;
+
+  --text:        #e2e3ed;
+  --text-2:      #9ca3af;
+  --text-3:      #6b7280;
+
+  --shadow-sm:   0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.4);
+  --focus-ring:  0 0 0 3px rgba(123, 127, 242, 0.4);
+
+  --skeleton-base:  #1e1e2e;
+  --skeleton-shine: #252538;
+}

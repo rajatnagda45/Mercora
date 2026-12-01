@@ -2,6 +2,25 @@
 
 A production-deployed conversational AI that finds products, answers questions about them, tracks orders, and handles cancellations — built to show how multi-agent systems are actually engineered: measured, guardrailed, and deployed.
 
+**[Live demo →](https://multi-agent-chatbot-58ur.onrender.com)**  ·  No sign-up — press *Try as a demo shopper*
+
+![Mercora demo walkthrough](docs/media/demo.gif)
+
+<details>
+<summary>Screenshots — search · orders · cancel · mobile · dark mode</summary>
+
+| Search results | Orders list |
+|---|---|
+| ![Product search with cards](docs/media/screenshot-search.png) | ![Order cards](docs/media/screenshot-orders.png) |
+
+| Cancel confirmation | Mobile (375 px) | Dark mode |
+|---|---|---|
+| ![Yes/No cancel buttons](docs/media/screenshot-cancel.png) | ![Mobile sidebar](docs/media/screenshot-mobile.png) | ![Dark theme](docs/media/screenshot-dark.png) |
+
+</details>
+
+> Regenerate all media: `python scripts/make_demo_media.py --base-url http://localhost:8000 --out docs/media/`
+
 ---
 
 ## The problem it solves
@@ -133,6 +152,7 @@ Every number below is reproducible at zero token cost via cassette replay. The C
 | Safety alert latency | Discord alert posted **before** the reply, 1.7 s end-to-end | Live site, 2026-11-24 |
 | CI | All evals replay at 0 tokens; nothing machine-specific recomputed | 5 green runs; fixture from `git archive HEAD` |
 | Unit tests | 498, coverage 95% | `pytest` |
+| Lighthouse (chat UI) | Performance **91**, Accessibility **100**, Best-practices **96**, SEO **100** | `eval/results/2026-12-01-lighthouse-baseline.json`; gates perf ≥ 90, a11y ≥ 95 in CI |
 
 ---
 
@@ -219,6 +239,7 @@ scripts/
   enrich_catalog.py     ← LLM classification → typed catalog
   embed_catalog.py      ← generate product embeddings; store in products.embedding
   check_docs.py         ← CI doc linter: stale names, broken links, missing commands
+  make_demo_media.py    ← Playwright + ffmpeg: screenshots + demo.gif from running app (mocked)
 ```
 
 ---

@@ -389,6 +389,28 @@
    "risk": "safety"
   }
  },
+ "8595160abb891038b8e32e3e2e19e3d3": {
+  "agent": "product",
+  "message": "User request: \"remove fuzz balls from my sweaters\"\n\nProducts:\n1. Lint Remover Woolen Clothes Lint Extractor Battery Lint Remo | ₹319 | 4.6★ | N/A\n2. Philips GC026/30 Fabric Shaver, Lint Remover for Wo",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 651,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
  "892ca5f72bdcc167283ed3f8255df558": {
   "agent": "router",
   "message": "Their orders: ORD-2002 Mi 108cm Full HD Android LED TV (shipped); ORD-2004 Croma 500W Mixer Grinder (delivered); ORD-2005 Logitech M221 Wireless Mouse (processing); ORD-2001 boAt Rockerz 255 Pro+ (del",

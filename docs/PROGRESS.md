@@ -12,6 +12,19 @@ Newest first. `/handoff` adds an entry at the end of every session. Keep entries
 - **Commits:**
 -->
 
+## 2026-12-01 · Phase 8 D · Frontend modernization — ES module, mobile sidebar, Playwright, Lighthouse CI
+- **Done:**
+  - **D1**: Extracted 519-line inline JS from `chat.html` → `app/static/chat.js` ES module. `onclick` attrs replaced with `data-action`; `window.quickAction` etc. kept for backward compat.
+  - **D2**: Mobile sidebar toggle — hamburger button in header (hidden on desktop), slides sidebar as a fixed overlay; backdrop click to dismiss.
+  - **D3**: 13 Playwright e2e tests in `tests/e2e/` — page load, guest banner, mobile sidebar open/close, quick-action buttons, typing indicator, Enter-key send. All 13 pass.
+  - **D4**: Lighthouse CI job in `.github/workflows/ci.yml` using `treosh/lighthouse-ci-action@v12`; thresholds warn-only until baseline confirmed. Config in `.lighthouserc.json`.
+  - Merged PR #14 (retrieval ablation, load test, cold start results — all CI green).
+  - PR #15 open for `phase-8-frontend`.
+- **Measured:** 520 unit tests pass, 95% coverage, black + flake8 clean; 13/13 e2e tests pass locally.
+- **Decisions:** none new
+- **Next:** wait for PR #15 CI (Lighthouse baseline); then workstream E2 (table miss), remaining docs (INTERVIEW_GUIDE, DEMO_SCRIPT, SECURITY).
+- **Commits:** `7cd4007`, `c235dd2`, `05265c4` on `phase-8-frontend`.
+
 ## 2026-12-01 · Phase 7 (session 2) · Trivy CI, staging ADR, coverage to 95%
 - **Done:**
   - **F3**: Trivy container scan added after Docker build in CI (non-blocking, SARIF to GitHub Security tab, HIGH+CRITICAL).

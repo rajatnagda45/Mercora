@@ -69,6 +69,17 @@ SAFETY_STEPS = (
 )
 SAFETY_RESPONSE = SAFETY_STEPS  # the reply when no ticket could be opened
 
+# Messages that describe order management, not product needs.  Used to skip the
+# catalog-match fallback for messages like "show my orders" or "track my order":
+# those never map to a product even though the LLM may return intent="order" with
+# no order_id (e.g. the user hasn't given an order number yet).
+_ORDER_MGMT = re.compile(
+    r"\b(my orders?|your orders?|track(?:ing)?|return|refund|cancell?|"
+    r"delivery|deliveries|package|shipment|invoice|receipt|order status|"
+    r"status of my|where is my|show (?:all |my )?orders?|list (?:all |my )?orders?)\b",
+    re.IGNORECASE,
+)
+
 
 # The safety floor (ADR 0008): phrases that only describe something dangerous happening. It can only
 # escalate, never route a message anywhere else, so a rare false match costs one extra ticket.
@@ -98,13 +109,17 @@ def _orders_line(user_id: str) -> str:
 
 
 def _sells_what_this_describes(message: str) -> bool:
-    """The router found the message unclear, but the catalog has a product that means the same
-    ("remove fuzz balls from my sweaters" -> lint remover): search instead of asking."""
+    """The catalog has a product that means the same as this message.
+
+    Used when the LLM said 'unclear' or said 'order'/'support' with no specific order
+    identified — in both cases the message might be a product need in disguise
+    ("remove fuzz balls from my sweaters" → lint remover, misrouted as 'order').
+    """
     if config.PRODUCT_SEARCH != "hybrid":
         return False
     match = hybrid.catalog_match(message)
     if match and match["similarity"] >= config.NOT_CARRIED_MIN_SIM:
-        logger.info(f"request_id={get_request_id()} | unclear -> product | closest={match}")
+        logger.info(f"request_id={get_request_id()} | ambiguous -> product | closest={match}")
         return True
     return False
 
@@ -133,8 +148,21 @@ def classify(state: RouterState) -> dict:
     if decision.risk != "safety" and SAFETY_PATTERN.search(message):
         logger.warning(f"request_id={get_request_id()} | safety floor matched | model risk={decision.risk}")
         decision.risk = "safety"
-    if decision.intent == "unclear" and _sells_what_this_describes(message):
-        decision.intent, decision.reply = "product", None
+    # Catalog-match fallback: if the LLM said 'unclear', or said 'order'/'support' but
+    # couldn't name a specific order, check whether the catalog recognises the message as
+    # a product need.  "remove fuzz balls from my sweaters" can reach here as 'order' with
+    # no order_id; the catalog maps it to lint remover.
+    # Skip for safety messages (must escalate) and for messages that clearly describe order
+    # management ("show my orders", "track my order"): those won't match the product catalog
+    # and the vector embedding would be an unnecessary replay-cassette dependency.
+    if (
+        decision.intent in ("unclear", "order")
+        and not decision.order_id
+        and decision.risk != "safety"
+        and not _ORDER_MGMT.search(message)
+    ):
+        if _sells_what_this_describes(message):
+            decision.intent, decision.reply = "product", None
     # "resolve support issues", "support issues" etc. are meta-requests, not actionable support tasks.
     if (
         decision.intent == "support"

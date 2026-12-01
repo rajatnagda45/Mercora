@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "git_sha": "e2b7d3d",
+  "url": "http://localhost:8001/static/chat.html",
+  "scores": {
+    "performance": 91,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+  },
+  "gate": {
+    "performance": 90,
+    "accessibility": 95
+  },
+  "notes": "After CSS architecture refactor, ES modules, aria-live, focus rings, dark mode, --brand-btn contrast fix"
+}
