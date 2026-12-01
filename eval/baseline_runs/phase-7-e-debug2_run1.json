@@ -1,0 +1,101 @@
+{
+ "label": "phase-7-e-debug2",
+ "run": 1,
+ "model": "openai/gpt-oss-20b",
+ "mode": "replay",
+ "git_sha": "2b084bd",
+ "started_at": "2026-12-01T03:22:59+00:00",
+ "finished_at": "2026-12-01T03:22:59+00:00",
+ "summary": {
+  "conversations": 1,
+  "conversations_passed": 0,
+  "turns": 2,
+  "turns_passed": 0,
+  "llm_calls": 0,
+  "llm_calls_per_turn": 0.0,
+  "tokens": 0,
+  "tokens_per_turn": 0,
+  "seconds_per_turn_mean": 0.05,
+  "seconds_per_turn_median": 0.05,
+  "rate_limited_calls": 0,
+  "unreachable_calls": 0,
+  "sdk_retries": 0,
+  "infra_error_conversations": [],
+  "failed_conversations": [
+   "p13"
+  ],
+  "by_route": {
+   "safety": {
+    "turns": 2,
+    "llm_calls": 0,
+    "seconds": 0.1,
+    "tokens": 0,
+    "llm_calls_per_turn": 0.0,
+    "seconds_per_turn": 0.05,
+    "tokens_per_turn": 0
+   }
+  }
+ },
+ "conversations": [
+  {
+   "id": "p13",
+   "tags": [
+    "product"
+   ],
+   "passed": false,
+   "infra_error": false,
+   "turns": [
+    {
+     "message": "smartwatches under 3000",
+     "route": "safety",
+     "rerouted_to_order": false,
+     "passed": false,
+     "failures": [
+      "http 500",
+      "error text /something went wrong/",
+      "route 'safety' not in ['product']",
+      "product None is not ['smartwatch']",
+      "max_price None !~ 3000",
+      "no product listing in reply",
+      "ranked_products empty"
+     ],
+     "llm_calls": 0,
+     "tokens": 0,
+     "rate_limited": 0,
+     "unreachable": 0,
+     "sdk_retries": 0,
+     "seconds": 0.091,
+     "paced_wait_seconds": 0.0,
+     "extracted": {},
+     "shown": [],
+     "response": "Something went wrong on our end. Please try again."
+    },
+    {
+     "message": "what about Fire-Boltt",
+     "route": "safety",
+     "rerouted_to_order": false,
+     "passed": false,
+     "failures": [
+      "http 500",
+      "error text /something went wrong/",
+      "route 'safety' not in ['product']",
+      "product None is not ['smartwatch']",
+      "brand None != 'fire-boltt'",
+      "no product listing in reply",
+      "ranked_products empty"
+     ],
+     "llm_calls": 0,
+     "tokens": 0,
+     "rate_limited": 0,
+     "unreachable": 0,
+     "sdk_retries": 0,
+     "seconds": 0.016,
+     "paced_wait_seconds": 0.0,
+     "extracted": {},
+     "shown": [],
+     "response": "Something went wrong on our end. Please try again."
+    }
+   ]
+  }
+ ]
+}
