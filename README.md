@@ -134,7 +134,7 @@ Every number below is reproducible at zero token cost via cassette replay. The C
 | p95 latency (20 concurrent users) | **1.3 s**, 0 / 377 requests failed | Locust load test, 2026-11-25 |
 | Safety alert latency | Discord alert posted **before** the reply, 1.7 s end-to-end | Live site, 2026-11-24 |
 | CI | All evals replay at 0 tokens; nothing machine-specific recomputed | 5 green runs; fixture from `git archive HEAD` |
-| Unit tests | 430+, coverage 89% | `pytest` |
+| Unit tests | 492, coverage 94% | `pytest` |
 
 ---
 
@@ -173,7 +173,7 @@ Every number below is reproducible at zero token cost via cassette replay. The C
 | Observability | Prometheus metrics (`/metrics`), structured JSON logs, LangSmith traces, Grafana + Loki |
 | Evals | 100 labelled queries, 51 + 15 + 6 conversation sets, cassette record/replay, CI gate |
 | Load test | Locust, 20 users, 3-min run, 0 errors |
-| Security | Security headers middleware, CORS env config, startup env-var validation |
+| Security | Security headers middleware, CORS env config, startup env-var validation, gitleaks + pip-audit + Trivy in CI |
 | Infra | Docker Compose (local), GitHub Actions CI, Render (live), Neon (serverless Postgres), Helm chart |
 
 ---
@@ -184,7 +184,9 @@ Every number below is reproducible at zero token cost via cassette replay. The C
 app/
   agents/
     router.py           ← structured LLM call + deterministic route()
-    product_agent.py    ← extract/merge preferences, search loop, ranker, format reply
+    product_agent.py    ← search loop orchestration + graph (304 lines; re-exports prefs + rank)
+    product_prefs.py    ← ProductSearch schema, merge_preferences, ground_product, filter logic
+    product_rank.py     ← Ranking schema, score, RRF dedup, format_recommendations
     product_qa.py       ← ToolNode Q&A loop over shown products (read-only)
     order_agent.py      ← owner-scoped lookup + interrupt() cancel flow
     support_agent.py    ← ticket creation + escalation subgraph
@@ -242,7 +244,7 @@ docker compose restart app
 Open http://localhost:8000 and press **Try as a demo shopper**.
 
 ```bash
-make test   # 430+ unit tests, 89% coverage
+make test   # 492 unit tests, 94% coverage
 make lint   # black + flake8
 make eval   # replay all evals at 0 tokens (needs CI_DATABASE_URL)
 ```
