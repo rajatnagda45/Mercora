@@ -120,6 +120,18 @@ class TestClassify:
         )
         assert result["intent"] == "order"
 
+    # Guard: support intent is never rerouted to product regardless of catalog similarity.
+    # Extending catalog-match to support would add vector-cassette deps for every support msg.
+    def test_support_intent_not_rerouted_to_product(self, monkeypatch):
+        monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")
+        close = {"type": "product", "word": "product", "similarity": 0.80}
+        result = _classify(
+            RouteDecision(intent="support", risk="none"),
+            "I received a damaged product",
+            close,
+        )
+        assert result["intent"] == "support"
+
     # Guard: safety messages are never rerouted to product, even if the catalog matches.
     # "My power bank caught fire" should escalate, not search for power banks.
     def test_safety_message_not_rerouted_to_product_by_catalog(self, monkeypatch):

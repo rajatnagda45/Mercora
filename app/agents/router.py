@@ -156,7 +156,7 @@ def classify(state: RouterState) -> dict:
     # management ("show my orders", "track my order"): those won't match the product catalog
     # and the vector embedding would be an unnecessary replay-cassette dependency.
     if (
-        decision.intent in ("unclear", "order", "support")
+        decision.intent in ("unclear", "order")
         and not decision.order_id
         and decision.risk != "safety"
         and not _ORDER_MGMT.search(message)
