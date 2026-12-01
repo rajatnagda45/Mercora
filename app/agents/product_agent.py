@@ -24,9 +24,23 @@ logger = get_logger("app.agents.product_agent")
 CATALOG_BLURB = catalog_blurb()
 
 
+_COLOUR_WORDS = re.compile(
+    r"\b(?:black|white|silver|green|blue|red|grey|gray|gold|golden|pink|purple|rose"
+    r"|beige|brown|orange|yellow|navy|teal|maroon)\b"
+)
+
+
 def _title_key(p: dict) -> str:
-    """Normalized title for deduplication — same normalization the eval runner uses."""
+    """Normalized title for pre-ranking dedup — does NOT strip colours so the ranker sees distinct
+    colour variants as candidates (keeps cassette keys stable across colour-word changes)."""
     return re.sub(r"[^a-z0-9]+", " ", (p.get("title") or p.get("name") or "").lower()).strip()
+
+
+def _display_key(p: dict) -> str:
+    """Normalized title for post-ranking display dedup — same normalization the eval runner uses,
+    stripping colour words so colour variants of the same model collapse to one card."""
+    raw = (p.get("title") or p.get("name") or "").lower()
+    return re.sub(r"[^a-z0-9]+", " ", _COLOUR_WORDS.sub(" ", raw)).strip()
 
 
 def _dedup_by_title(products: list) -> list:
@@ -34,6 +48,18 @@ def _dedup_by_title(products: list) -> list:
     out = []
     for p in products:
         k = _title_key(p)
+        if k not in seen:
+            seen.add(k)
+            out.append(p)
+    return out
+
+
+def _dedup_for_display(products: list) -> list:
+    """Like _dedup_by_title but strips colour words — removes colour-variant duplicates from the reply."""
+    seen: set = set()
+    out = []
+    for p in products:
+        k = _display_key(p)
         if k not in seen:
             seen.add(k)
             out.append(p)
@@ -152,10 +178,23 @@ def ground_product(patch: dict, message: str, previous: dict) -> dict:
       the product the message names, including one we don't sell ("iphone 15").
     - A bare type where the message names one of its kinds ("cooking appliance" for "sandwich maker")
       keeps the kind, so the search is as specific as the shopper was.
+    - A single bare word not in the catalog where the model hallucinated a different product is treated
+      as not_carried: "table" → not_carried="table" even if the model said "laptop stand".
     """
     catalog = get_catalog()
     named, kind, word = catalog.product_in(message)
     if named is None:
+        # Guard: if the user's bare noun isn't in the catalog but the model extracted a product whose
+        # name doesn't appear in that word, the model is guessing — use the message word directly.
+        msg_word = message.strip().lower()
+        extracted = (patch.get("product") or "").lower()
+        if (
+            msg_word
+            and " " not in msg_word
+            and extracted
+            and msg_word not in extracted
+        ):
+            return {**patch, "product": None, "not_carried": msg_word}
         return patch
     product = patch.get("product")
     if not product and not patch.get("not_carried") and not previous.get("product"):
@@ -274,12 +313,12 @@ def names_a_search(message: str) -> bool:
 
 
 def asks_about_shown(message: str, model_says: bool, shown) -> bool:
-    """A question about the cards on screen rather than a search: the router model says so, or the message
-    points at the list, and either way it names no search. The model alone now and then misses "does the
-    first one come with a warranty?" (1 of 5 calls on 2026-11-25), and that turn then searched for kettles."""
+    """A question about the cards on screen rather than a search: the message points at the list
+    with a reference word ("first one", "these", "it") and names no search. model_says is kept
+    for API compatibility but ignored — the model gives false positives (e.g. "table" after mice)."""
     if not shown or names_a_search(message):
         return False
-    return bool(model_says or LIST_REFERENCE.search(message or ""))
+    return bool(LIST_REFERENCE.search(message or ""))
 
 
 def route_entry(state: ProductState) -> Literal["edit", "qa", "extract"]:
@@ -446,12 +485,12 @@ def rank_products(state: ProductState) -> dict:
     prefs = state.get("preferences") or {}
     if config.PRODUCT_RANKER == "off":  # the search order as it is (evals measure retrieval this way)
         return {
-            "ranked_products": _dedup_by_title([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[:5]
+            "ranked_products": _dedup_for_display([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[:5]
         }
     deduped = _dedup_by_title(candidates)
     if len(deduped) == 1:
         # Skip the ranker when there's only one distinct product — it can only confirm it.
-        return {"ranked_products": [{**deduped[0], "llm_tier": 0, "score": score(deduped[0], prefs)}]}
+        return {"ranked_products": _dedup_for_display([{**deduped[0], "llm_tier": 0, "score": score(deduped[0], prefs)}])}
     listing = "\n".join(
         f"{i}. {p['name'][:60]} | ₹{p['price']} | {p['rating']}★ | {p.get('brand') or 'N/A'}"
         for i, p in enumerate(deduped, 1)
@@ -482,7 +521,7 @@ def rank_products(state: ProductState) -> dict:
         wanted = search_filters(prefs)["product_type"]
         same_type = [p for p in deduped if wanted and p.get("type") == wanted]
         picked = [{**p, "llm_tier": 1, "score": score(p, prefs)} for p in same_type]
-    return {"ranked_products": picked[:5]}
+    return {"ranked_products": _dedup_for_display(picked)[:5]}
 
 
 def score(product: dict, prefs: dict) -> float:
@@ -505,7 +544,7 @@ def order_by_score(state: ProductState) -> dict:
     result already is what they asked for; order them by rating, budget fit and feature match."""
     prefs = state.get("preferences") or {}
     scored = [{**p, "llm_tier": 0, "score": score(p, prefs)} for p in (state.get("search_results") or [])[:10]]
-    return {"ranked_products": _dedup_by_title(sorted(scored, key=lambda p: -p["score"]))[:5]}
+    return {"ranked_products": _dedup_for_display(sorted(scored, key=lambda p: -p["score"]))[:5]}
 
 
 def route_after_search(state: ProductState) -> Literal["rank", "score"]:

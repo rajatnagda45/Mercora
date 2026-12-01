@@ -135,6 +135,12 @@ def classify(state: RouterState) -> dict:
         decision.risk = "safety"
     if decision.intent == "unclear" and _sells_what_this_describes(message):
         decision.intent, decision.reply = "product", None
+    # "resolve support issues", "support issues" etc. are meta-requests, not actionable support tasks.
+    if decision.intent == "support" and not decision.order_id and re.search(
+        r"\bresolve\s+support\b|\bsupport\s+issues?\b", message, re.IGNORECASE
+    ):
+        decision.intent = "unclear"
+        decision.reply = "I can help with order cancellations, returns, refunds and policies. What do you need?"
 
     about_shown = decision.intent == "product" and asks_about_shown(
         message, decision.about_shown, state.get("shown_products")
