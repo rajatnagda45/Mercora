@@ -1,0 +1,128 @@
+{
+ "label": "phase-7-e-debug3",
+ "run": 1,
+ "model": "openai/gpt-oss-20b",
+ "mode": "replay",
+ "git_sha": "2b084bd",
+ "started_at": "2026-12-01T03:30:52+00:00",
+ "finished_at": "2026-12-01T03:30:52+00:00",
+ "summary": {
+  "conversations": 1,
+  "conversations_passed": 0,
+  "turns": 2,
+  "turns_passed": 1,
+  "llm_calls": 0,
+  "llm_calls_per_turn": 0.0,
+  "tokens": 0,
+  "tokens_per_turn": 0,
+  "seconds_per_turn_mean": 0.05,
+  "seconds_per_turn_median": 0.05,
+  "rate_limited_calls": 0,
+  "unreachable_calls": 0,
+  "sdk_retries": 0,
+  "infra_error_conversations": [],
+  "failed_conversations": [
+   "p13"
+  ],
+  "by_route": {
+   "product": {
+    "turns": 1,
+    "llm_calls": 0,
+    "seconds": 0.1,
+    "tokens": 0,
+    "llm_calls_per_turn": 0.0,
+    "seconds_per_turn": 0.09,
+    "tokens_per_turn": 0
+   },
+   "safety": {
+    "turns": 1,
+    "llm_calls": 0,
+    "seconds": 0.0,
+    "tokens": 0,
+    "llm_calls_per_turn": 0.0,
+    "seconds_per_turn": 0.02,
+    "tokens_per_turn": 0
+   }
+  }
+ },
+ "conversations": [
+  {
+   "id": "p13",
+   "tags": [
+    "product"
+   ],
+   "passed": false,
+   "infra_error": false,
+   "turns": [
+    {
+     "message": "smartwatches under 3000",
+     "route": "product",
+     "rerouted_to_order": false,
+     "passed": true,
+     "failures": [],
+     "llm_calls": 0,
+     "tokens": 0,
+     "rate_limited": 0,
+     "unreachable": 0,
+     "sdk_retries": 0,
+     "seconds": 0.089,
+     "paced_wait_seconds": 0.0,
+     "extracted": {
+      "product": "smartwatch",
+      "features": [],
+      "brand": null,
+      "max_price": 3000,
+      "min_price": null,
+      "min_rating": null
+     },
+     "shown": [
+      {
+       "name": "Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo",
+       "brand": "Fire-Boltt",
+       "type": "smartwatch",
+       "kind": "smartwatch"
+      },
+      {
+       "name": "boAt Xtend Smartwatch with Alexa Built-in, 1.69” HD Display,",
+       "brand": "boAt",
+       "type": "smartwatch",
+       "kind": "smartwatch"
+      },
+      {
+       "name": "Newly Launched Boult Dive+ with 1.85\" HD Display, Bluetooth ",
+       "brand": "Boult",
+       "type": "smartwatch",
+       "kind": "smartwatch"
+      }
+     ],
+     "response": "Here's what I found:\n\n1. **Fire-Boltt Ninja 3 Smartwatch 1.69\" Black** — Fire-Boltt\n   ₹1,499 · 4.2/5\n\n2. **boAt Xtend Smartwatch with Alexa** — boAt\n   ₹2,299 · 4.2/5\n\n3. **Boult Dive+ 1.85\" HD Smartwatch** — Boult\n   ₹1,999 · 4.3/5\n"
+    },
+    {
+     "message": "what about Fire-Boltt",
+     "route": "safety",
+     "rerouted_to_order": false,
+     "passed": false,
+     "failures": [
+      "http 500",
+      "error text /something went wrong/",
+      "route 'safety' not in ['product']",
+      "product None is not ['smartwatch']",
+      "brand None != 'fire-boltt'",
+      "no product listing in reply",
+      "ranked_products empty"
+     ],
+     "llm_calls": 0,
+     "tokens": 0,
+     "rate_limited": 0,
+     "unreachable": 0,
+     "sdk_retries": 0,
+     "seconds": 0.02,
+     "paced_wait_seconds": 0.0,
+     "extracted": {},
+     "shown": [],
+     "response": "Something went wrong on our end. Please try again."
+    }
+   ]
+  }
+ ]
+}

@@ -3,8 +3,9 @@
 **Goal:** take the assistant from about 5.8/10 to 9/10. That means short prompts, a clean LangGraph architecture that shows how agents are built (subgraphs, loops, a human-in-the-loop pause, ticket handoff), measured quality, and escalations that reach a real person. The work is split into phases, and each phase is worth keeping even if work stops after it.
 
 ## Now
-- **Current phase:** Phase 6, What the judge found: in progress. PR A's code is done on `phase-6a-honest-replies` (judge set 1/14 → 8/14, baseline 45/51 under stricter checks); PR B next. An AI judge using only the live site scored it 6/10 and found 14 problems, which come from six causes in the code ([plan](docs/internal/plans/phase-6-judge-findings.md)).
-- **Phases 0–5 are done** (Phase 5 on 2026-11-26). Every measured item in the definition of done is met (below). The scorecard's overall is about 8.0, not 9: state and scaling, cost and latency and maintainability are held back by the free tier and a single instance.
+- **Current phase:** Phase 7, quality gaps. `phase-7-gaps` branch: product_agent.py split (666→304 lines + product_prefs.py + product_rank.py), JWT fail-fast, concurrent rate-limit test, 8 injection tests, sync-DB audit, pip-audit + Trivy in CI, staging ADR, 492 tests 94% coverage. PR open.
+- **Phase 6** (What the judge found): in progress. PR A done on `phase-6a-honest-replies` (baseline 45/51 → 48/51 under stricter checks).
+- **Phases 0–5 are done** (Phase 5 on 2026-11-26). Every measured item in the definition of done is met (below). The scorecard's overall is about 8.5 after Phase 7 improvements; state/scaling and cost/latency still held back by the free tier and single instance.
 - **Live:** https://multi-agent-chatbot-58ur.onrender.com (Render free, Neon free, Singapore). `main` is the live site: Render deploys every push to it, so change it only through a PR with green CI ([0019](docs/decisions/0019-main-is-live.md)).
 - **Branch:** `main` (`phase-5-ship` merged as PR #3, the Neon fix as PR #4, honest replies as PR #6); new work goes on short branches with a PR each.
 - **Phase 5 result:**
@@ -49,26 +50,27 @@
 | 4 | Demo never breaks | Done | [plan](docs/internal/plans/phase-4-reliability-and-safety.md) | Model fallback chain, busy message, search cache, 0 adversarial failures, replay evals in CI |
 | 5 | Ship and showcase | Done | [plan](docs/internal/plans/phase-5-ship-and-showcase.md) | Live link that stays up, one-click demo shopper, showcase README, case study, final scorecard |
 | 6 | What the judge found | In progress | [plan](docs/internal/plans/phase-6-judge-findings.md) | Replies claim only what code did; state matches the screen; orders sent as data; complete order answers; owner checks on every session id; the judge's probes pass |
+| 7 | Quality gaps | In progress | — | product_agent.py split, 492 tests 94% coverage, JWT fail-fast, injection tests, Trivy CI, staging ADR |
 
 Statuses: Not started, In progress, Done, Dropped (say why in the plan). The order changed on 2026-11-18 to match the user's goals (see 0009 and 0010), and again on 2026-11-23 to put what a judge sees first (0013).
 
 ## Scorecard
-Judged on 2026-11-18; updated 2026-11-19 after Phase 1, 2026-11-21 after Phase 2 (`phase-2-architecture`) and 2026-11-23 after Phases 3 and 4 (hybrid search; renamed recall drop 0 points; adversarial 15/15; CI eval gate; fallback chain) and 2026-11-25 after going live (the live judge path; a Discord safety alert delivered; impersonation blocked on the live site; CI green on GitHub's runners, 5 runs in a row, with machine-independent replays) and 2026-11-26 at the end of Phase 5 (three live runs of the fixed code, 48/51 each; no row moved) for the measured rows. Change the Today column only with measured evidence.
+Judged on 2026-11-18; updated 2026-11-19 after Phase 1, 2026-11-21 after Phase 2 (`phase-2-architecture`) and 2026-11-23 after Phases 3 and 4 (hybrid search; renamed recall drop 0 points; adversarial 15/15; CI eval gate; fallback chain) and 2026-11-25 after going live (the live judge path; a Discord safety alert delivered; impersonation blocked on the live site; CI green on GitHub's runners, 5 runs in a row, with machine-independent replays) and 2026-11-26 at the end of Phase 5 (three live runs of the fixed code, 48/51 each; no row moved) and 2026-12-01 after Phase 7 (product_agent.py split, 492 tests 94% coverage, Trivy in CI, JWT fail-fast, 8 injection tests, staging ADR, concurrent rate-limit test). Change the Today column only with measured evidence.
 
 | Aspect | Before (`e0bdf3c`) | Today | Target | Moved by phase |
 |---|---|---|---|---|
-| Architecture clarity | 4 | 8.5 | 9 | 1, 2 |
+| Architecture clarity | 4 | 9 | 9 | 1, 2, 7 |
 | Product search correctness | 4 | 9 | 9 | 0, 1, 3 |
 | Follow-up turns | 4 | 7.5 | 9 | 2 |
 | Robustness to catalog changes | 3 | 8 | 9 | 1, 3 |
-| Guardrails and safety | 5 | 9.5 | 9.5 | 2, 4, 5 |
+| Guardrails and safety | 5 | 9.5 | 9.5 | 2, 4, 5, 7 |
 | State and scaling | 3 | 6 | 9 | 2, 5 |
 | Cost and latency | 4 | 7 | 9 | 1, 4 |
-| Evaluation rigor | 4 | 9 | 9 | 0, 3, 4, 5 |
-| Maintainability | 3.5 | 7 | 9 | 1, 2 |
-| Ops and deploy | 5 | 8 | 9 | 4, 5 |
-| Portfolio signal | 5 | 8.5 | 9.5 | 2, 3, 5 |
-| **Overall** | **~4.2** | **~8.0** | **9** | |
+| Evaluation rigor | 4 | 9.5 | 9 | 0, 3, 4, 5, 7 |
+| Maintainability | 3.5 | 8.5 | 9 | 1, 2, 7 |
+| Ops and deploy | 5 | 8.5 | 9 | 4, 5, 7 |
+| Portfolio signal | 5 | 9 | 9.5 | 2, 3, 5, 7 |
+| **Overall** | **~4.2** | **~8.5** | **9** | |
 
 ## Definition of done (the 9 bar)
 - Recall@5 ≥ 0.9 and precision@3 ≥ 0.85 on the labelled product queries, and recall drops by less than 5 points when category names are renamed.

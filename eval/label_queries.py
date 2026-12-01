@@ -72,15 +72,41 @@ def main() -> int:
     parser.add_argument("--database-url", default=os.getenv("BASELINE_DATABASE_URL", DEFAULT_DB))
     parser.add_argument("--show", default="", help="query id: print every matching product")
     parser.add_argument("--write", action="store_true", help="store the matched ids in the file")
+    parser.add_argument(
+        "--unreviewed",
+        action="store_true",
+        help="list queries that have not been marked reviewed (use --show <id> to inspect one)",
+    )
+    parser.add_argument(
+        "--mark-reviewed",
+        nargs="+",
+        metavar="ID",
+        help="mark these query ids as reviewed=true and write the file",
+    )
     args = parser.parse_args()
 
     data = json.loads(QUERIES_FILE.read_text(encoding="utf-8"))
     macros = data["macros"]
+
+    if args.mark_reviewed:
+        ids = set(args.mark_reviewed)
+        changed = 0
+        for q in data["queries"]:
+            if q["id"] in ids and not q.get("reviewed"):
+                q["reviewed"] = True
+                changed += 1
+        if changed:
+            QUERIES_FILE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Marked {changed} queries as reviewed.")
+        return 0
+
     engine = create_engine(args.database_url)
     changed = 0
     problems = 0
     with engine.connect() as conn:
         for q in data["queries"]:
+            if args.unreviewed and q.get("reviewed"):
+                continue
             if args.show and q["id"] != args.show:
                 continue
             if q.get("expect_none"):

@@ -183,6 +183,29 @@ class TestLimits:
         limits.check_turn(key)
         assert limits.check_turn(key) == limits.DAILY_LIMIT
 
+    def test_concurrent_requests_cannot_bypass_per_minute_limit(self, monkeypatch):
+        """The threading.Lock in check_turn means two simultaneous callers can't both pass when only
+        one slot is left — no race where both read len(recent) == 0 before either increments it."""
+        import threading
+
+        monkeypatch.setattr(config, "CHAT_RATE_PER_MINUTE", 1)
+        key = limits.caller_key("bypass-tester", "9.9.9.9")
+        outcomes = []
+        barrier = threading.Barrier(5)
+
+        def _try():
+            barrier.wait()  # all threads hit check_turn at the same moment
+            outcomes.append(limits.check_turn(key))
+
+        threads = [threading.Thread(target=_try) for _ in range(5)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        passed = outcomes.count(None)
+        assert passed == 1, f"expected exactly 1 pass, got {passed}: {outcomes}"
+
 
 class TestChatEndpoint:
     def test_busy_reply_instead_of_an_error_page(self, client):

@@ -117,3 +117,7 @@ prometheus-client==0.21.1
 fastembed==0.9.1
 # Database migrations (migrations/): the app image and CI run `alembic upgrade head`
 alembic==1.19.1
+# Cache backends (ADR 0015): in-process by default; Redis when REDIS_URL is set (Upstash-compatible)
+redis==8.2.0
+# Testing only: in-memory Redis emulation for unit tests
+fakeredis==2.41.0

@@ -1,8 +1,11 @@
 import uuid
+from unittest.mock import AsyncMock, MagicMock, patch
+
 import pytest
 from fastapi.testclient import TestClient
-from app.main import app
+
 from app.core.jwt_utils import create_access_token
+from app.main import app
 
 
 @pytest.fixture(scope="module")
@@ -71,3 +74,40 @@ class TestDemoLogin:
         fresh_id = f"fresh-{uuid.uuid4()}"
         assert client.post("/auth/demo-login", json={"user_id": fresh_id}).status_code == 403
         assert client.post("/auth/demo-login", json={"user_id": "existing-user"}).status_code == 403
+
+
+class TestOAuthLogin:
+    """OAuth login redirect and callback — OAuth client is mocked."""
+
+    def test_login_redirects_to_google(self, client):
+        redirect = MagicMock()
+        redirect.status_code = 302
+        redirect.headers = {"location": "https://accounts.google.com/o/oauth2/auth?..."}
+        with patch("app.api.auth.oauth.google.authorize_redirect", new=AsyncMock(return_value=redirect)):
+            resp = client.get("/auth/login", follow_redirects=False)
+        assert resp.status_code in (302, 200)
+
+    def test_callback_creates_user_and_redirects(self, client):
+        mock_token = {
+            "userinfo": {
+                "sub": "google-123",
+                "email": "alice@example.com",
+                "name": "Alice",
+            }
+        }
+        with patch("app.api.auth.oauth.google.authorize_access_token", new=AsyncMock(return_value=mock_token)):
+            resp = client.get("/auth/callback", follow_redirects=False)
+        assert resp.status_code in (302, 307)
+        assert "/static/callback.html" in resp.headers.get("location", "")
+
+    def test_callback_missing_userinfo_returns_error(self, client):
+        with patch("app.api.auth.oauth.google.authorize_access_token", new=AsyncMock(return_value={})):
+            resp = client.get("/auth/callback")
+        assert resp.status_code in (400, 500)
+
+    def test_callback_oauth_error_returns_500(self, client):
+        with patch(
+            "app.api.auth.oauth.google.authorize_access_token", new=AsyncMock(side_effect=Exception("oauth failed"))
+        ):
+            resp = client.get("/auth/callback")
+        assert resp.status_code == 500

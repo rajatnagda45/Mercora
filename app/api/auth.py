@@ -128,7 +128,7 @@ async def logout():
 
 
 @router.post("/demo-shopper")
-async def demo_shopper(request: Request):
+def demo_shopper(request: Request):
     """One click, no input: a fresh demo shopper with five orders of their own (ADR 0016)."""
     client_ip = request.client.host if request.client else None
     if not demo_shoppers.allow_new_shopper(client_ip):

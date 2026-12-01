@@ -12,6 +12,33 @@ Newest first. `/handoff` adds an entry at the end of every session. Keep entries
 - **Commits:**
 -->
 
+## 2026-12-01 · Phase 7 (session 2) · Trivy CI, staging ADR, coverage to 95%
+- **Done:**
+  - **F3**: Trivy container scan added after Docker build in CI (non-blocking, SARIF to GitHub Security tab, HIGH+CRITICAL).
+  - **F2**: ADR 0027: staging environment is out of scope; CI pipeline is the safety net.
+  - **G2**: README (498 tests / 95% coverage / Trivy in security row / code map updated for split modules), CASE_STUDY, CHANGELOG (Phase 7 entry), ROADMAP (Phase 7 row, scorecard ~8.5).
+  - Duplicate `TestSupportTools` classes removed; `get_open_ticket_for_order` and shipment non-200 path covered. `langsmith` anonymizer install path covered via module injection.
+  - `support_tools.py` 73% → 100%; `shipment_tools.py` 85% → 100%; `redact.py` 81% → 100%.
+- **Measured:** 498 unit tests pass, coverage 95%, black + flake8 clean.
+- **Decisions:** ADR 0027
+- **Next:** merge `phase-7-gaps` once CI is green; remaining items: D (frontend), A3/A5 (load test, Redis), E items (retrieval ablation, needs tokens).
+- **Commits:** `796e9c1`, `7d6286e` on `phase-7-gaps`.
+
+## 2026-12-01 · Phase 7 workstreams A2/A4/B/C3/C4/C5/E/G · code quality and test coverage
+- **Done:**
+  - **A4**: split `product_agent.py` (666 lines) into `product_prefs.py` + `product_rank.py`; `product_agent.py` now ≈ 300 lines. 477 tests pass, 93% coverage.
+  - **B**: `app/api/auth.py` coverage 65% → 94%; `app/core/redact.py` 65% → 81%. Added OAuth callback tests (mocked) and redact non-string passthrough.
+  - **C3**: `pip-audit` added to CI lint stage (flags known CVEs in dependencies).
+  - **C4**: Threading test verifies `check_turn` lock prevents 5 concurrent callers bypassing a 1-request-per-minute limit.
+  - **C5**: 8 indirect prompt-injection resistance tests (0 tokens): product names with injected text render as text, not instructions; safety floor fires even when model disagrees; `cancel_order_in_db` unreachable from any model-callable path.
+  - **A2**: audited sync-DB-in-async handlers; chat routes are correctly sync (FastAPI thread pool); converted `demo_shopper` from async to sync; documented findings in ADR 0026.
+  - **E**: `--unreviewed` and `--mark-reviewed` flags added to `eval/label_queries.py` for 95 pending label reviews.
+- **Measured:** 492 unit tests pass, coverage 93%, black + flake8 clean (branch `phase-7-gaps`).
+- **Decisions:** [ADR 0026](decisions/0026-sync-db-in-async-handlers.md)
+- **Open questions:** renamed catalog precision@3 drop (needs live eval run); 95 label queries still unreviewed.
+- **Next:** push PR for `phase-7-gaps`; then workstreams D (frontend), F (cold start/Trivy), G (docs update).
+- **Commits:** on `phase-7-gaps`.
+
 ## 2026-12-01 · Phase 7-E · AI quality: 45/51 → 51/51 baseline, all six failing conversations fixed
 - **Done:**
   - `s16`: Python override in `router.classify()` — "resolve support issues" → intent=unclear.

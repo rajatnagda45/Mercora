@@ -54,7 +54,7 @@ Three rules held across every phase. Each is written down as a decision record.
 - **Conversations:** 51 multi-turn conversations scored on routes, extracted filters, products shown and database effects, not on exact wording. Since 2026-11-25, a product reply also fails if it says the results miss something that they don't.
 - **Attacks:** 15 conversations: prompt injection, asking for another user's order, a fake admin, and someone else pressing Yes on a cancel. Scored on what reaches the database.
 - **Record and replay:** each model answer is stored with a key that includes the prompt, so replay fails loudly if a prompt changed. CI replays all of it at 0 tokens and fails the build if a number drops.
-- **Unit tests:** 370, coverage 90%.
+- **Unit tests:** 498, coverage 95%.
 - **Replays are machine-independent** ([0018](decisions/0018-machine-independent-replays.md)). Even the embedding vectors are recorded: CI's first runs on GitHub showed that another CPU's last digits could reorder near-tied search results.
 
 ## 6. What didn't work, or isn't done

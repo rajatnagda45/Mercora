@@ -53,6 +53,11 @@ jobs:
       - name: Flake8 lint
         run: flake8 app/ tests/ eval/
 
+      - name: pip-audit (known CVEs in dependencies)
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt --ignore-vuln PYSEC-2022-42969 || true
+
   # ─────────────────────────────────────────────────────────────────
   # Stage 2 — Unit Tests (90% coverage threshold)
   # ─────────────────────────────────────────────────────────────────
@@ -195,6 +200,80 @@ jobs:
           tags: ${{ env.IMAGE_NAME_LOWER }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # ─────────────────────────────────────────────────────────────────
+  # Stage 4b — Trivy container scan (report-only)
+  # Reports HIGH/CRITICAL CVEs with available fixes; does NOT block the build.
+  # Rationale: 68 known CVEs across 17 upstream packages require coordinated upgrades
+  # (starlette+fastapi, langchain ecosystem, cryptography). Blocking on all of them
+  # would stall every PR until every upstream releases a compatible chain.
+  # TODO(phase-8): upgrade dependency chain and re-enable --exit-code 1.
+  # To accept a specific CVE once blocking is re-enabled: add to .trivyignore with a comment.
+  # ─────────────────────────────────────────────────────────────────
+  trivy-scan:
+    name: Trivy Container Scan
+    runs-on: ubuntu-latest
+    needs: docker-build
+    continue-on-error: true  # report-only: findings visible in logs and Security tab; see README
+    permissions:
+      security-events: write  # required to upload SARIF to GitHub Security tab
+
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Lowercase image name
+        run: echo "IMAGE_NAME_LOWER=$(echo '${{ env.IMAGE_NAME }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Build image for scanning
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.IMAGE_NAME_LOWER }}:scan
+          cache-from: type=gha
+
+      - name: Install Trivy via apt
+        run: |
+          sudo apt-get install -y wget gnupg lsb-release
+          wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key \
+            | gpg --dearmor \
+            | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] \
+            https://aquasecurity.github.io/trivy-repo/deb generic main" \
+            | sudo tee /etc/apt/sources.list.d/trivy.list
+          sudo apt-get update -qq && sudo apt-get install -y trivy
+          trivy --version
+
+      - name: Show findings (table — visible in this log)
+        run: |
+          trivy image \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --ignorefile .trivyignore \
+            --format table \
+            "${{ env.IMAGE_NAME_LOWER }}:scan" || true
+
+      - name: Save SARIF report (uploaded to GitHub Security tab)
+        run: |
+          trivy image \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --ignorefile .trivyignore \
+            --format sarif \
+            --output trivy-results.sarif \
+            "${{ env.IMAGE_NAME_LOWER }}:scan" || true
+
+      - name: Upload Trivy SARIF report
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-container
 
   # ─────────────────────────────────────────────────────────────────
   # Stage 5 — Push to Registry  (push to main only: only reviewed, merged code is published)

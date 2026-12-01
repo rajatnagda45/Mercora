@@ -99,73 +99,6 @@ class TestOrderTools:
         mock_db.close.assert_called_once()
 
 
-class TestSupportTools:
-
-    def test_create_support_ticket_returns_ticket(self):
-        """create_support_ticket returns ticket with ID"""
-        mock_db = MagicMock()
-        mock_db.__enter__ = MagicMock(return_value=mock_db)
-        mock_db.__exit__ = MagicMock(return_value=False)
-
-        with patch("app.tools.support_tools.SessionLocal") as mock_session:
-            mock_session.return_value = mock_db
-            from app.tools.support_tools import create_support_ticket
-
-            result = create_support_ticket(
-                user_id="test-user", severity="medium", category="defective_product", description="Product broken"
-            )
-
-        assert "ticket_id" in result
-        assert result["ticket_id"].startswith("TKT-")
-
-    def test_lookup_support_policy_medium_severity(self):
-        """Returns correct policy for medium severity"""
-        from app.tools.support_tools import lookup_support_policy
-
-        result = lookup_support_policy("defective_product", "medium")
-        assert "response_time" in result
-
-    def test_lookup_support_policy_critical_severity(self):
-        """Returns faster response time for critical severity"""
-        from app.tools.support_tools import lookup_support_policy
-
-        result = lookup_support_policy("defective_product", "critical")
-        assert "response_time" in result
-
-
-class TestSupportTools:
-
-    def test_create_support_ticket_returns_ticket(self):
-        """create_support_ticket returns ticket with ID"""
-        with patch("app.tools.support_tools.SessionLocal") as mock_session_class:
-            mock_db = MagicMock()
-            mock_session_class.return_value = mock_db
-            mock_db.close = MagicMock()
-
-            from app.tools.support_tools import create_support_ticket
-
-            result = create_support_ticket(
-                user_id="test-user", severity="medium", category="defective_product", description="Product broken"
-            )
-
-        assert "ticket_id" in result
-        assert result["ticket_id"].startswith("TKT-")
-
-    def test_lookup_support_policy_returns_dict(self):
-        """lookup_support_policy returns policy dict"""
-        from app.tools.support_tools import lookup_support_policy
-
-        result = lookup_support_policy("defective_product", "medium")
-        assert "response_time" in result
-
-    def test_lookup_support_policy_critical_severity(self):
-        """Returns faster response for critical severity"""
-        from app.tools.support_tools import lookup_support_policy
-
-        result = lookup_support_policy("defective_product", "critical")
-        assert "response_time" in result
-
-
 class TestShipmentTools:
 
     def test_fetch_tracking_info_returns_dict(self):
@@ -208,6 +141,31 @@ class TestShipmentTools:
 
         assert result is None
 
+    def test_fetch_tracking_info_returns_none_on_non_200(self):
+        """fetch_tracking_info returns None on 500 error"""
+        with patch("app.tools.shipment_tools.httpx.get") as mock_get:
+            mock_response = MagicMock()
+            mock_response.status_code = 500
+            mock_get.return_value = mock_response
+
+            from app.tools.shipment_tools import fetch_tracking_info
+
+            result = fetch_tracking_info("TRK-001")
+
+        assert result is None
+
+    def test_carrier_base_url_uses_env_var(self, monkeypatch):
+        """MOCK_CARRIER_API_URL env var sets the base URL."""
+        import importlib
+
+        import app.tools.shipment_tools as st
+
+        monkeypatch.setenv("MOCK_CARRIER_API_URL", "http://custom-carrier:9999")
+        importlib.reload(st)
+        assert st.CARRIER_API_BASE == "http://custom-carrier:9999"
+        monkeypatch.delenv("MOCK_CARRIER_API_URL", raising=False)
+        importlib.reload(st)
+
 
 class TestSupportTools:
 
@@ -247,3 +205,40 @@ class TestSupportTools:
 
         result = lookup_support_policy("defective_product", "critical")
         assert "response_time" in result
+
+    def test_lookup_support_policy_unknown_category_falls_back_to_other(self):
+        from app.tools.support_tools import lookup_support_policy
+
+        result = lookup_support_policy("unknown_category", "low")
+        assert "response_time" in result
+
+    def test_get_open_ticket_for_order_returns_ticket_dict(self):
+        from app.tools.support_tools import get_open_ticket_for_order
+
+        mock_ticket = MagicMock()
+        mock_ticket.ticket_id = "TKT-XYZ"
+        mock_ticket.severity.value = "medium"
+        mock_ticket.category.value = "defective_product"
+        mock_ticket.status.value = "open"
+        mock_ticket.created_at.isoformat.return_value = "2026-12-01T00:00:00"
+
+        mock_db = MagicMock()
+        mock_db.query.return_value.filter.return_value.order_by.return_value.first.return_value = mock_ticket
+
+        with patch("app.tools.support_tools.SessionLocal", return_value=mock_db):
+            result = get_open_ticket_for_order("user-1", "ORD-2001")
+
+        assert result is not None
+        assert result["ticket_id"] == "TKT-XYZ"
+        assert result["status"] == "open"
+
+    def test_get_open_ticket_for_order_returns_none_when_missing(self):
+        from app.tools.support_tools import get_open_ticket_for_order
+
+        mock_db = MagicMock()
+        mock_db.query.return_value.filter.return_value.order_by.return_value.first.return_value = None
+
+        with patch("app.tools.support_tools.SessionLocal", return_value=mock_db):
+            result = get_open_ticket_for_order("user-1", "ORD-9999")
+
+        assert result is None
