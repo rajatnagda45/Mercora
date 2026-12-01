@@ -6,8 +6,8 @@ Run with:
 
 These are excluded from the standard CI run (marked integration).
 """
-import pytest
 
+import pytest
 
 pytestmark = pytest.mark.integration
 

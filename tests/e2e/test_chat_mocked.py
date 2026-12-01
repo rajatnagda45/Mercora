@@ -8,6 +8,7 @@ only for the demo-login mock. Run with:
 
 Marked integration: excluded from the standard CI run.
 """
+
 import json
 import re
 
@@ -30,9 +31,12 @@ def _chat_reply(response_text, session_id="sess-1", run_id="run-1", products=Non
         "session_id": session_id,
         "run_id": run_id,
     }
-    if products:  payload["products"] = products
-    if orders:    payload["orders"]   = orders
-    if action:    payload["action"]   = action
+    if products:
+        payload["products"] = products
+    if orders:
+        payload["orders"] = orders
+    if action:
+        payload["action"] = action
     return json.dumps(payload)
 
 
@@ -73,6 +77,7 @@ def _navigate(page, live_server):
 
 
 # ── Basic chat reply ──────────────────────────────────────────────────────────
+
 
 class TestMockedChatReply:
     def test_plain_reply_rendered(self, page, live_server):
@@ -115,10 +120,11 @@ class TestMockedChatReply:
 
 # ── Orders list ───────────────────────────────────────────────────────────────
 
+
 class TestOrdersList:
     ORDERS = [
         {"order_id": "ORD-001", "product_name": "Wireless Heater", "status": "delivered"},
-        {"order_id": "ORD-002", "product_name": "Earbuds Pro",     "status": "shipped"},
+        {"order_id": "ORD-002", "product_name": "Earbuds Pro", "status": "shipped"},
     ]
 
     def test_order_cards_rendered(self, page, live_server):
@@ -155,10 +161,10 @@ class TestOrdersList:
 
 # ── Cancel flow ───────────────────────────────────────────────────────────────
 
+
 class TestCancelFlow:
     def test_confirm_buttons_appear(self, page, live_server):
-        _mock_chat(page, "Are you sure you want to cancel?",
-                   action={"type": "confirm_cancel"})
+        _mock_chat(page, "Are you sure you want to cancel?", action={"type": "confirm_cancel"})
         _navigate(page, live_server)
         page.locator("#messageInput").fill("cancel my order")
         page.locator("#sendButton").click()
@@ -167,8 +173,7 @@ class TestCancelFlow:
         assert page.locator(".btn-confirm-no").is_visible()
 
     def test_input_locked_during_confirm(self, page, live_server):
-        _mock_chat(page, "Confirm cancellation?",
-                   action={"type": "confirm_cancel"})
+        _mock_chat(page, "Confirm cancellation?", action={"type": "confirm_cancel"})
         _navigate(page, live_server)
         page.locator("#messageInput").fill("cancel order")
         page.locator("#sendButton").click()
@@ -215,6 +220,7 @@ class TestCancelFlow:
 
 
 # ── Error / busy / offline states ─────────────────────────────────────────────
+
 
 class TestErrorStates:
     def test_429_shows_busy_card(self, page, live_server):
@@ -283,20 +289,22 @@ class TestErrorStates:
 
 # ── Responsive layouts ────────────────────────────────────────────────────────
 
+
 class TestResponsiveLayouts:
-    @pytest.mark.parametrize("width,height,expect_toggle", [
-        (360,  780,  True),
-        (768,  1024, True),
-        (1280, 800,  False),
-    ])
+    @pytest.mark.parametrize(
+        "width,height,expect_toggle",
+        [
+            (360, 780, True),
+            (768, 1024, True),
+            (1280, 800, False),
+        ],
+    )
     def test_sidebar_toggle_visibility(self, page, live_server, width, height, expect_toggle):
         page.set_viewport_size({"width": width, "height": height})
         _navigate(page, live_server)
         page.wait_for_timeout(200)
         toggle = page.locator("#sidebarToggle")
-        assert toggle.is_visible() == expect_toggle, (
-            f"At {width}px: expected toggle visible={expect_toggle}"
-        )
+        assert toggle.is_visible() == expect_toggle, f"At {width}px: expected toggle visible={expect_toggle}"
 
     def test_mobile_360_chat_input_visible(self, page, live_server):
         page.set_viewport_size({"width": 360, "height": 780})
@@ -314,6 +322,7 @@ class TestResponsiveLayouts:
 
 
 # ── Dark mode ─────────────────────────────────────────────────────────────────
+
 
 class TestDarkMode:
     def test_dark_mode_toggle_button_present(self, page, live_server):
@@ -333,8 +342,9 @@ class TestDarkMode:
     def test_dark_mode_preference_persisted(self, page, live_server):
         _navigate(page, live_server)
         # Ensure we're in light mode before the toggle
-        page.evaluate("localStorage.setItem('mercora-theme', 'light'); "
-                      "document.documentElement.dataset.theme = 'light';")
+        page.evaluate(
+            "localStorage.setItem('mercora-theme', 'light'); " "document.documentElement.dataset.theme = 'light';"
+        )
         page.locator("#darkModeToggle").click()
         page.wait_for_timeout(200)
         stored = page.evaluate("localStorage.getItem('mercora-theme')")
@@ -342,6 +352,7 @@ class TestDarkMode:
 
 
 # ── Accessibility ─────────────────────────────────────────────────────────────
+
 
 class TestAccessibility:
     def test_chat_container_has_aria_live(self, page, live_server):

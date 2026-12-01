@@ -72,9 +72,9 @@ DEMO_PRODUCTS = [
 ]
 
 DEMO_ORDERS = [
-    {"order_id": "ORD-2001", "product_name": "Sony Bravia 43\" TV",    "status": "delivered"},
-    {"order_id": "ORD-2002", "product_name": "Havells Steam Iron",      "status": "shipped"},
-    {"order_id": "ORD-2003", "product_name": "Boat Airdopes 141 TWS",   "status": "processing"},
+    {"order_id": "ORD-2001", "product_name": "Sony Bravia 43\" TV", "status": "delivered"},
+    {"order_id": "ORD-2002", "product_name": "Havells Steam Iron", "status": "shipped"},
+    {"order_id": "ORD-2003", "product_name": "Boat Airdopes 141 TWS", "status": "processing"},
 ]
 
 CHAT_SESSION = "demo-session-001"
@@ -90,6 +90,7 @@ def _mock_chat(route: Route, body_json: str):
 
 def _stub_chat(page, reply_json: str):
     import re
+
     page.route(
         re.compile(r"[^e]/chat(?:/stream)?(?:\?|$)"),
         lambda route: _mock_chat(route, reply_json),
@@ -98,13 +99,16 @@ def _stub_chat(page, reply_json: str):
 
 def _unstub(page):
     import re
+
     page.unroute(re.compile(r"[^e]/chat(?:/stream)?(?:\?|$)"))
 
 
 # ── Capture helpers ───────────────────────────────────────────────────────────
 
+
 def _goto(page, url, wait_for=".message.assistant"):
     import re
+
     page.route(re.compile(r"/messages/.*"), lambda r: r.fulfill(status=404))
     page.goto(url)
     page.evaluate("localStorage.removeItem('chat_session_id')")
@@ -119,6 +123,7 @@ def screenshot(page, path: Path, label: str):
 
 # ── Scenes ────────────────────────────────────────────────────────────────────
 
+
 def scene_welcome(page, url: str, out: Path):
     _goto(page, f"{url}/static/chat.html")
     page.wait_for_timeout(500)
@@ -126,12 +131,17 @@ def scene_welcome(page, url: str, out: Path):
 
 
 def scene_search(page, url: str, out: Path):
-    _stub_chat(page, _reply(
-        "Here are some room heaters under ₹2,000:",
-        products=DEMO_PRODUCTS,
-        active_filters=[{"field": "product", "label": "room heater", "removable": False},
-                        {"field": "max_price", "label": "under ₹2,000", "removable": True}],
-    ))
+    _stub_chat(
+        page,
+        _reply(
+            "Here are some room heaters under ₹2,000:",
+            products=DEMO_PRODUCTS,
+            active_filters=[
+                {"field": "product", "label": "room heater", "removable": False},
+                {"field": "max_price", "label": "under ₹2,000", "removable": True},
+            ],
+        ),
+    )
     _goto(page, f"{url}/static/chat.html")
     page.locator("#messageInput").fill("something to keep my room warm under 2000")
     page.locator("#sendButton").click()
@@ -153,10 +163,13 @@ def scene_orders(page, url: str, out: Path):
 
 
 def scene_cancel(page, url: str, out: Path):
-    _stub_chat(page, _reply(
-        "Are you sure you want to cancel **ORD-2002** (Havells Steam Iron)?",
-        action={"type": "confirm_cancel"},
-    ))
+    _stub_chat(
+        page,
+        _reply(
+            "Are you sure you want to cancel **ORD-2002** (Havells Steam Iron)?",
+            action={"type": "confirm_cancel"},
+        ),
+    )
     _goto(page, f"{url}/static/chat.html")
     page.locator("#messageInput").fill("cancel my steam iron order")
     page.locator("#sendButton").click()
@@ -178,15 +191,14 @@ def scene_mobile(page, url: str, out: Path):
 
 def scene_dark(page, url: str, out: Path):
     _goto(page, f"{url}/static/chat.html")
-    page.evaluate("localStorage.setItem('mercora-theme', 'dark'); "
-                  "document.documentElement.dataset.theme = 'dark';")
+    page.evaluate("localStorage.setItem('mercora-theme', 'dark'); " "document.documentElement.dataset.theme = 'dark';")
     page.wait_for_timeout(300)
     screenshot(page, out / "screenshot-dark.png", "Dark mode")
-    page.evaluate("localStorage.removeItem('mercora-theme'); "
-                  "document.documentElement.dataset.theme = 'light';")
+    page.evaluate("localStorage.removeItem('mercora-theme'); " "document.documentElement.dataset.theme = 'light';")
 
 
 # ── GIF assembly ──────────────────────────────────────────────────────────────
+
 
 def make_gif(frame_dir: Path, out_path: Path):
     frames = sorted(frame_dir.glob("frame-*.png"))
@@ -199,26 +211,49 @@ def make_gif(frame_dir: Path, out_path: Path):
     if gifski:
         cmd = [
             "gifski",
-            "--fps", "2",
-            "--width", "1280",
-            "--output", str(out_path),
+            "--fps",
+            "2",
+            "--width",
+            "1280",
+            "--output",
+            str(out_path),
             *[str(f) for f in frames],
         ]
     else:
         # ffmpeg palette-based approach
         palette = frame_dir / "palette.png"
         subprocess.run(
-            ["ffmpeg", "-y", "-framerate", "2",
-             "-pattern_type", "glob", "-i", str(frame_dir / "frame-*.png"),
-             "-vf", "palettegen", str(palette)],
-            check=True, capture_output=True,
+            [
+                "ffmpeg",
+                "-y",
+                "-framerate",
+                "2",
+                "-pattern_type",
+                "glob",
+                "-i",
+                str(frame_dir / "frame-*.png"),
+                "-vf",
+                "palettegen",
+                str(palette),
+            ],
+            check=True,
+            capture_output=True,
         )
         cmd = [
-            "ffmpeg", "-y", "-framerate", "2",
-            "-pattern_type", "glob", "-i", str(frame_dir / "frame-*.png"),
-            "-i", str(palette),
-            "-filter_complex", "paletteuse",
-            "-loop", "0",
+            "ffmpeg",
+            "-y",
+            "-framerate",
+            "2",
+            "-pattern_type",
+            "glob",
+            "-i",
+            str(frame_dir / "frame-*.png"),
+            "-i",
+            str(palette),
+            "-filter_complex",
+            "paletteuse",
+            "-loop",
+            "0",
             str(out_path),
         ]
 
@@ -244,34 +279,42 @@ def capture_gif_frames(page, url: str, frame_dir: Path):
     # Welcome
     _goto(page, f"{url}/static/chat.html")
     page.wait_for_timeout(600)
-    for _ in range(4): frame("welcome")
+    for _ in range(4):
+        frame("welcome")
 
     # Type search query
     page.locator("#messageInput").click()
     for char in "something to keep my room warm under 2000":
         page.keyboard.type(char, delay=0)
-    for _ in range(3): frame("typing query")
+    for _ in range(3):
+        frame("typing query")
 
     # Submit and show results
-    _stub_chat(page, _reply(
-        "Here are some room heaters under ₹2,000:",
-        products=DEMO_PRODUCTS,
-        active_filters=[{"field": "product", "label": "room heater", "removable": False}],
-    ))
+    _stub_chat(
+        page,
+        _reply(
+            "Here are some room heaters under ₹2,000:",
+            products=DEMO_PRODUCTS,
+            active_filters=[{"field": "product", "label": "room heater", "removable": False}],
+        ),
+    )
     page.locator("#sendButton").click()
     page.wait_for_selector(".product-card", timeout=10_000)
     page.wait_for_timeout(400)
-    for _ in range(6): frame("search results")
+    for _ in range(6):
+        frame("search results")
     _unstub(page)
 
     # Follow-up question
     page.locator("#messageInput").fill("which of these is the most powerful?")
-    for _ in range(2): frame("follow-up typed")
+    for _ in range(2):
+        frame("follow-up typed")
     _stub_chat(page, _reply("The **Havells Heataire** at 2000W is the most powerful option."))
     page.locator("#sendButton").click()
     page.wait_for_function("document.querySelectorAll('.message.assistant').length >= 3", timeout=8000)
     page.wait_for_timeout(400)
-    for _ in range(5): frame("qa reply")
+    for _ in range(5):
+        frame("qa reply")
     _unstub(page)
 
     # Orders
@@ -280,21 +323,22 @@ def capture_gif_frames(page, url: str, frame_dir: Path):
     page.locator("#sendButton").click()
     page.wait_for_selector(".order-card", timeout=8000)
     page.wait_for_timeout(300)
-    for _ in range(5): frame("orders")
+    for _ in range(5):
+        frame("orders")
     _unstub(page)
 
     # Cancel
-    _stub_chat(page, _reply(
-        "Cancel **ORD-2002**?", action={"type": "confirm_cancel"}
-    ))
+    _stub_chat(page, _reply("Cancel **ORD-2002**?", action={"type": "confirm_cancel"}))
     page.locator("#messageInput").fill("cancel my steam iron order")
     page.locator("#sendButton").click()
     page.wait_for_selector(".btn-confirm-yes", timeout=8000)
-    for _ in range(4): frame("cancel confirm")
+    for _ in range(4):
+        frame("cancel confirm")
     _unstub(page)
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

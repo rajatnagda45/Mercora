@@ -3,6 +3,7 @@
 Starts a live uvicorn server on a free port for the duration of the session.
 Marked integration so they are excluded from the standard `pytest -m "not integration"` run.
 """
+
 import os
 import secrets
 import threading
@@ -10,7 +11,6 @@ import time
 
 import pytest
 import uvicorn
-
 
 CHAT_URL = None
 
@@ -46,6 +46,7 @@ def live_server():
         time.sleep(0.3)
         try:
             import socket
+
             with socket.create_connection(("127.0.0.1", port), timeout=1):
                 break
         except OSError:
