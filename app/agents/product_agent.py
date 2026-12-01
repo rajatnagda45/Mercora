@@ -181,15 +181,20 @@ def ground_product(patch: dict, message: str, previous: dict) -> dict:
     - A single bare word not in the catalog where the model hallucinated a different product is treated
       as not_carried: "table" → not_carried="table" even if the model said "laptop stand".
     """
+    import difflib
+
     catalog = get_catalog()
     named, kind, word = catalog.product_in(message)
     if named is None:
         # Guard: if the user's bare noun isn't in the catalog but the model extracted a product whose
         # name doesn't appear in that word, the model is guessing — use the message word directly.
+        # Skip the guard for typos: "headfones" → "headphones" is close enough (ratio ≥ 0.7).
         msg_word = message.strip().lower()
         extracted = (patch.get("product") or "").lower()
         if msg_word and " " not in msg_word and extracted and msg_word not in extracted:
-            return {**patch, "product": None, "not_carried": msg_word}
+            best_ratio = max(difflib.SequenceMatcher(None, msg_word, w).ratio() for w in extracted.split())
+            if best_ratio < 0.7:
+                return {**patch, "product": None, "not_carried": msg_word}
         return patch
     product = patch.get("product")
     if not product and not patch.get("not_carried") and not previous.get("product"):
