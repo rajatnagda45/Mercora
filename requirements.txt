@@ -121,3 +121,5 @@ alembic==1.19.1
 redis==8.2.0
 # Testing only: in-memory Redis emulation for unit tests
 fakeredis==2.41.0
+# E2e browser tests (D3): run with pytest tests/e2e/ --browser chromium
+pytest-playwright==0.10.0
