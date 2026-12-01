@@ -1,0 +1,3351 @@
+{
+ "label": "ablation-text-only",
+ "model": "openai/gpt-oss-20b",
+ "mode": "replay",
+ "database": "multi_agent_baseline",
+ "cassette": "eval/cassettes/retrieval_openai-gpt-oss-20b.json",
+ "started": "2026-12-01T14:19:11+00:00",
+ "queries": [
+  {
+   "id": "q001",
+   "query": "electric kettle",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B0BQ3K23Y1",
+    "B07QDSN9V6",
+    "B082KVTRW8",
+    "B097RN7BBK",
+    "B0BM9H2NY9"
+   ],
+   "shown_names": [
+    "Oratech Coffee Frother electric, milk frother electric, coffee beater, cappuccin",
+    "INALSA Electric Kettle 1.5 Litre with Stainless Steel Body - Absa|Auto Shut Off ",
+    "KENT 16055 Amaze Cool Touch Electric Kettle 1.8 L 1500 W | Plastic Outer & Stain",
+    "Kitchen Kit Electric Kettle, 1.8L Stainless Steel Tea Kettle, Fast Boil Water Wa",
+    "Multifunctional 2 in 1 Electric Egg Boiling Steamer Egg Frying Pan Egg Boiler El"
+   ],
+   "preferences": {
+    "product": "electric kettle",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Oratech Coffee Frother Electric Milk Frother** — Oratech\n   ₹279 · 4.8/5\n\n2. **INALSA 1.5L Electric Kettle with Auto Shut Off** — INALSA\n   ₹699 · 4.1/5\n\n3. **KENT Amaze Cool Touch Electric Kettle 1.8 L 1500 W** — KENT\n   ₹1,199 · 4.0/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q002",
+   "query": "mixer grinder",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B0BNDGL26T",
+    "B00K57MR22",
+    "B078JT7LTD",
+    "B071113J7M",
+    "B07Y9PY6Y1"
+   ],
+   "shown_names": [
+    "MR. BRAND Portable USB Juicer Electric USB Juice Maker Mixer Bottle Blender Grin",
+    "Sujata Dynamix DX Mixer Grinder, 900W, 3 Jars (White)",
+    "Sujata Dynamix, Mixer Grinder, 900 Watts, 3 Jars (White)",
+    "Sujata Powermatic Plus 900 Watts Juicer Mixer Grinder",
+    "Sujata Powermatic Plus, Juicer Mixer Grinder with Chutney Jar, 900 Watts, 3 Jars"
+   ],
+   "preferences": {
+    "product": "mixer grinder",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Portable USB Juicer Hand Blender Mixer** — MR. BRAND\n   ₹499 · 2.8/5\n\n2. **Sujata Dynamix DX Mixer Grinder 900W with 3 Jars** — Sujata\n   ₹6,120 · 4.6/5\n\n3. **Sujata Dynamix Mixer Grinder 900W 3 Jars** — Sujata\n   ₹6,120 · 4.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q003",
+   "query": "room heater",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B0BPBXNQQT",
+    "B09MQ9PDHR",
+    "B07J9KXQCC",
+    "B0B9F9PT8R",
+    "B01N1XVVLC"
+   ],
+   "shown_names": [
+    "Room Heater Warmer Wall-Outlet 400 Watts Electric Handy Room Heater (Room Heater",
+    "SaiEllin Room Heater For Home 2000 Watts Room Heater For Bedroom | ISI Approved ",
+    "Libra Room Heater for Home, Room Heaters Home for Winter, Electric Heater with 2",
+    "Eopora PTC Ceramic Fast Heating Room Heater for Bedroom, 1500/1000 Watts Room He",
+    "Bajaj OFR Room Heater, 13 Fin 2900 Watts Oil Filled Room Heater with 400W PTC Ce"
+   ],
+   "preferences": {
+    "product": "room heater",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Wall-Outlet 400W Electric Room Heater** — Unknown brand\n   ₹799 · 4.3/5\n\n2. **SaiEllin 2000W ISI Approved Room Heater** — SaiEllin\n   ₹979 · 3.9/5\n\n3. **Libra 2000W Room Heater** — Libra\n   ₹949 · 3.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q004",
+   "query": "vacuum cleaner",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B09SZ5TWHW",
+    "B09XTQFFCG",
+    "B08J7VCT12",
+    "B072J83V9W",
+    "B0B19VJXQZ"
+   ],
+   "shown_names": [
+    "Swiss Military VC03 Wireless Car Vacuum Cleaner | Wireless Vacuum Cleaner for Ho",
+    "FYA Handheld Vacuum Cleaner Cordless, Wireless Hand Vacuum&Air Blower 2-in-1, Mi",
+    "KENT 16068 Zoom Vacuum Cleaner for Home and Car 130 W | Cordless, Hoseless, Rech",
+    "Philips PowerPro FC9352/01 Compact Bagless Vacuum Cleaner (Blue)",
+    "ECOVACS DEEBOT N8 2-in-1 Robotic Vacuum Cleaner, 2022 New Launch, Most Powerful "
+   ],
+   "preferences": {
+    "product": "vacuum cleaner",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Swiss Military VC03 Wireless Car Vacuum Cleaner** — Swiss Military\n   ₹1,547 · 3.9/5\n\n2. **FYA Handheld Cordless Vacuum Cleaner** — FYA\n   ₹2,669 · 3.9/5\n\n3. **KENT 16068 Cordless Vacuum Cleaner for Home and Car** — KENT\n   ₹6,999 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q005",
+   "query": "smartwatch",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B09YV4MW2T",
+    "B0B3N7LR6K",
+    "B0BMVWKZ8G",
+    "B0B3NDPCS9",
+    "B09YV4RG4D"
+   ],
+   "shown_names": [
+    "Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth Calling Smartwatch wit",
+    "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch with 368*448 Pixe",
+    "Newly Launched Boult Dive+ with 1.85\" HD Display, Bluetooth Calling Smartwatch, ",
+    "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch with 368*448 Pixe",
+    "Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Modes with IP68, Sp02 "
+   ],
+   "preferences": {
+    "product": "smartwatch",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Fire-Boltt Talk 2 Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹2,199 · 4.2/5\n\n2. **Fire-Boltt Visionary Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹3,999 · 4.3/5\n\n3. **Boult Dive+ 1.85\" HD Smartwatch** — Boult\n   ₹1,999 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q006",
+   "query": "headphones",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B08BCKN299",
+    "B079S811J3",
+    "B0873L7J6X",
+    "B078W65FJ7",
+    "B01DEWVZ2C"
+   ],
+   "shown_names": [
+    "Sounce Gold Plated 3.5 mm Headphone Splitter for Computer 2 Male to 1 Female 3.5",
+    "Redgear Cosmo 7,1 Usb Gaming Wired Over Ear Headphones With Mic With Virtual Sur",
+    "Infinity (JBL Glide 510, 72 Hrs Playtime with Quick Charge, Wireless On Ear Head",
+    "boAt BassHeads 900 On-Ear Wired Headphones with Mic (White)",
+    "JBL C100SI Wired In Ear Headphones with Mic, JBL Pure Bass Sound, One Button Mul"
+   ],
+   "preferences": {
+    "product": "headphones",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **3.5mm Headphone Splitter Y Cable** — Unknown brand\n   ₹120 · 3.9/5\n\n2. **Redgear Cosmo 7.1 Wired Over Ear Gaming Headphones** — Redgear\n   ₹1,990 · 4.3/5\n\n3. **Infinity JBL Glide 510 Wireless On‑Ear Headphones** — Infinity (JBL)\n   ₹1,499 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q007",
+   "query": "water purifier",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B08BJN4MP3",
+    "B07FJNNZCJ",
+    "B09YLWT89W",
+    "B096NTB9XT",
+    "B07YC8JHMB"
+   ],
+   "shown_names": [
+    "HUL Pureit Eco Water Saver Mineral RO+UV+MF AS wall mounted/Counter top Black 10",
+    "V-Guard Zenora RO+UF+MB Water Purifier | Suitable for water with TDS up to 2000 ",
+    "Sure From Aquaguard Delight NXT RO+UV+UF+Taste Adjuster(MTDS),6L water purifier,",
+    "Aquaguard Aura RO+UV+UF+Taste Adjuster(MTDS) with Active Copper & Zinc 7L water ",
+    "Aquasure From Aquaguard Amaze RO+UV+MTDS,7L storage water purifier,suitable for "
+   ],
+   "preferences": {
+    "product": "water purifier",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Pureit Eco RO+UV+MF 10L Wall Mounted Water Purifier** — HUL\n   ₹13,999 · 4.4/5\n\n2. **V‑Guard Zenora RO+UF+MB Water Purifier** — V-Guard\n   ₹8,699 · 4.3/5\n\n3. **Aquaguard Delight NXT RO+UV+UF Water Purifier 6L** — Eureka Forbes\n   ₹9,199 · 4.0/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q008",
+   "query": "ceiling fan",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B08Y5QJXSR",
+    "B01LYU3BZF",
+    "B08ZHYNTM1",
+    "B09MT94QLL",
+    "B01L7C4IU2"
+   ],
+   "shown_names": [
+    "atomberg Renesa 1200mm BLDC Motor with Remote 3 Blade Energy Saving Ceiling Fan ",
+    "Havells Ambrose 1200mm Ceiling Fan (Gold Mist Wood)",
+    "Havells Festiva 1200mm Dust Resistant Ceiling Fan (Gold Mist)",
+    "Havells Glaze 74W Pearl Ivory Gold Ceiling Fan, Sweep: 1200 Mm",
+    "Havells Ambrose 1200mm Ceiling Fan (Pearl White Wood)"
+   ],
+   "preferences": {
+    "product": "ceiling fan",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **atomberg Renesa Ceiling Fan** — atomberg\n   ₹3,569 · 4.3/5\n\n2. **Havells Ambrose 1200mm Ceiling Fan Gold Mist** — Havells\n   ₹2,199 · 4.3/5\n\n3. **Havells Festiva Dust Resistant Ceiling Fan** — Havells\n   ₹2,899 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q009",
+   "query": "pen drive",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B07SLMR1K6",
+    "B07JJFSG2B",
+    "B0819ZZK5K",
+    "B01N6LU1VF",
+    "B01EZ0X3L8"
+   ],
+   "shown_names": [
+    "SanDisk Ultra Flair 64GB USB 3.0 Pen Drive, Multicolor",
+    "SanDisk Ultra 128 GB USB 3.0 Pen Drive (Black)",
+    "SanDisk Ultra Dual Drive Go USB Type C Pendrive for Mobile (Black, 128 GB, 5Y - ",
+    "SanDisk Ultra Dual 64 GB USB 3.0 OTG Pen Drive (Black)",
+    "SanDisk Ultra 64 GB USB Pen Drives (SDDDC2-064G-I35, Black, Silver)"
+   ],
+   "preferences": {
+    "product": "pen drive",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **SanDisk Ultra Flair 64GB USB 3.0 Pen Drive** — SanDisk\n   ₹519 · 4.3/5\n\n2. **SanDisk Ultra 128GB USB Pen Drive** — SanDisk\n   ₹889 · 4.3/5\n\n3. **SanDisk Ultra Dual Drive Go USB Type‑C Pen Drive 128 GB** — SanDisk\n   ₹1,109 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q010",
+   "query": "power bank",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B08HV83HL3",
+    "B07RD611Z8",
+    "B08JW1GVS7",
+    "B08MC57J31",
+    "B08HVL8QN3"
+   ],
+   "shown_names": [
+    "MI Power Bank 3i 20000mAh Lithium Polymer 18W Fast Power Delivery Charging | Inp",
+    "Ambrane 20000mAh Power Bank with 20W Fast Charging, Triple Output, Power Deliver",
+    "URBN 20000 mAh Lithium_Polymer 22.5W Super Fast Charging Ultra Compact Power Ban",
+    "MI 10000mAh Lithium Ion, Lithium Polymer Power Bank Pocket Pro with 22.5 Watt Fa",
+    "Mi 10000mAH Li-Polymer, Micro-USB and Type C Input Port, Power Bank 3i with 18W "
+   ],
+   "preferences": {
+    "product": "power bank",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **MI Power Bank 3i 20000 mAh 18W PD** — Xiaomi\n   ₹2,049 · 4.3/5\n\n2. **Ambrane 20000mAh Power Bank with Fast Charging** — Ambrane\n   ₹1,799 · 4.1/5\n\n3. **URBN 20000mAh Power Bank 22.5W Super Fast Charging** — URBN\n   ₹2,179 · 4.0/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.333,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q011",
+   "query": "toaster",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B06XPYRWV5",
+    "B071VNHMX2",
+    "B07P1BR7L8",
+    "B0073QGKAS",
+    "B07N2MGB3G"
+   ],
+   "shown_names": [
+    "Pigeon by Stovekraft 2 Slice Auto Pop up Toaster. A Smart Bread Toaster for Your",
+    "Philips Daily Collection HD2582/00 830-Watt 2-Slice Pop-up Toaster (White)",
+    "Philips HD6975/00 25 Litre Digital Oven Toaster Grill, Grey, 25 liter",
+    "Bajaj ATX 4 750-Watt Pop-up Toaster (White)",
+    "AGARO Marvel 9 Liters Oven Toaster Griller, Cake Baking OTG (Black)"
+   ],
+   "preferences": {
+    "product": "toaster",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Pigeon 2 Slice Auto Pop Up Toaster** — Pigeon\n   ₹1,099 · 4.2/5\n\n2. **Philips HD2582/00 830W 2-Slice Pop-up Toaster** — Philips\n   ₹2,095 · 4.5/5\n\n3. **Philips HD6975 25L Digital Oven Toaster Grill** — Philips\n   ₹8,599 · 4.4/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q012",
+   "query": "induction cooktop",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B00EDJJ7FS",
+    "B09NBZ36F7",
+    "B07YCBSCYB",
+    "B0756KCV5K",
+    "B0BL11S5QK"
+   ],
+   "shown_names": [
+    "Philips Viva Collection HD4928/01 2100-Watt Induction Cooktop with Feather Touch",
+    "Usha CookJoy (CJ1600WPC) 1600 Watt Induction cooktop (Black)",
+    "AmazonBasics Induction Cooktop 1600 Watt (Black)",
+    "Prestige PIC 15.0+ 1900-Watt Induction Cooktop (Black)",
+    "iBELL Induction Cooktop, 2000W with Auto Shut Off and Overheat Protection, BIS C"
+   ],
+   "preferences": {
+    "product": "induction cooktop",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Philips Viva Collection 2100W Induction Cooktop** — Philips\n   ₹3,229 · 4.2/5\n\n2. **Usha CookJoy 1600W Induction Cooktop** — Usha\n   ₹2,089 · 4.2/5\n\n3. **AmazonBasics Induction Cooktop 1600W** — Amazon\n   ₹1,999 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q013",
+   "query": "keyboard",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B0994GP1CX",
+    "B09BVCVTBC",
+    "B012MQS060",
+    "B08CF4SCNP",
+    "B0148NPH9I"
+   ],
+   "shown_names": [
+    "LS LAPSTER Quality Assured Universal Silicone 15.6\" Keyboard Protector Skin|| Ke",
+    "Redragon K617 Fizz 60% Wired RGB Gaming Keyboard, 61 Keys Compact Mechanical Key",
+    "Logitech MK215 Wireless Keyboard and Mouse Combo for Windows, 2.4 GHz Wireless, ",
+    "Quantum QHM-7406 Full-Sized Keyboard with (₹) Rupee Symbol, Hotkeys and 3-pieces",
+    "Logitech K380 Wireless Multi-Device Keyboard for Windows, Apple iOS, Apple TV An"
+   ],
+   "preferences": {
+    "product": "keyboard",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Silicone Keyboard Protector Skin for 15.6\" Laptop** — LS LAPSTER\n   ₹115 · 3.3/5\n\n2. **K617 Fizz 60% Wired RGB Mechanical Keyboard** — Redragon\n   ₹2,649 · 4.5/5\n\n3. **Logitech MK215 Wireless Keyboard and Mouse Combo** — Logitech\n   ₹1,295 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q014",
+   "query": "speakers",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B09LRZYBH1",
+    "B006LW0WDQ",
+    "B07B88KQZ8",
+    "B07NC12T2R",
+    "B08SMJT55F"
+   ],
+   "shown_names": [
+    "KRISONS Thunder Speaker, Multimedia Home Theatre, Floor Standing Speaker, LED Di",
+    "Amazon Basics 16-Gauge Speaker Wire - 50 Feet",
+    "JBL Go 2, Wireless Portable Bluetooth Speaker with Mic, JBL Signature Sound, Vib",
+    "boAt Stone 650 10W Bluetooth Speaker with Upto 7 Hours Playback, IPX5 and Integr",
+    "boAt Stone 250 Portable Wireless Speaker with 5W RMS Immersive Audio, RGB LEDs, "
+   ],
+   "preferences": {
+    "product": "speaker",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **KRISONS Thunder Home Theatre Floor Standing Speaker** — KRISONS\n   ₹2,299 · 3.8/5\n\n2. **Amazon Basics 16-Gauge Speaker Wire 50ft** — Amazon\n   ₹399 · 4.4/5\n\n3. **JBL Go 2 Portable Bluetooth Speaker** — JBL\n   ₹1,999 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q015",
+   "query": "egg boiler",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B0BM9H2NY9",
+    "B0B8ZM9RVV",
+    "B09J4YQYX3",
+    "B0B25DJ352",
+    "B08S7V8YTN"
+   ],
+   "shown_names": [
+    "Multifunctional 2 in 1 Electric Egg Boiling Steamer Egg Frying Pan Egg Boiler El",
+    "Zuvexa Egg Boiler Poacher Automatic Off Steaming, Cooking, Boiling Double Layer ",
+    "Borosil Electric Egg Boiler, 8 Egg Capacity, For Hard, Soft, Medium Boiled Eggs,",
+    "GILTON Egg Boiler Electric Automatic Off 7 Egg Poacher for Steaming, Cooking Als",
+    "Lifelong 2-in1 Egg Boiler and Poacher 500-Watt (Transparent and Silver Grey), Bo"
+   ],
+   "preferences": {
+    "product": "egg boiler",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **2-in-1 Electric Egg Boiler and Frying Pan** — Unknown brand\n   ₹699 · 4.7/5\n\n2. **Zuvexa Egg Boiler Poacher 14 Egg** — Zuvexa\n   ₹419 · 4.4/5\n\n3. **Borosil Electric Egg Boiler 500W** — Borosil\n   ₹1,399 · 4.4/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q016",
+   "query": "lint remover",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B09JN37WBX",
+    "B01NCVJMKX",
+    "B09NNZ1GF7",
+    "B09MTLG4TP",
+    "B07NCKMXVZ"
+   ],
+   "shown_names": [
+    "Lint Remover Woolen Clothes Lint Extractor Battery Lint Removing Machine Bhur Re",
+    "SHOPTOSHOP Electric Lint Remover, Best Lint Shaver for Clothes,Lint Remover for ",
+    "Lint Remover For Clothes With 1 Year Warranty Fabric Shaver Lint Shaver for Wool",
+    "SAIELLIN Electric Lint Remover for Clothes Fabric Shaver Lint Shaver for Woolen ",
+    "StyleHouse Lint Remover for Woolen Clothes, Electric Lint Remover, Best Lint Sha"
+   ],
+   "preferences": {
+    "product": "lint remover",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Battery Powered Lint Remover for Woolen Clothes** — Unknown brand\n   ₹319 · 4.6/5\n\n2. **SHOPTOSHOP Electric Lint Remover** — SHOPTOSHOP\n   ₹499 · 4.1/5\n\n3. **Fabric Shaver Lint Remover for Clothes** — Unknown brand\n   ₹445 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q017",
+   "query": "kitchen weighing scale",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B09H3BXWTK",
+    "B083P71WKK",
+    "B08SJVD8QD",
+    "B0B694PXQJ",
+    "B09W9V2PXG"
+   ],
+   "shown_names": [
+    "Venus Digital Kitchen Weighing Scale & Food Weight Machine for Health, Fitness, ",
+    "HealthSense Weight Machine for Kitchen, Kitchen Food Weighing Scale for Health, ",
+    "CARDEX Digital Kitchen Weighing Machine Multipurpose Electronic Weight Scale Wit",
+    "Gadgetronics Digital Kitchen Weighing Scale & Food Weight Machine for Health, Fi",
+    "Themisto TH-WS20 Digital Kitchen Weighing Scale Stainless Steel (5Kg)"
+   ],
+   "preferences": {
+    "product": "kitchen scale",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Digital Kitchen Weighing Scale 10kg** — Venus Digital\n   ₹599 · 3.9/5\n\n2. **HealthSense Kitchen Food Weighing Scale** — HealthSense\n   ₹799 · 4.3/5\n\n3. **Digital Kitchen Weighing Machine with LCD Display** — Unknown brand\n   ₹379 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q018",
+   "query": "wifi router",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B08HLZ28QC",
+    "B07ZKD8T1Q",
+    "B017NC2IPM",
+    "B07W9KYT62",
+    "B01HGCLUH6"
+   ],
+   "shown_names": [
+    "Oakter Mini UPS for 12V WiFi Router Broadband Modem | Backup Upto 4 Hours | WiFi",
+    "Cuzor 12V Mini ups for WiFi Router | Power Backup up to 4 Hours | Replaceable Ba",
+    "RESONATE RouterUPS CRU12V2A | Zero Drop | UPS for WiFi Router | Mini UPS | Up to",
+    "TP-Link AC1200 Archer A6 Smart WiFi, 5GHz Gigabit Dual Band MU-MIMO Wireless Int",
+    "TP-link N300 WiFi Wireless Router TL-WR845N | 300Mbps Wi-Fi Speed | Three 5dBi h"
+   ],
+   "preferences": {
+    "product": "router",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Oakter Mini UPS for 12V WiFi Router** — Oakter\n   ₹1,199 · 4.1/5\n\n2. **Cuzor 12V Mini UPS for WiFi Router** — Cuzor\n   ₹1,499 · 4.5/5\n\n3. **RESONATE RouterUPS CRU12V2A Mini UPS for Router** — RESONATE\n   ₹1,799 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.25,
+    "precision3": 0.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q019",
+   "query": "printer",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B01JOFKL0A",
+    "B09F5Z694W",
+    "B08D9MNH4B",
+    "B08D9NDZ1Y",
+    "B01EJ5MM5M"
+   ],
+   "shown_names": [
+    "Canon PIXMA E477 All-in-One Wireless Ink Efficient Colour Printer (White/Blue)",
+    "Canon E4570 All-in-One Wi-Fi Ink Efficient Colour Printer with FAX/ADF/Duplex Pr",
+    "HP Deskjet 2723 AIO Printer, Copy, Scan, WiFi, Bluetooth, USB, Simple Setup Smar",
+    "HP Deskjet 2331 Colour Printer, Scanner and Copier for Home/Small Office, Compac",
+    "Canon PIXMA MG2577s All-in-One Inkjet Colour Printer with 1 Additional Colour Ca"
+   ],
+   "preferences": {
+    "product": "printer",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Canon PIXMA E477 All‑in‑One Inkjet Printer** — Canon\n   ₹5,299 · 3.9/5\n\n2. **Canon E4570 All-in-One Inkjet Printer** — Canon\n   ₹8,349 · 3.8/5\n\n3. **HP Deskjet 2723 All-in-One Inkjet Printer** — HP\n   ₹5,899 · 3.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q020",
+   "query": "sandwich maker",
+   "history": [],
+   "tags": [
+    "plain"
+   ],
+   "shown": [
+    "B08LVVTGZK",
+    "B0B2DD8BQ8",
+    "B09XRBJ94N",
+    "B01486F4G6",
+    "B07S851WX5"
+   ],
+   "shown_names": [
+    "Lifelong LLSM120G Sandwich Griller , Classic Pro 750 W Sandwich Maker with 4 Sli",
+    "Wipro Vesta Grill 1000 Watt Sandwich Maker |Dual function-SW Maker&Griller|Non s",
+    "iBELL SM1301 3-in-1 Sandwich Maker with Detachable Plates for Toast / Waffle / G",
+    "Borosil Jumbo 1000-Watt Grill Sandwich Maker (Black)",
+    "Prestige Sandwich Maker PGMFD 01, Black"
+   ],
+   "preferences": {
+    "product": "sandwich maker",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Lifelong Classic Pro 750W Sandwich Maker** — Lifelong\n   ₹929 · 3.9/5\n\n2. **Wipro Vesta Grill Sandwich Maker** — Wipro\n   ₹2,079 · 4.1/5\n\n3. **iBELL SM1301 3-in-1 Sandwich Maker** — iBELL\n   ₹2,092 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q021",
+   "query": "logitech mouse",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B07X2L5Z8C",
+    "B012MQS060",
+    "B01MQ2A86A",
+    "B00NFD0ETQ",
+    "B004IO5BMQ"
+   ],
+   "shown_names": [
+    "Logitech Pebble M350 Wireless Mouse with Bluetooth or USB - Silent, Slim Compute",
+    "Logitech MK215 Wireless Keyboard and Mouse Combo for Windows, 2.4 GHz Wireless, ",
+    "Logitech M331 Silent Plus Wireless Mouse, 2.4GHz with USB Nano Receiver, 1000 DP",
+    "Logitech G402 Hyperion Fury USB Wired Gaming Mouse, 4,000 DPI, Lightweight, 8 Pr",
+    "Logitech M235 Wireless Mouse, 1000 DPI Optical Tracking, 12 Month Life Battery, "
+   ],
+   "preferences": {
+    "product": "mouse",
+    "features": [],
+    "brand": "logitech",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Logitech Pebble M350 Wireless Mouse** — Logitech\n   ₹1,490 · 4.6/5\n\n2. **Logitech MK215 Wireless Keyboard and Mouse Combo** — Logitech\n   ₹1,295 · 4.1/5\n\n3. **Logitech M331 Silent Plus Wireless Mouse** — Logitech\n   ₹1,295 · 4.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q022",
+   "query": "samsung tv",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B09F6S8BT6",
+    "B0B15CPR37",
+    "B092BJMT8Q",
+    "B08PV1X771",
+    "B0B15GSPQW"
+   ],
+   "shown_names": [
+    "Samsung 80 cm (32 Inches) Wondertainment Series HD Ready LED Smart TV UA32T4340B",
+    "Samsung 108 cm (43 inches) Crystal 4K Neo Series Ultra HD Smart LED TV UA43AUE65",
+    "Samsung 108 cm (43 inches) Crystal 4K Series Ultra HD Smart LED TV UA43AUE60AKLX",
+    "Samsung 80 cm (32 inches) Wondertainment Series HD Ready LED Smart TV UA32TE40AA",
+    "Samsung 138 cm (55 inches) Crystal 4K Neo Series Ultra HD Smart LED TV UA55AUE65"
+   ],
+   "preferences": {
+    "product": "tv",
+    "features": [],
+    "brand": "samsung",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Samsung 32\" Wondertainment HD Ready Smart LED TV** — Samsung\n   ₹13,490 · 4.3/5\n\n2. **Samsung 43\" Crystal 4K Neo Smart LED TV** — Samsung\n   ₹32,990 · 4.3/5\n\n3. **Samsung 43\" Crystal 4K Smart LED TV** — Samsung\n   ₹30,990 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q023",
+   "query": "boat earbuds",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B09N3ZNHTY",
+    "B08JQN8DGZ",
+    "B086WMSCN3",
+    "B09PL79D2X",
+    "B09X76VL5L"
+   ],
+   "shown_names": [
+    "boAt Airdopes 141 Bluetooth Truly Wireless in Ear Earbuds with mic, 42H Playtime",
+    "boAt Airdopes 121v2 in-Ear True Wireless Earbuds with Upto 14 Hours Playback, 8M",
+    "boAt Airdopes 171 in Ear Bluetooth True Wireless Earbuds with Upto 13 Hours Batt",
+    "boAt Airdopes 181 in-Ear True Wireless Earbuds with ENx  Tech, Beast  Mode(Low L",
+    "boAt Airdopes 191G True Wireless Earbuds with ENx™ Tech Equipped Quad Mics, Beas"
+   ],
+   "preferences": {
+    "product": "tws earbuds",
+    "features": [],
+    "brand": "Boat",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **boAt Airdopes 141 Bluetooth TWS Earbuds** — boAt\n   ₹1,499 · 3.9/5\n\n2. **boAt Airdopes 121v2 True Wireless Earbuds** — boAt\n   ₹1,299 · 3.8/5\n\n3. **boAt Airdopes 171 True Wireless Earbuds** — boAt\n   ₹1,199 · 3.9/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q024",
+   "query": "bajaj room heater",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B01N1XVVLC",
+    "B00LUGTJGO",
+    "B097R45BH8",
+    "B097R4D42G",
+    "B097R3XH9R"
+   ],
+   "shown_names": [
+    "Bajaj OFR Room Heater, 13 Fin 2900 Watts Oil Filled Room Heater with 400W PTC Ce",
+    "Bajaj RHX-2 800-Watt Room Heater (White)",
+    "Bajaj New Shakti Neo 15L Vertical Storage Water Heater (Geyser 15 litres) 4 Star",
+    "Bajaj New Shakti Neo 10L Vertical Storage Water Heater (Geyser 10 Litres) 4 Star",
+    "Bajaj New Shakti Neo 25L Vertical Storage Water Heater (Geyser 25 Litres) 4 Star"
+   ],
+   "preferences": {
+    "product": "room heater",
+    "features": [],
+    "brand": "Bajaj",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Bajaj OFR Oil Filled Room Heater with Fan** — Bajaj\n   ₹9,590 · 4.1/5\n\n2. **Bajaj RHX-2 800-Watt Room Heater** — Bajaj\n   ₹1,399 · 3.9/5\n\n3. **Bajaj New Shakti Neo 15L Vertical Storage Water Heater** — Bajaj\n   ₹5,499 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q025",
+   "query": "philips iron",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B008QTK47Q",
+    "B01EY310UM",
+    "B008LN8KDM",
+    "B08H6CZSHT",
+    "B08H6B3G96"
+   ],
+   "shown_names": [
+    "Philips GC1905 1440-Watt Steam Iron with Spray (Blue)",
+    "Philips GC181 Heavy Weight 1000-Watt Dry Iron, Pack of 1",
+    "Philips GC1920/28 1440-Watt Non-Stick Soleplate Steam Iron",
+    "Philips EasySpeed Plus Steam Iron GC2145/20-2200W, Quick Heat Up with up to 30 g",
+    "Philips EasySpeed Plus Steam Iron GC2147/30-2400W, Quick Heat up with up to 30 g"
+   ],
+   "preferences": {
+    "product": "iron",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Philips GC1905 1440W Steam Iron with Spray** — Philips\n   ₹1,614 · 4.3/5\n\n2. **Philips GC181 1000W Dry Iron** — Philips\n   ₹1,321 · 4.3/5\n\n3. **Philips GC1920/28 1440W Steam Iron** — Philips\n   ₹1,849 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q026",
+   "query": "fire-boltt smartwatch",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B0BNXFDTZ2",
+    "B09YV4MW2T",
+    "B0B3N7LR6K",
+    "B0B3NDPCS9",
+    "B09YV4RG4D"
+   ],
+   "shown_names": [
+    "Fire-Boltt Tank 1.85\" Bluetooth Calling Smart Watch, 123 Sports Mode, 8 UI Inter",
+    "Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth Calling Smartwatch wit",
+    "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch with 368*448 Pixe",
+    "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch with 368*448 Pixe",
+    "Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Modes with IP68, Sp02 "
+   ],
+   "preferences": {
+    "product": "smartwatch",
+    "features": [],
+    "brand": "fire-boltt",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Fire-Boltt Tank 1.85\" Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹2,999 · 4.4/5\n\n2. **Fire-Boltt Talk 2 Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹2,199 · 4.2/5\n\n3. **Fire-Boltt Visionary Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹3,999 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q027",
+   "query": "noise smart watch",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B09PLFJ7ZW",
+    "B0BMM7R92G",
+    "B0B6BLTGTT",
+    "B0B5LVS732",
+    "B09NC2TY11"
+   ],
+   "shown_names": [
+    "Noise Pulse Buzz 1.69\" Bluetooth Calling Smart Watch with Call Function, 150 Wat",
+    "Noise_Colorfit Smart Watch Charger 2 Pin USB Fast Charger Magnetic Charging Cabl",
+    "Noise Pulse 2 Max Advanced Bluetooth Calling Smart Watch with 1.85'' TFT and 550",
+    "Noise Pulse Go Buzz Smart Watch Bluetooth Calling with 1.69\" Display, 550 NITS, ",
+    "Noise ColorFit Ultra Buzz Bluetooth Calling Smart Watch with 1.75\" HD Display, 3"
+   ],
+   "preferences": {
+    "product": "smartwatch",
+    "features": [
+     "noise"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Noise Pulse Buzz Bluetooth Smartwatch Pink** — Noise\n   ₹1,999 · 3.9/5\n\n2. **Smart Watch Magnetic Charging Cable Adapter** — Unknown brand\n   ₹249 · 4.5/5\n\n3. **Noise Pulse 2 Max Bluetooth calling smartwatch** — Noise\n   ₹2,999 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q028",
+   "query": "sandisk pen drive",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B07SLMR1K6",
+    "B07JJFSG2B",
+    "B0819ZZK5K",
+    "B01N6LU1VF",
+    "B01EZ0X3L8"
+   ],
+   "shown_names": [
+    "SanDisk Ultra Flair 64GB USB 3.0 Pen Drive, Multicolor",
+    "SanDisk Ultra 128 GB USB 3.0 Pen Drive (Black)",
+    "SanDisk Ultra Dual Drive Go USB Type C Pendrive for Mobile (Black, 128 GB, 5Y - ",
+    "SanDisk Ultra Dual 64 GB USB 3.0 OTG Pen Drive (Black)",
+    "SanDisk Ultra 64 GB USB Pen Drives (SDDDC2-064G-I35, Black, Silver)"
+   ],
+   "preferences": {
+    "product": "pen drive",
+    "features": [],
+    "brand": "sandisk",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **SanDisk Ultra Flair 64GB USB 3.0 Pen Drive** — SanDisk\n   ₹519 · 4.3/5\n\n2. **SanDisk Ultra 128GB USB Pen Drive** — SanDisk\n   ₹889 · 4.3/5\n\n3. **SanDisk Ultra Dual Drive Go USB Type‑C Pen Drive 128 GB** — SanDisk\n   ₹1,109 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q029",
+   "query": "havells ceiling fan",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B01LYU3BZF",
+    "B08ZHYNTM1",
+    "B09MT94QLL",
+    "B01L7C4IU2",
+    "B08MZNT7GP"
+   ],
+   "shown_names": [
+    "Havells Ambrose 1200mm Ceiling Fan (Gold Mist Wood)",
+    "Havells Festiva 1200mm Dust Resistant Ceiling Fan (Gold Mist)",
+    "Havells Glaze 74W Pearl Ivory Gold Ceiling Fan, Sweep: 1200 Mm",
+    "Havells Ambrose 1200mm Ceiling Fan (Pearl White Wood)",
+    "Havells OFR 13 Wave Fin with PTC Fan Heater 2900 Watts (Black)"
+   ],
+   "preferences": {
+    "product": "ceiling fan",
+    "features": [],
+    "brand": "havells",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Havells Ambrose 1200mm Ceiling Fan Gold Mist** — Havells\n   ₹2,199 · 4.3/5\n\n2. **Havells Festiva Dust Resistant Ceiling Fan** — Havells\n   ₹2,899 · 4.3/5\n\n3. **Havells Glaze 74W Ceiling Fan** — Havells\n   ₹1,999 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q030",
+   "query": "duracell batteries",
+   "history": [],
+   "tags": [
+    "brand"
+   ],
+   "shown": [
+    "B08Y5QJTVK",
+    "B08Y57TPDM",
+    "B014SZO90Y",
+    "B01DJJVFPC",
+    "B08QDPB1SL"
+   ],
+   "shown_names": [
+    "Duracell CR2025 3V Lithium Coin Battery, 5 pcs, 2025 Coin Button Cell Battery, D",
+    "Duracell CR2016 3V Lithium Coin Battery, 5 pcs, 2016 Coin Button Cell Battery, D",
+    "Duracell Ultra Alkaline AA Battery, 8 Pcs",
+    "Duracell Ultra Alkaline AAA Battery, 8 Pcs",
+    "Duracell Chhota Power AA Battery Set of 10 Pcs"
+   ],
+   "preferences": {
+    "product": "battery",
+    "features": [],
+    "brand": "Duracell",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Duracell CR2025 3V Lithium Coin Battery** — Duracell\n   ₹116 · 4.4/5\n\n2. **Duracell CR2016 3V Lithium Coin Battery** — Duracell\n   ₹116 · 4.3/5\n\n3. **Duracell Ultra Alkaline AA Batteries** — Duracell\n   ₹266 · 4.5/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q031",
+   "query": "mixer grinder under 3000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B0BNDGL26T",
+    "B00HVXS7WC",
+    "B09J2SCVQT",
+    "B097XJQZ8H",
+    "B08KDBLMQP"
+   ],
+   "shown_names": [
+    "MR. BRAND Portable USB Juicer Electric USB Juice Maker Mixer Bottle Blender Grin",
+    "Bajaj Rex 500W Mixer Grinder with Nutri-Pro Feature, 3 Jars, White",
+    "NutriPro Juicer Mixer Grinder - Smoothie Maker - 500 Watts (3 Jars 2 Blades)",
+    "Cookwell Bullet Mixer Grinder (5 Jars, 3 Blades, Silver)",
+    "Croma 500W Mixer Grinder with 3 Stainless Steel Leak-proof Jars, 3 speed & Pulse"
+   ],
+   "preferences": {
+    "product": "mixer grinder",
+    "features": [],
+    "brand": null,
+    "max_price": 3000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Portable USB Juicer Hand Blender Mixer** — MR. BRAND\n   ₹499 · 2.8/5\n\n2. **Bajaj Rex 500W Mixer Grinder with 3 Jars** — Bajaj\n   ₹1,999 · 4.2/5\n\n3. **NutriPro Juicer Mixer Grinder 500W** — NutriPro\n   ₹1,969 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q032",
+   "query": "headphones under 1000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B08BCKN299",
+    "B0BMTZ4T1D",
+    "B078W65FJ7",
+    "B01DEWVZ2C",
+    "B071Z8M4KX"
+   ],
+   "shown_names": [
+    "Sounce Gold Plated 3.5 mm Headphone Splitter for Computer 2 Male to 1 Female 3.5",
+    "!!1000 Watt/2000-Watt Room Heater!! Fan Heater!!Pure White!!HN-2500!!Made in Ind",
+    "boAt BassHeads 900 On-Ear Wired Headphones with Mic (White)",
+    "JBL C100SI Wired In Ear Headphones with Mic, JBL Pure Bass Sound, One Button Mul",
+    "boAt BassHeads 100 in-Ear Wired Headphones with Mic (Black)"
+   ],
+   "preferences": {
+    "product": "headphones",
+    "features": [],
+    "brand": null,
+    "max_price": 1000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **3.5mm Headphone Splitter Y Cable** — Unknown brand\n   ₹120 · 3.9/5\n\n2. **1000W/2000W Room Heater Fan Heater** — Unknown brand\n   ₹784 · 4.5/5\n\n3. **boAt BassHeads 900 On-Ear Wired Headphones with Mic** — boAt\n   ₹849 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.333,
+    "precision3": 0.333,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q033",
+   "query": "smart tv under 15000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B09YHLPQYT",
+    "B093ZNQZ2Y",
+    "B09L8DSSFH",
+    "B0BCKWZ884",
+    "B098TV3L96"
+   ],
+   "shown_names": [
+    "Shopoflux Silicone Remote Cover for Mi Smart TV and Mi TV Stick/MI Box S / 3S / ",
+    "LOHAYA Remote Compatible for Mi Smart LED TV 4A Remote Control (32\"/43\") [ Compa",
+    "7SEVEN® Compatible for Samsung Smart 4K Ultra HD TV Monitor Remote Control Repla",
+    "Caldipree Silicone Case Cover Compatible for 2022 Samsung Smart TV Remote QLED T",
+    "Electvision Remote Control for led Smart tv Compatible with VU Smart Led (Withou"
+   ],
+   "preferences": {
+    "product": "tv",
+    "features": [],
+    "brand": null,
+    "max_price": 15000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Shopoflux Silicone Remote Cover for Mi Smart TV** — Shopoflux\n   ₹246 · 4.2/5\n\n2. **LOHAYA Remote for Mi Smart LED TV** — LOHAYA\n   ₹249 · 3.8/5\n\n3. **7SEVEN Replacement Remote for Samsung Smart TV** — 7SEVEN\n   ₹399 · 3.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": false,
+    "rr": 0.0,
+    "precision3": 0.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q034",
+   "query": "room heater below 2000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B0BPBXNQQT",
+    "B09MQ9PDHR",
+    "B07J9KXQCC",
+    "B0B9F9PT8R",
+    "B09P1MFKG1"
+   ],
+   "shown_names": [
+    "Room Heater Warmer Wall-Outlet 400 Watts Electric Handy Room Heater (Room Heater",
+    "SaiEllin Room Heater For Home 2000 Watts Room Heater For Bedroom | ISI Approved ",
+    "Libra Room Heater for Home, Room Heaters Home for Winter, Electric Heater with 2",
+    "Eopora PTC Ceramic Fast Heating Room Heater for Bedroom, 1500/1000 Watts Room He",
+    "Melbon VM-905 2000-Watt Room Heater (ISI Certified, White Color) Ideal Electric "
+   ],
+   "preferences": {
+    "product": "room heater",
+    "features": [],
+    "brand": null,
+    "max_price": 2000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Wall-Outlet 400W Electric Room Heater** — Unknown brand\n   ₹799 · 4.3/5\n\n2. **SaiEllin 2000W ISI Approved Room Heater** — SaiEllin\n   ₹979 · 3.9/5\n\n3. **Libra 2000W Room Heater** — Libra\n   ₹949 · 3.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q035",
+   "query": "wireless mouse under 500",
+   "history": [],
+   "tags": [
+    "price",
+    "attribute"
+   ],
+   "shown": [
+    "B08QJJCY2Q",
+    "B09ZHCJDP1",
+    "B0B296NTFV",
+    "B098JYT4SY",
+    "B08YDFX7Y1"
+   ],
+   "shown_names": [
+    "Tizum Mouse Pad/ Computer Mouse Mat with Anti-Slip Rubber Base | Smooth Mouse Co",
+    "Amazon Basics Wireless Mouse | 2.4 GHz Connection, 1600 DPI | Type - C Adapter |",
+    "Portronics Toad 23 Wireless Optical Mouse with 2.4GHz, USB Nano Dongle, Optical ",
+    "Zebronics Zeb-Jaguar Wireless Mouse, 2.4GHz with USB Nano Receiver, High Precisi",
+    "ZEBRONICS Zeb-Dash Plus 2.4GHz High Precision Wireless Mouse with up to 1600 DPI"
+   ],
+   "preferences": {
+    "product": "mouse",
+    "features": [
+     "wireless"
+    ],
+    "brand": null,
+    "max_price": 500,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Tizum Anti-Slip Mouse Pad 9.4\" x 7.9\"** — Tizum\n   ₹169 · 4.4/5\n\n2. **Amazon Basics Wireless Mouse 2.4 GHz** — Amazon\n   ₹499 · 5.0/5\n\n3. **Portronics Toad 23 Wireless Optical Mouse** — Portronics\n   ₹299 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q036",
+   "query": "electric kettle under 1000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B0BQ3K23Y1",
+    "B07QDSN9V6",
+    "B097RN7BBK",
+    "B0BM9H2NY9",
+    "B078V8R9BS"
+   ],
+   "shown_names": [
+    "Oratech Coffee Frother electric, milk frother electric, coffee beater, cappuccin",
+    "INALSA Electric Kettle 1.5 Litre with Stainless Steel Body - Absa|Auto Shut Off ",
+    "Kitchen Kit Electric Kettle, 1.8L Stainless Steel Tea Kettle, Fast Boil Water Wa",
+    "Multifunctional 2 in 1 Electric Egg Boiling Steamer Egg Frying Pan Egg Boiler El",
+    "Butterfly EKN 1.5-Litre Electric Kettle (Silver with Black)"
+   ],
+   "preferences": {
+    "product": "electric kettle",
+    "features": [],
+    "brand": null,
+    "max_price": 1000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Oratech Coffee Frother Electric Milk Frother** — Oratech\n   ₹279 · 4.8/5\n\n2. **INALSA 1.5L Electric Kettle with Auto Shut Off** — INALSA\n   ₹699 · 4.1/5\n\n3. **Kitchen Kit 1.8L Electric Kettle** — Kitchen Kit\n   ₹479 · 3.4/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q037",
+   "query": "power bank under 1500",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B08MC57J31",
+    "B08HVL8QN3",
+    "B08HVJCW95",
+    "B07JNVF678",
+    "B0993BB11X"
+   ],
+   "shown_names": [
+    "MI 10000mAh Lithium Ion, Lithium Polymer Power Bank Pocket Pro with 22.5 Watt Fa",
+    "Mi 10000mAH Li-Polymer, Micro-USB and Type C Input Port, Power Bank 3i with 18W ",
+    "MI 10000mAh 3i Lithium Polymer Power Bank Dual Input(Micro-USB and Type C) and O",
+    "Wayona Nylon Braided USB Data Sync and Fast Charging 3A Short Power Bank Cable F",
+    "Ambrane 10000mAh Slim Power Bank, 20W Fast Charging, Dual Output, Type C PD (Inp"
+   ],
+   "preferences": {
+    "product": "power bank",
+    "features": [],
+    "brand": null,
+    "max_price": 1500,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **MI 10000mAh Power Bank Pocket Pro 22.5W Fast Charging** — Xiaomi\n   ₹1,499 · 4.3/5\n\n2. **Mi 10000mAh Power Bank 18W Fast Charging** — Xiaomi\n   ₹1,149 · 4.3/5\n\n3. **MI 10000mAh Power Bank Dual Input 18W Fast Charging** — Xiaomi\n   ₹1,149 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q038",
+   "query": "smartwatch under 2000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B0BMVWKZ8G",
+    "B09YV4RG4D",
+    "B00O24PUO6",
+    "B097R25DP7",
+    "B09V12K8NT"
+   ],
+   "shown_names": [
+    "Newly Launched Boult Dive+ with 1.85\" HD Display, Bluetooth Calling Smartwatch, ",
+    "Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Modes with IP68, Sp02 ",
+    "Orpat OEH-1260 2000-Watt Fan Heater (Grey)",
+    "Noise ColorFit Pulse Smartwatch with 3.56 cm (1.4\") Full Touch HD Display, SpO2,",
+    "boAt Wave Lite Smartwatch with 1.69\" HD Display, Sleek Metal Body, HR & SpO2 Lev"
+   ],
+   "preferences": {
+    "product": "smartwatch",
+    "features": [],
+    "brand": null,
+    "max_price": 2000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Boult Dive+ 1.85\" HD Smartwatch** — Boult\n   ₹1,999 · 4.3/5\n\n2. **Fire-Boltt Ninja 3 Smartwatch 1.69\" Black** — Fire-Boltt\n   ₹1,499 · 4.2/5\n\n3. **Orpat OEH-1260 2000-Watt Fan Heater** — Orpat\n   ₹1,464 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q039",
+   "query": "vacuum cleaner under 5000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B09SZ5TWHW",
+    "B09XTQFFCG",
+    "B07F6GXNPB",
+    "B07H3N8RJH",
+    "B07SRM58TP"
+   ],
+   "shown_names": [
+    "Swiss Military VC03 Wireless Car Vacuum Cleaner | Wireless Vacuum Cleaner for Ho",
+    "FYA Handheld Vacuum Cleaner Cordless, Wireless Hand Vacuum&Air Blower 2-in-1, Mi",
+    "Eureka Forbes Euroclean Paper Vacuum Cleaner Dust Bags for Excel, Ace, 300, Jet ",
+    "AmazonBasics Cylinder Bagless Vacuum Cleaner with Power Suction, Low Sound, High",
+    "AGARO Regal 800 Watts Handheld Vacuum Cleaner, Lightweight & Durable Body, Small"
+   ],
+   "preferences": {
+    "product": "vacuum cleaner",
+    "features": [],
+    "brand": null,
+    "max_price": 5000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Swiss Military VC03 Wireless Car Vacuum Cleaner** — Swiss Military\n   ₹1,547 · 3.9/5\n\n2. **FYA Handheld Cordless Vacuum Cleaner** — FYA\n   ₹2,669 · 3.9/5\n\n3. **Eureka Forbes Euroclean Vacuum Cleaner Dust Bags (Set of 10)** — Eureka Forbes\n   ₹253 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q040",
+   "query": "geyser under 5000",
+   "history": [],
+   "tags": [
+    "price"
+   ],
+   "shown": [
+    "B07Y1RCCW5",
+    "B081B1JL35",
+    "B0BR4F878Q",
+    "B097R4D42G",
+    "B0BP89YBC1"
+   ],
+   "shown_names": [
+    "ZIGMA WinoteK WinoteK Sun Instant Water Geyser, Water Heater, Portable Water Hea",
+    "CSI INTERNATIONAL® Instant Water Geyser, Water Heater, Portable Water Heater, Ge",
+    "Swiffer Instant Electric Water Heater Faucet Tap Home-Kitchen Instantaneous Wate",
+    "Bajaj New Shakti Neo 10L Vertical Storage Water Heater (Geyser 10 Litres) 4 Star",
+    "Campfire Spring Chef Prolix Instant Portable Water Heater Geyser 1Ltr. for Use H"
+   ],
+   "preferences": {
+    "product": "water heater",
+    "features": [],
+    "brand": null,
+    "max_price": 5000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **ZIGMA WinoteK Sun Instant Water Geyser** — ZIGMA\n   ₹1,190 · 3.8/5\n\n2. **CSI INTERNATIONAL Instant Portable Water Geyser 3 kW** — CSI INTERNATIONAL\n   ₹1,049 · 3.7/5\n\n3. **Instant Electric Water Heater for Faucet Tap 3000W** — Unknown brand\n   ₹1,439 · 4.8/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q041",
+   "query": "wireless mouse",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B08Y7MXFMK",
+    "B012MQS060",
+    "B07X2L5Z8C",
+    "B08QJJCY2Q",
+    "B07J2NGB69"
+   ],
+   "shown_names": [
+    "Offbeat® - DASH 2.4GHz Wireless + Bluetooth 5.1 Mouse, Multi-Device Dual Mode Sl",
+    "Logitech MK215 Wireless Keyboard and Mouse Combo for Windows, 2.4 GHz Wireless, ",
+    "Logitech Pebble M350 Wireless Mouse with Bluetooth or USB - Silent, Slim Compute",
+    "Tizum Mouse Pad/ Computer Mouse Mat with Anti-Slip Rubber Base | Smooth Mouse Co",
+    "Lenovo 400 Wireless Mouse, 1200DPI Optical Sensor, 2.4GHz Wireless Nano USB, 3-B"
+   ],
+   "preferences": {
+    "product": "mouse",
+    "features": [
+     "wireless"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Offbeat DASH Wireless Bluetooth Mouse** — Offbeat®\n   ₹1,099 · 4.2/5\n\n2. **Logitech MK215 Wireless Keyboard and Mouse Combo** — Logitech\n   ₹1,295 · 4.1/5\n\n3. **Logitech Pebble M350 Wireless Mouse** — Logitech\n   ₹1,490 · 4.6/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q042",
+   "query": "55 inch 4k tv",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B08XXF5V6G",
+    "B0B3XXSB1K",
+    "B0B9XLX8VR",
+    "B0B1YZ9CB8",
+    "B0B15GSPQW"
+   ],
+   "shown_names": [
+    "Kodak 139 cm (55 inches) 4K Ultra HD Smart LED TV 55CA0909 (Black)",
+    "LG 139 cm (55 inches) 4K Ultra HD Smart LED TV 55UQ7500PSF (Ceramic Black)",
+    "VU 139 cm (55 inches) The GloLED Series 4K Smart LED Google TV 55GloLED (Grey)",
+    "Acer 139 cm (55 inches) I Series 4K Ultra HD Android Smart LED TV AR55AR2851UDFL",
+    "Samsung 138 cm (55 inches) Crystal 4K Neo Series Ultra HD Smart LED TV UA55AUE65"
+   ],
+   "preferences": {
+    "product": "tv",
+    "features": [
+     "55 inch",
+     "4k"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Kodak 55 Inch 4K Ultra HD Smart LED TV** — Kodak\n   ₹29,999 · 4.4/5\n\n2. **LG 55-inch 4K Ultra HD Smart LED TV** — LG\n   ₹47,990 · 4.3/5\n\n3. **VU 55\" GloLED 4K Smart LED Google TV** — VU\n   ₹37,999 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q043",
+   "query": "32 inch smart tv",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B08DPLCM6T",
+    "B0B6F7LX4C",
+    "B09Q5SWVBJ",
+    "B09ZPJT8B2",
+    "B0B8CXTTG3"
+   ],
+   "shown_names": [
+    "LG 80 cm (32 inches) HD Ready Smart LED TV 32LM563BPTC (Dark Iron Gray)",
+    "MI 80 cm (32 inches) 5A Series HD Ready Smart Android LED TV L32M7-5AIN (Black)",
+    "OnePlus 80 cm (32 inches) Y Series HD Ready Smart Android LED TV 32 Y1S (Black)",
+    "TCL 80 cm (32 inches) HD Ready Certified Android Smart LED TV 32S615 (Black)",
+    "MI 80 cm (32 inches) HD Ready Smart Android LED TV 5A Pro | L32M7-EAIN (Black)"
+   ],
+   "preferences": {
+    "product": "tv",
+    "features": [
+     "32 inch",
+     "smart"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **LG 32-inch HD Ready Smart LED TV** — LG\n   ₹13,490 · 4.3/5\n\n2. **MI 32‑inch HD Ready Smart Android LED TV** — Xiaomi\n   ₹13,999 · 4.2/5\n\n3. **OnePlus 80 cm (32\") Y Series Smart LED TV** — OnePlus\n   ₹15,999 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q044",
+   "query": "type c to type c cable",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B0BMXMLSMM",
+    "B0B4HJNPV4",
+    "B09QGZFBPM",
+    "B09C6HWG18",
+    "B0B86CDHL1"
+   ],
+   "shown_names": [
+    "Lapster 65W compatible for OnePlus Dash Warp Charge Cable , type c to c cable fa",
+    "pTron Solero T351 3.5Amps Fast Charging Type-C to Type-C PD Data & Charging USB ",
+    "Wayona Type C To Type C Long Fast Charging Cable Type C Charger Cord Compatible ",
+    "Duracell Type C To Type C 5A (100W) Braided Sync & Fast Charging Cable, 3.9 Feet",
+    "oraimo 65W Type C to C Fast Charging Cable USB C to USB C Cable High Speed Synci"
+   ],
+   "preferences": {
+    "product": "cable",
+    "features": [
+     "type c to type c"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Lapster 65W Type-C to Type-C Fast Charging Cable** — Lapster\n   ₹199 · 4.5/5\n\n2. **pTron Solero Type-C to Type-C Fast Charging Cable** — pTron\n   ₹199 · 3.9/5\n\n3. **Wayona 65W Type-C to Type-C Fast Charging Cable 2m** — Wayona\n   ₹399 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.04
+  },
+  {
+   "id": "q045",
+   "query": "hdmi cable",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B0BBMGLQDW",
+    "B08TGG316Z",
+    "B0718ZN31Q",
+    "B07R99NBVB",
+    "B09HCH3JZG"
+   ],
+   "shown_names": [
+    "Tuarso 8K HDMI 2.1 Cable 48Gbps , 1.5 Meter High-Speed Braided HDMI Cable ( 8K@6",
+    "10k 8k 4k HDMI Cable, Certified 48Gbps 1ms Ultra High Speed HDMI 2.1 Cable 4k 12",
+    "Rts™ High Speed 3D Full HD 1080p Support (10 Meters) HDMI Male to HDMI Male Cabl",
+    "Gizga Essentials Cable Organiser, Cord Management System for PC, TV, Home Theate",
+    "Bestor ® 8K Hdmi 2.1 Cable 48Gbps 9.80Ft/Ultra High Speed Hdmi Braided Cord For "
+   ],
+   "preferences": {
+    "product": "cable",
+    "features": [
+     "hdmi"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Tuarso 8K HDMI 2.1 High-Speed Cable 1.5m** — Tuarso\n   ₹599 · 4.2/5\n\n2. **48Gbps Ultra High Speed HDMI 2.1 Cable** — Unknown brand\n   ₹999 · 4.6/5\n\n3. **Rts High Speed HDMI Male to Male Cable 10M** — Rts™\n   ₹598 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q046",
+   "query": "braided type-c cable",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B09CMQRQM6",
+    "B07CWNJLPC",
+    "B07CWDX49D",
+    "B071SDRGWL",
+    "B09C6HWG18"
+   ],
+   "shown_names": [
+    "Ambrane Fast 100W Output Cable with Type-C to Type-C for Mobile, Laptop, Macbook",
+    "AmazonBasics Double Braided Nylon USB Type-C to Type-C 2.0 Cable Smartphone (Dar",
+    "AmazonBasics Double Braided Nylon USB Type-C to Type-C 2.0 Cable, Charging Adapt",
+    "boAt Type-c A400 Type-c to USB A Cable for All Type C Phones (Lg nexus 5x), 1Mtr",
+    "Duracell Type C To Type C 5A (100W) Braided Sync & Fast Charging Cable, 3.9 Feet"
+   ],
+   "preferences": {
+    "product": "cable",
+    "features": [
+     "braided",
+     "type-c"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Ambrane 100W Type-C to Type-C Braided Cable** — Ambrane\n   ₹499 · 4.2/5\n\n2. **AmazonBasics Double Braided Nylon USB Type-C to Type-C Cable 3ft** — Amazon\n   ₹499 · 4.3/5\n\n3. **AmazonBasics Double Braided Nylon USB Type-C to Type-C Cable 6ft** — Amazon\n   ₹649 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.04
+  },
+  {
+   "id": "q047",
+   "query": "bluetooth speaker",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B098K3H92Z",
+    "B07B88KQZ8",
+    "B07NC12T2R",
+    "B07W6VWZ8C",
+    "B08JMC1988"
+   ],
+   "shown_names": [
+    "TP-Link USB Bluetooth Adapter for PC, 5.0 Bluetooth Dongle Receiver (UB500) Supp",
+    "JBL Go 2, Wireless Portable Bluetooth Speaker with Mic, JBL Signature Sound, Vib",
+    "boAt Stone 650 10W Bluetooth Speaker with Upto 7 Hours Playback, IPX5 and Integr",
+    "Infinity (JBL Fuze Pint, Wireless Ultra Portable Mini Speaker with Mic, Deep Bas",
+    "boAt Stone 180 5W Bluetooth Speaker with Upto 10 Hours Playback, 1.75\" Driver, I"
+   ],
+   "preferences": {
+    "product": "bluetooth speaker",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **TP-Link USB Bluetooth Adapter UB500** — TP-Link\n   ₹599 · 4.3/5\n\n2. **JBL Go 2 Portable Bluetooth Speaker** — JBL\n   ₹1,999 · 4.3/5\n\n3. **boAt Stone 650 Bluetooth Speaker** — boAt\n   ₹1,799 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q048",
+   "query": "earbuds with noise cancellation",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B08D75R3Z1",
+    "B009LJ2BXA",
+    "B0B5LVS732",
+    "B09ZQK9X8G",
+    "B0B6BLTGTT"
+   ],
+   "shown_names": [
+    "PTron Boom Ultima 4D Dual Driver, in-Ear Gaming Wired Headphones with in-line Mi",
+    "Hp Wired On Ear Headphones With Mic With 3.5 Mm Drivers, In-Built Noise Cancelli",
+    "Noise Pulse Go Buzz Smart Watch Bluetooth Calling with 1.69\" Display, 550 NITS, ",
+    "Noise ColorFit Pro 4 Advanced Bluetooth Calling Smart Watch with 1.72\" TruView D",
+    "Noise Pulse 2 Max Advanced Bluetooth Calling Smart Watch with 1.85'' TFT and 550"
+   ],
+   "preferences": {
+    "product": "headphones",
+    "features": [
+     "noise cancellation"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **PTron Boom Ultima 4D Dual Driver In-Ear Gaming Headphones** — pTron\n   ₹299 · 3.6/5\n\n2. **Hp wired on-ear headphones with mic** — HP\n   ₹649 · 3.5/5\n\n3. **Noise Pulse Go Buzz Bluetooth Smartwatch Jet Black** — Noise\n   ₹1,898 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": false,
+    "rr": 0.0,
+    "precision3": 0.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q049",
+   "query": "neckband earphones",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B0B1F6GQPS",
+    "B09GFWJDY1",
+    "B085W8CFLH",
+    "B07DKZCZ89",
+    "B08D77XZX5"
+   ],
+   "shown_names": [
+    "Boult Audio FXCharge with ENC, 32H Playtime, 5min=7H Type C Fast Charging, Zen E",
+    "ZEBRONICS Zeb-Evolve Wireless in Ear Neckband Earphone with Supporting Bluetooth",
+    "PTron Tangent Lite Bluetooth 5.0 Earphones with Mic, Hi-Fi Stereo Sound Neckband",
+    "Gizga Essentials Earphone Carrying Case, Multi-Purpose Pocket Storage Travel Org",
+    "PTron Tangentbeat in-Ear Bluetooth 5.0 Wireless Headphones with Mic, Enhanced Ba"
+   ],
+   "preferences": {
+    "product": "neckband earphones",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Boult Audio FXCharge Bluetooth Neckband Earphones** — Boult Audio\n   ₹999 · 3.8/5\n\n2. **Zeb-Evolve Wireless Neckband Earphones** — Zebronics\n   ₹499 · 3.6/5\n\n3. **PTron Tangent Lite Bluetooth Neckband Earphones with Mic** — pTron\n   ₹599 · 3.5/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q050",
+   "query": "oil filled radiator heater",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B01N1XVVLC",
+    "B0BPBXNQQT",
+    "B01M5F614J",
+    "B09M3F4HGB",
+    "B09MQ9PDHR"
+   ],
+   "shown_names": [
+    "Bajaj OFR Room Heater, 13 Fin 2900 Watts Oil Filled Room Heater with 400W PTC Ce",
+    "Room Heater Warmer Wall-Outlet 400 Watts Electric Handy Room Heater (Room Heater",
+    "Morphy Richards OFR Room Heater, 09 Fin 2000 Watts Oil Filled Room Heater , ISI ",
+    "Borosil Volcano 13 Fin Oil Filled Radiator Room Heater, 2900 W, Black",
+    "SaiEllin Room Heater For Home 2000 Watts Room Heater For Bedroom | ISI Approved "
+   ],
+   "preferences": {
+    "product": "room heater",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Bajaj OFR Oil Filled Room Heater with Fan** — Bajaj\n   ₹9,590 · 4.1/5\n\n2. **Wall-Outlet 400W Electric Room Heater** — Unknown brand\n   ₹799 · 4.3/5\n\n3. **Morphy Richards OFR Oil Filled Room Heater** — Morphy Richards\n   ₹6,549 · 4.0/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q051",
+   "query": "3 litre instant geyser",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B078JF6X9B",
+    "B097R2V1W8",
+    "B09WMTJPG7",
+    "B0B9RN5X8B",
+    "B09DL9978Y"
+   ],
+   "shown_names": [
+    "Havells Instanio 3-Litre 4.5KW Instant Water Heater (Geyser), White Blue",
+    "Bajaj Splendora 3 Litre 3KW IWH Instant Water Heater (Geyser), White",
+    "Crompton InstaBliss 3-L Instant Water Heater (Geyser) with Advanced 4 Level Safe",
+    "V-Guard Zio Instant Water Geyser | 3 Litre | 3000 W Heating | White-Blue | | 2 Y",
+    "Hindware Atlantic Compacto 3 Litre Instant water heater with Stainless Steel Tan"
+   ],
+   "preferences": {
+    "product": "water heater",
+    "features": [
+     "3 litre"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Havells Instanio 3L 4.5KW Instant Water Heater** — Havells\n   ₹3,645 · 4.2/5\n\n2. **Bajaj Splendora 3L Instant Water Heater** — Bajaj\n   ₹2,599 · 4.1/5\n\n3. **Crompton InstaBliss 3-L Instant Water Heater** — Crompton\n   ₹2,599 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q052",
+   "query": "1.5 litre electric kettle",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B07QDSN9V6",
+    "B00TI8E7BI",
+    "B078V8R9BS",
+    "B08C7TYHPB",
+    "B07T4D9FNY"
+   ],
+   "shown_names": [
+    "INALSA Electric Kettle 1.5 Litre with Stainless Steel Body - Absa|Auto Shut Off ",
+    "Philips HD9306/06 1.5-Litre Electric Kettle (Multicolor)",
+    "Butterfly EKN 1.5-Litre Electric Kettle (Silver with Black)",
+    "iBELL Castor CTEK15L Premium 1.5 Litre Stainless Steel Electric Kettle,1500W Aut",
+    "iBELL SEK15L Premium 1.5 Litre Stainless Steel Electric Kettle,1500W Auto Cut-Of"
+   ],
+   "preferences": {
+    "product": "electric kettle",
+    "features": [
+     "1.5 litre"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **INALSA 1.5L Electric Kettle with Auto Shut Off** — INALSA\n   ₹699 · 4.1/5\n\n2. **Philips 1.5L Electric Kettle** — Philips\n   ₹2,695 · 4.4/5\n\n3. **Butterfly EKN 1.5L Electric Kettle** — Butterfly\n   ₹749 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q053",
+   "query": "bldc ceiling fan",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B08Y5QJXSR",
+    "B07ZJND9B9",
+    "B0BMTZ4T1D",
+    "B0BPBG712X",
+    "B082FTPRSK"
+   ],
+   "shown_names": [
+    "atomberg Renesa 1200mm BLDC Motor with Remote 3 Blade Energy Saving Ceiling Fan ",
+    "ACTIVA 1200 MM HIGH SPEED 390 RPM BEE APPROVED 5 STAR RATED APSRA CEILING FAN BR",
+    "!!1000 Watt/2000-Watt Room Heater!! Fan Heater!!Pure White!!HN-2500!!Made in Ind",
+    "Portable, Handy Compact Plug-in Portable Digital Electric Heater Fan Wall-Outlet",
+    "Zinq Five Fan Cooling Pad and Laptop Stand with Dual Height Adjustment and Dual "
+   ],
+   "preferences": {
+    "product": "ceiling fan",
+    "features": [
+     "bldc"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **atomberg Renesa Ceiling Fan** — atomberg\n   ₹3,569 · 4.3/5\n\n2. **ACTIVA 1200mm Ceiling Fan 390RPM** — ACTIVA\n   ₹1,099 · 3.9/5\n\n3. **1000W/2000W Room Heater Fan Heater** — Unknown brand\n   ₹784 · 4.5/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q054",
+   "query": "wireless keyboard",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B012MQS060",
+    "B01N4EV2TL",
+    "B00CEQEGPI",
+    "B0BHYJ8CVF",
+    "B07V82W5CN"
+   ],
+   "shown_names": [
+    "Logitech MK215 Wireless Keyboard and Mouse Combo for Windows, 2.4 GHz Wireless, ",
+    "Logitech MK240 Nano Wireless USB Keyboard and Mouse Set, 12 Function Keys 2.4GHz",
+    "Logitech MK270r USB Wireless Keyboard and Mouse Set for Windows, 2.4 GHz Wireles",
+    "Portronics Key2 Combo Multimedia USB Wireless Keyboard and Mouse Set with 2.4 GH",
+    "HP USB Wireless Spill Resistance Keyboard and Mouse Set with 10m Working Range 2"
+   ],
+   "preferences": {
+    "product": "keyboard",
+    "features": [
+     "wireless"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Logitech MK215 Wireless Keyboard and Mouse Combo** — Logitech\n   ₹1,295 · 4.1/5\n\n2. **Logitech MK240 Nano Wireless Keyboard and Mouse Set** — Logitech\n   ₹1,495 · 4.3/5\n\n3. **Logitech MK270r Wireless Keyboard and Mouse Combo** — Logitech\n   ₹1,345 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": false,
+    "rr": 0.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q055",
+   "query": "128gb pen drive",
+   "history": [],
+   "tags": [
+    "attribute"
+   ],
+   "shown": [
+    "B07JJFSG2B",
+    "B0819ZZK5K",
+    "B084PJSSQ1",
+    "B00NNQMYNE",
+    "B07JB2Y4SR"
+   ],
+   "shown_names": [
+    "SanDisk Ultra 128 GB USB 3.0 Pen Drive (Black)",
+    "SanDisk Ultra Dual Drive Go USB Type C Pendrive for Mobile (Black, 128 GB, 5Y - ",
+    "SanDisk Ultra Dual Drive Luxe USB Type C Flash Drive (Silver, 128 GB, 5Y - SDDDC",
+    "AirCase Rugged Hard Drive Case for 2.5-inch Western Digital, Seagate, Toshiba, P",
+    "Classmate Octane Colour Burst-Multicolour Gel Pens (Pack of 10) | Gold & Silver "
+   ],
+   "preferences": {
+    "product": "pen drive",
+    "features": [
+     "128gb"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **SanDisk Ultra 128GB USB Pen Drive** — SanDisk\n   ₹889 · 4.3/5\n\n2. **SanDisk Ultra Dual Drive Go USB Type‑C Pen Drive 128 GB** — SanDisk\n   ₹1,109 · 4.3/5\n\n3. **SanDisk Ultra Dual Drive Luxe USB‑C 128GB** — SanDisk\n   ₹1,299 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q056",
+   "query": "something to keep my room warm in winter",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q057",
+   "query": "I need hot water for bathing",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q058",
+   "query": "something to make smoothies",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q059",
+   "query": "something to listen to music while running",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q060",
+   "query": "my laptop sits too low and my neck hurts",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q061",
+   "query": "remove fuzz balls from my sweaters",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q062",
+   "query": "something to track my steps and heart rate",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q063",
+   "query": "boil water quickly for tea",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q064",
+   "query": "keep my phone charged while travelling",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q065",
+   "query": "somewhere to store my files and photos",
+   "tags": [
+    "vague"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q066",
+   "query": "lojitech mouse",
+   "tags": [
+    "typo",
+    "brand"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q067",
+   "query": "samsng tv",
+   "tags": [
+    "typo",
+    "brand"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q068",
+   "query": "headfones",
+   "tags": [
+    "typo"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q069",
+   "query": "miksar grinder",
+   "tags": [
+    "typo"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q070",
+   "query": "smart wach",
+   "tags": [
+    "typo"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q071",
+   "query": "sasta mixer grinder",
+   "tags": [
+    "hinglish",
+    "price"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q072",
+   "query": "garam pani ke liye geyser",
+   "tags": [
+    "hinglish"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q073",
+   "query": "kapde press karne ke liye iron",
+   "tags": [
+    "hinglish"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q074",
+   "query": "chai banane ke liye kettle",
+   "tags": [
+    "hinglish"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q075",
+   "query": "accha wala bluetooth speaker",
+   "tags": [
+    "hinglish",
+    "attribute"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q076",
+   "query": "bose speakers",
+   "tags": [
+    "brand_missing"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q077",
+   "query": "apple airpods",
+   "tags": [
+    "brand_missing"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q078",
+   "query": "dyson vacuum cleaner",
+   "tags": [
+    "brand_missing"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q079",
+   "query": "garmin smartwatch",
+   "tags": [
+    "brand_missing"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q080",
+   "query": "breville electric kettle",
+   "tags": [
+    "brand_missing"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q081",
+   "query": "iphone 15",
+   "tags": [
+    "out_of_scope"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q082",
+   "query": "gaming laptop",
+   "tags": [
+    "out_of_scope"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q083",
+   "query": "samsung galaxy tablet",
+   "tags": [
+    "out_of_scope"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q084",
+   "query": "washing machine",
+   "tags": [
+    "out_of_scope"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q085",
+   "query": "running shoes",
+   "tags": [
+    "out_of_scope"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q086",
+   "query": "what about Logitech",
+   "tags": [
+    "followup",
+    "brand"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q087",
+   "query": "Samsung",
+   "tags": [
+    "followup",
+    "brand"
+   ],
+   "error": "CassetteMiss: no recorded answer for this ProductSearch call in /Users/rajatnagda/Desktop/Mercora/eval/cassettes/retrieval_openai-gpt-oss-20b.json; record it again"
+  },
+  {
+   "id": "q088",
+   "query": "under 1000",
+   "history": [
+    "headphones"
+   ],
+   "tags": [
+    "followup",
+    "price"
+   ],
+   "shown": [
+    "B08BCKN299",
+    "B0BMTZ4T1D",
+    "B078W65FJ7",
+    "B01DEWVZ2C",
+    "B071Z8M4KX"
+   ],
+   "shown_names": [
+    "Sounce Gold Plated 3.5 mm Headphone Splitter for Computer 2 Male to 1 Female 3.5",
+    "!!1000 Watt/2000-Watt Room Heater!! Fan Heater!!Pure White!!HN-2500!!Made in Ind",
+    "boAt BassHeads 900 On-Ear Wired Headphones with Mic (White)",
+    "JBL C100SI Wired In Ear Headphones with Mic, JBL Pure Bass Sound, One Button Mul",
+    "boAt BassHeads 100 in-Ear Wired Headphones with Mic (Black)"
+   ],
+   "preferences": {
+    "product": "headphones",
+    "features": [],
+    "brand": null,
+    "max_price": 1000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **3.5mm Headphone Splitter Y Cable** — Unknown brand\n   ₹120 · 3.9/5\n\n2. **1000W/2000W Room Heater Fan Heater** — Unknown brand\n   ₹784 · 4.5/5\n\n3. **boAt BassHeads 900 On-Ear Wired Headphones with Mic** — boAt\n   ₹849 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.333,
+    "precision3": 0.333,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q089",
+   "query": "only Bajaj",
+   "history": [
+    "mixer grinder"
+   ],
+   "tags": [
+    "followup",
+    "brand"
+   ],
+   "shown": [
+    "B00HVXS7WC",
+    "B08G8H8DPL",
+    "B09MFR93KS",
+    "B0187F2IOK",
+    "B0073QGKAS"
+   ],
+   "shown_names": [
+    "Bajaj Rex 500W Mixer Grinder with Nutri-Pro Feature, 3 Jars, White",
+    "Bajaj Rex 750W Mixer Grinder with Nutri Pro Feature, 4 Jars, White",
+    "Bajaj Rex DLX 750 W 4 Jars Mixer Grinder, White and Blue",
+    "Bajaj HM-01 Powerful 250W Hand Mixer, Black",
+    "Bajaj ATX 4 750-Watt Pop-up Toaster (White)"
+   ],
+   "preferences": {
+    "product": "mixer grinder",
+    "features": [],
+    "brand": "Bajaj",
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Bajaj Rex 500W Mixer Grinder with 3 Jars** — Bajaj\n   ₹1,999 · 4.2/5\n\n2. **Bajaj Rex 750W Mixer Grinder** — Bajaj\n   ₹3,249 · 4.0/5\n\n3. **Bajaj Rex DLX 750W 4-Jar Mixer Grinder** — Bajaj\n   ₹3,041 · 4.0/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q090",
+   "query": "an oil filled one",
+   "history": [
+    "room heater"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B01N1XVVLC",
+    "B01M5F614J",
+    "B09M3F4HGB",
+    "B08QHLXWV3",
+    "B0BR4F878Q"
+   ],
+   "shown_names": [
+    "Bajaj OFR Room Heater, 13 Fin 2900 Watts Oil Filled Room Heater with 400W PTC Ce",
+    "Morphy Richards OFR Room Heater, 09 Fin 2000 Watts Oil Filled Room Heater , ISI ",
+    "Borosil Volcano 13 Fin Oil Filled Radiator Room Heater, 2900 W, Black",
+    "Kenstar 2400 Watts 9 Fins Oil Filled Radiator with PTC Fan Heater (BLACK GOLD)",
+    "Swiffer Instant Electric Water Heater Faucet Tap Home-Kitchen Instantaneous Wate"
+   ],
+   "preferences": {
+    "product": "room heater",
+    "features": [
+     "oil filled"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Bajaj OFR Oil Filled Room Heater with Fan** — Bajaj\n   ₹9,590 · 4.1/5\n\n2. **Morphy Richards OFR Oil Filled Room Heater** — Morphy Richards\n   ₹6,549 · 4.0/5\n\n3. **Borosil Volcano 13 Fin Oil Filled Radiator Heater** — Borosil\n   ₹9,495 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q091",
+   "query": "with calling",
+   "history": [
+    "smartwatch"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B09YV4MW2T",
+    "B0B3N7LR6K",
+    "B0B3NDPCS9",
+    "B0BF54972T",
+    "B09RKFBCV7"
+   ],
+   "shown_names": [
+    "Fire-Boltt India's No 1 Smartwatch Brand Talk 2 Bluetooth Calling Smartwatch wit",
+    "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch with 368*448 Pixe",
+    "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch with 368*448 Pixe",
+    "Fire-Boltt Ninja Call Pro Plus 1.83\" Smart Watch with Bluetooth Calling, AI Voic",
+    "Fire-Boltt Ninja Calling 1.69\" Bluetooth Calling Smart Watch, Dial Pad, Speaker,"
+   ],
+   "preferences": {
+    "product": "smartwatch",
+    "features": [
+     "calling"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Fire-Boltt Talk 2 Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹2,199 · 4.2/5\n\n2. **Fire-Boltt Visionary Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹3,999 · 4.3/5\n\n3. **Fire-Boltt Visionary AMOLED Bluetooth Calling Smartwatch** — Fire-Boltt\n   ₹3,999 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q092",
+   "query": "make it 43 inch",
+   "history": [
+    "32 inch tv"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B0B3XY5YT4",
+    "B09VCHLSJF",
+    "B09Q5P2MT3",
+    "B0B6F8HHR6",
+    "B08FD2VSD9"
+   ],
+   "shown_names": [
+    "LG 108 cm (43 inches) 4K Ultra HD Smart LED TV 43UQ7500PSF (Ceramic Black)",
+    "OnePlus 108 cm (43 inches) Y Series 4K Ultra HD Smart Android LED TV 43Y1S Pro (",
+    "OnePlus 108 cm (43 inches) Y Series Full HD Smart Android LED TV 43 Y1S (Black)",
+    "MI 108 cm (43 inches) 5A Series Full HD Smart Android LED TV L43M7-EAIN (Black)",
+    "TCL 108 cm (43 inches) 4K Ultra HD Certified Android Smart LED TV 43P615 (Black)"
+   ],
+   "preferences": {
+    "product": "tv",
+    "features": [
+     "32 inch",
+     "43 inch"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **LG 43-inch 4K Ultra HD Smart LED TV** — LG\n   ₹30,990 · 4.3/5\n\n2. **OnePlus 43-inch 4K Ultra HD Smart LED TV** — OnePlus\n   ₹29,999 · 4.2/5\n\n3. **OnePlus 108 cm (43\") Y Series Smart LED TV** — OnePlus\n   ₹24,999 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q093",
+   "query": "under 2000",
+   "history": [
+    "bluetooth speaker"
+   ],
+   "tags": [
+    "followup",
+    "price"
+   ],
+   "shown": [
+    "B098K3H92Z",
+    "B07B88KQZ8",
+    "B07NC12T2R",
+    "B07W6VWZ8C",
+    "B08JMC1988"
+   ],
+   "shown_names": [
+    "TP-Link USB Bluetooth Adapter for PC, 5.0 Bluetooth Dongle Receiver (UB500) Supp",
+    "JBL Go 2, Wireless Portable Bluetooth Speaker with Mic, JBL Signature Sound, Vib",
+    "boAt Stone 650 10W Bluetooth Speaker with Upto 7 Hours Playback, IPX5 and Integr",
+    "Infinity (JBL Fuze Pint, Wireless Ultra Portable Mini Speaker with Mic, Deep Bas",
+    "boAt Stone 180 5W Bluetooth Speaker with Upto 10 Hours Playback, 1.75\" Driver, I"
+   ],
+   "preferences": {
+    "product": "bluetooth speaker",
+    "features": [],
+    "brand": null,
+    "max_price": 2000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **TP-Link USB Bluetooth Adapter UB500** — TP-Link\n   ₹599 · 4.3/5\n\n2. **JBL Go 2 Portable Bluetooth Speaker** — JBL\n   ₹1,999 · 4.3/5\n\n3. **boAt Stone 650 Bluetooth Speaker** — boAt\n   ₹1,799 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.5,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q094",
+   "query": "1.5 litre",
+   "history": [
+    "electric kettle"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B07QDSN9V6",
+    "B00TI8E7BI",
+    "B078V8R9BS",
+    "B08C7TYHPB",
+    "B07T4D9FNY"
+   ],
+   "shown_names": [
+    "INALSA Electric Kettle 1.5 Litre with Stainless Steel Body - Absa|Auto Shut Off ",
+    "Philips HD9306/06 1.5-Litre Electric Kettle (Multicolor)",
+    "Butterfly EKN 1.5-Litre Electric Kettle (Silver with Black)",
+    "iBELL Castor CTEK15L Premium 1.5 Litre Stainless Steel Electric Kettle,1500W Aut",
+    "iBELL SEK15L Premium 1.5 Litre Stainless Steel Electric Kettle,1500W Auto Cut-Of"
+   ],
+   "preferences": {
+    "product": "electric kettle",
+    "features": [
+     "1.5 litre"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **INALSA 1.5L Electric Kettle with Auto Shut Off** — INALSA\n   ₹699 · 4.1/5\n\n2. **Philips 1.5L Electric Kettle** — Philips\n   ₹2,695 · 4.4/5\n\n3. **Butterfly EKN 1.5L Electric Kettle** — Butterfly\n   ₹749 · 4.2/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q095",
+   "query": "and a keyboard",
+   "history": [
+    "wireless mouse"
+   ],
+   "tags": [
+    "followup"
+   ],
+   "shown": [
+    "B0994GP1CX",
+    "B09BVCVTBC",
+    "B012MQS060",
+    "B08CF4SCNP",
+    "B0148NPH9I"
+   ],
+   "shown_names": [
+    "LS LAPSTER Quality Assured Universal Silicone 15.6\" Keyboard Protector Skin|| Ke",
+    "Redragon K617 Fizz 60% Wired RGB Gaming Keyboard, 61 Keys Compact Mechanical Key",
+    "Logitech MK215 Wireless Keyboard and Mouse Combo for Windows, 2.4 GHz Wireless, ",
+    "Quantum QHM-7406 Full-Sized Keyboard with (₹) Rupee Symbol, Hotkeys and 3-pieces",
+    "Logitech K380 Wireless Multi-Device Keyboard for Windows, Apple iOS, Apple TV An"
+   ],
+   "preferences": {
+    "product": "keyboard",
+    "features": [],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Silicone Keyboard Protector Skin for 15.6\" Laptop** — LS LAPSTER\n   ₹115 · 3.3/5\n\n2. **K617 Fizz 60% Wired RGB Mechanical Keyboard** — Redragon\n   ₹2,649 · 4.5/5\n\n3. **Logitech MK215 Wireless Keyboard and Mouse Combo** — Logitech\n   ₹1,295 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 0.333,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q096",
+   "query": "ok, under 2000 then",
+   "history": [
+    "boat headphones under 500"
+   ],
+   "tags": [
+    "followup",
+    "price",
+    "brand"
+   ],
+   "shown": [
+    "B078W65FJ7",
+    "B01FSYQ2A4",
+    "B071Z8M4KX",
+    "B07PR1CL3S",
+    "B0856HY85J"
+   ],
+   "shown_names": [
+    "boAt BassHeads 900 On-Ear Wired Headphones with Mic (White)",
+    "boAt Rockerz 400 Bluetooth On Ear Headphones With Mic With Upto 8 Hours Playback",
+    "boAt BassHeads 100 in-Ear Wired Headphones with Mic (Black)",
+    "boAt Rockerz 450 Bluetooth On Ear Headphones with Mic, Upto 15 Hours Playback, 4",
+    "boAt Rockerz 550 Over Ear Bluetooth Headphones with Upto 20 Hours Playback, 50MM"
+   ],
+   "preferences": {
+    "product": "headphones",
+    "features": [],
+    "brand": "boat",
+    "max_price": 2000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **boAt BassHeads 900 On-Ear Wired Headphones with Mic** — boAt\n   ₹849 · 4.2/5\n\n2. **boAt Rockerz 400 Bluetooth On-Ear Headphones** — boAt\n   ₹1,399 · 4.1/5\n\n3. **boAt BassHeads 100 In-Ear Wired Headphones with Mic** — boAt\n   ₹365 · 4.1/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  },
+  {
+   "id": "q097",
+   "query": "instant one, 3 litre",
+   "history": [
+    "geyser"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B07W4HTS8Q",
+    "B0B9RN5X8B",
+    "B078JDNZJ8",
+    "B078JF6X9B",
+    "B097R2V1W8"
+   ],
+   "shown_names": [
+    "ACTIVA Instant 3 LTR 3 KVA SPECIAL Anti Rust Coated Tank Geyser with Full ABS Bo",
+    "V-Guard Zio Instant Water Geyser | 3 Litre | 3000 W Heating | White-Blue | | 2 Y",
+    "Havells Instanio 3-Litre Instant Geyser (White/Blue)",
+    "Havells Instanio 3-Litre 4.5KW Instant Water Heater (Geyser), White Blue",
+    "Bajaj Splendora 3 Litre 3KW IWH Instant Water Heater (Geyser), White"
+   ],
+   "preferences": {
+    "product": "geyser",
+    "features": [
+     "instant",
+     "3 litre"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Instant 3L 3 KVA Anti-Rust Tank Geyser** — ACTIVA\n   ₹1,899 · 3.8/5\n\n2. **V-Guard Zio Instant Water Geyser 3L** — V-Guard\n   ₹2,699 · 4.2/5\n\n3. **Havells Instanio 3L Instant Water Heater** — Havells\n   ₹3,600 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q098",
+   "query": "128 gb",
+   "history": [
+    "pen drive"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B0819ZZK5K",
+    "B07JJFSG2B",
+    "B084PJSSQ1",
+    "B00NNQMYNE",
+    "B07JB2Y4SR"
+   ],
+   "shown_names": [
+    "SanDisk Ultra Dual Drive Go USB Type C Pendrive for Mobile (Black, 128 GB, 5Y - ",
+    "SanDisk Ultra 128 GB USB 3.0 Pen Drive (Black)",
+    "SanDisk Ultra Dual Drive Luxe USB Type C Flash Drive (Silver, 128 GB, 5Y - SDDDC",
+    "AirCase Rugged Hard Drive Case for 2.5-inch Western Digital, Seagate, Toshiba, P",
+    "Classmate Octane Colour Burst-Multicolour Gel Pens (Pack of 10) | Gold & Silver "
+   ],
+   "preferences": {
+    "product": "pen drive",
+    "features": [
+     "128 GB"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **SanDisk Ultra Dual Drive Go USB Type‑C Pen Drive 128 GB** — SanDisk\n   ₹1,109 · 4.3/5\n\n2. **SanDisk Ultra 128GB USB Pen Drive** — SanDisk\n   ₹889 · 4.3/5\n\n3. **SanDisk Ultra Dual Drive Luxe USB‑C 128GB** — SanDisk\n   ₹1,299 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.02
+  },
+  {
+   "id": "q099",
+   "query": "braided ones",
+   "history": [
+    "type c cable"
+   ],
+   "tags": [
+    "followup",
+    "attribute"
+   ],
+   "shown": [
+    "B09C6HWG18",
+    "B09CMQRQM6",
+    "B0B86CDHL1",
+    "B07CWNJLPC",
+    "B07CWDX49D"
+   ],
+   "shown_names": [
+    "Duracell Type C To Type C 5A (100W) Braided Sync & Fast Charging Cable, 3.9 Feet",
+    "Ambrane Fast 100W Output Cable with Type-C to Type-C for Mobile, Laptop, Macbook",
+    "oraimo 65W Type C to C Fast Charging Cable USB C to USB C Cable High Speed Synci",
+    "AmazonBasics Double Braided Nylon USB Type-C to Type-C 2.0 Cable Smartphone (Dar",
+    "AmazonBasics Double Braided Nylon USB Type-C to Type-C 2.0 Cable, Charging Adapt"
+   ],
+   "preferences": {
+    "product": "cable",
+    "features": [
+     "type c",
+     "braided"
+    ],
+    "brand": null,
+    "max_price": null,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Duracell Type C to C Fast Charging Cable** — Duracell\n   ₹970 · 4.2/5\n\n2. **Ambrane 100W Type-C to Type-C Braided Cable** — Ambrane\n   ₹499 · 4.2/5\n\n3. **oraimo 65 W Type‑C to C fast charging cable with LED** — Oraimo\n   ₹349 · 4.5/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 1.0,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.03
+  },
+  {
+   "id": "q100",
+   "query": "something cheaper, under 3000",
+   "history": [
+    "vacuum cleaner"
+   ],
+   "tags": [
+    "followup",
+    "price"
+   ],
+   "shown": [
+    "B09SZ5TWHW",
+    "B09XTQFFCG",
+    "B07F6GXNPB",
+    "B07SRM58TP",
+    "B00V9NHDI4"
+   ],
+   "shown_names": [
+    "Swiss Military VC03 Wireless Car Vacuum Cleaner | Wireless Vacuum Cleaner for Ho",
+    "FYA Handheld Vacuum Cleaner Cordless, Wireless Hand Vacuum&Air Blower 2-in-1, Mi",
+    "Eureka Forbes Euroclean Paper Vacuum Cleaner Dust Bags for Excel, Ace, 300, Jet ",
+    "AGARO Regal 800 Watts Handheld Vacuum Cleaner, Lightweight & Durable Body, Small",
+    "Eureka Forbes Trendy Zip 1000 Watts powerful suction vacuum cleaner with resuabl"
+   ],
+   "preferences": {
+    "product": "vacuum cleaner",
+    "features": [],
+    "brand": null,
+    "max_price": 3000,
+    "min_price": null,
+    "min_rating": null
+   },
+   "relaxed": [],
+   "reply": "Here's what I found:\n\n1. **Swiss Military VC03 Wireless Car Vacuum Cleaner** — Swiss Military\n   ₹1,547 · 3.9/5\n\n2. **FYA Handheld Cordless Vacuum Cleaner** — FYA\n   ₹2,669 · 3.9/5\n\n3. **Eureka Forbes Euroclean Vacuum Cleaner Dust Bags (Set of 10)** — Eureka Forbes\n   ₹253 · 4.3/5\n",
+   "score": {
+    "kind": "search",
+    "hit5": true,
+    "rr": 1.0,
+    "precision3": 0.667,
+    "empty": false,
+    "shown": 5
+   },
+   "llm_calls": 0,
+   "tokens": 0,
+   "seconds": 0.01
+  }
+ ],
+ "finished": "2026-12-01T14:19:12+00:00",
+ "summary": {
+  "queries": 100,
+  "scored": 68,
+  "errors": 32,
+  "recall@5": 0.956,
+  "precision@3": 0.819,
+  "mrr": 0.842,
+  "empty_rate": 0.0,
+  "correct_refusal_rate": null,
+  "llm_calls_per_query": 0.0,
+  "tokens_per_query": 0.0,
+  "p50_seconds": 0.02,
+  "p95_seconds": 0.03
+ },
+ "by_tag": {
+  "attribute": {
+   "scored": 23,
+   "recall@5": 0.913,
+   "precision@3": 0.884,
+   "mrr": 0.848,
+   "empty_rate": 0.0
+  },
+  "brand": {
+   "scored": 12,
+   "recall@5": 1.0,
+   "precision@3": 0.889,
+   "mrr": 1.0,
+   "empty_rate": 0.0
+  },
+  "brand_missing": {
+   "scored": 0
+  },
+  "followup": {
+   "scored": 13,
+   "recall@5": 1.0,
+   "precision@3": 0.846,
+   "mrr": 0.859,
+   "empty_rate": 0.0
+  },
+  "hinglish": {
+   "scored": 0
+  },
+  "out_of_scope": {
+   "scored": 0
+  },
+  "plain": {
+   "scored": 20,
+   "recall@5": 1.0,
+   "precision@3": 0.817,
+   "mrr": 0.863,
+   "empty_rate": 0.0
+  },
+  "price": {
+   "scored": 14,
+   "recall@5": 0.929,
+   "precision@3": 0.643,
+   "mrr": 0.69,
+   "empty_rate": 0.0
+  },
+  "typo": {
+   "scored": 0
+  },
+  "vague": {
+   "scored": 0
+  }
+ }
+}

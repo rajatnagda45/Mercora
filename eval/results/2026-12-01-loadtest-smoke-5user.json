@@ -1,0 +1,17 @@
+{
+ "1 search": {
+  "busy": 5
+ },
+ "2 follow-up": {
+  "busy": 5
+ },
+ "3 order status": {
+  "busy": 5
+ },
+ "4 cancel": {
+  "busy": 4
+ },
+ "6 damage report": {
+  "busy": 1
+ }
+}

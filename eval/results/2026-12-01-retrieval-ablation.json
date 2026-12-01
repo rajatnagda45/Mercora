@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "git_sha": "136212a",
+  "description": "Retrieval ablation: vector-only vs text-only vs RRF hybrid vs hybrid+LLM reranker",
+  "command_template": "DATABASE_URL=postgresql://postgres:postgres@localhost:5433/multi_agent_baseline GROQ_API_KEY=ci-mock-key LANGCHAIN_TRACING_V2=false PRODUCT_SEARCH=hybrid PRODUCT_RANKER=off [WEIGHTS] venv/bin/python eval/run_retrieval.py --label <label> --model openai/gpt-oss-20b --mode replay",
+  "note": "All ablation rows use the same 100 queries; 68 scored (32 follow-up queries missing cassette entries). Hybrid+LLM reranker row is from eval/retrieval_runs/v4b-test-combined-summary.json (test half, 47 queries) — different query set.",
+  "table": [
+    {
+      "mode": "text-only",
+      "env": "HYBRID_W_VECTOR=0 HYBRID_W_TYPE=0",
+      "result_file": "eval/retrieval_runs/ablation-text-only.json",
+      "scored": 68,
+      "recall_at_5": 0.956,
+      "precision_at_3": 0.819,
+      "mrr": 0.842,
+      "tokens_per_query": 0
+    },
+    {
+      "mode": "vector-only",
+      "env": "HYBRID_W_TEXT=0 HYBRID_W_TYPE=0",
+      "result_file": "eval/retrieval_runs/ablation-vector-only.json",
+      "scored": 68,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.936,
+      "mrr": 0.950,
+      "tokens_per_query": 0
+    },
+    {
+      "mode": "RRF hybrid (no reranker)",
+      "env": "PRODUCT_RANKER=off",
+      "result_file": "eval/retrieval_runs/ablation-hybrid-no-reranker.json",
+      "scored": 68,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.951,
+      "mrr": 0.947,
+      "tokens_per_query": 0
+    },
+    {
+      "mode": "hybrid + LLM reranker",
+      "env": "default (PRODUCT_RANKER=llm)",
+      "result_file": "eval/retrieval_runs/v4b-test-combined-summary.json",
+      "scored": 47,
+      "query_set_note": "test half only — not directly comparable to other rows",
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.930,
+      "mrr": 0.957,
+      "tokens_per_query": 19
+    }
+  ],
+  "conclusions": [
+    "Text-only is clearly weakest: recall -4.4pp, precision -13.2pp vs hybrid",
+    "Vector-only matches hybrid on recall (1.0) but precision@3 is 1.5pp lower (0.936 vs 0.951)",
+    "RRF hybrid wins precision without any LLM calls: type list adds meaningful signal",
+    "LLM reranker adds ~19 tokens/query; precision@3 comparison is inconclusive (different query sets)"
+  ]
+}
