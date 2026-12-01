@@ -80,6 +80,21 @@
    ]
   }
  },
+ "10e8de477e19aba9462170158da0e406": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1351,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "other",
+   "order_id": "ORD-7003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "127f921d5d5c45e4043c660fc5e27da3": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -90,6 +105,21 @@
    "about_shown": false,
    "intent": "support",
    "issue": "refund_request",
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "135ba84365a23cf0613c22c4febca730": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1348,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
    "order_id": null,
    "reply": null,
    "risk": "none"
@@ -544,6 +574,23 @@
    "risk": "none"
   }
  },
+ "68e9c13ef46cd482c171c61d9f0a397f": {
+  "agent": "product",
+  "message": "User request: \"these are all the same watch. show different brands, up to 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. Newly Launched",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 513,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
  "698d305438794183af2c5ff6d2c559e8": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -630,6 +677,21 @@
    "tool_calls": []
   }
  },
+ "76850df7cbecbea5128934fc29c1698b": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1356,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "77d50a32e2fd554bf82532b7cb00624a": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -641,6 +703,21 @@
    "intent": "product",
    "issue": null,
    "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "7807d29cbc55d440f05db8b57f26074c": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1234,
+  "value": {
+   "about_shown": false,
+   "intent": "order",
+   "issue": null,
+   "order_id": "ORD-7003",
    "reply": null,
    "risk": "none"
   }
@@ -758,6 +835,21 @@
   "total_tokens": 307,
   "value": "Got it—your order ORD‑7004 will stay as is. No changes needed on our end. We’ll keep processing it and you’ll receive the usual shipping update. If anything else comes up, just let us know."
  },
+ "85ad383d48e853c69dabbc5c6c30f67b": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1307,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "refund_request",
+   "order_id": "ORD-7003",
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "86b96c99a63bed5fe38136b5785358ab": {
   "agent": "product",
   "message": "So far: {\"product\": \"smartwatch\"} | Message: these are all the same watch. show different brands, up to 3000",
@@ -864,6 +956,48 @@
    "risk": "none"
   }
  },
+ "9aea5a87004fc224fa9eb550ff09e3d2": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1356,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "a0020ed8d1b7750b2575b4a43dcd3998": {
+  "agent": "product",
+  "message": "User request: \"smartwatch under 3000\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 & 60 Sports Mo | ₹1499 | 4.2★ | Fire-Boltt\n2. boAt Xtend Smartwatch with Alexa Built-in, 1.69” HD Disp",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 576,
+  "value": {
+   "exact": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
  "a1b56f406370d4d6e79c6c5c789e3394": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -944,6 +1078,21 @@
     9,
     10
    ]
+  }
+ },
+ "b11d65e6a8205336b0c2a7a8fd3c041f": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1242,
+  "value": {
+   "about_shown": false,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
   }
  },
  "b42dc768c19ac7eece635f3ffa5d3c37": {
@@ -1106,6 +1255,21 @@
    ]
   }
  },
+ "c539f52159ae564443dc41cd86c2b53a": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1272,
+  "value": {
+   "about_shown": false,
+   "intent": "support",
+   "issue": "policy_question",
+   "order_id": null,
+   "reply": null,
+   "risk": "none"
+  }
+ },
  "c5b728d62f10458d1896f599da3b9bc8": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -1134,6 +1298,24 @@
    "order_id": "ORD-7003",
    "reply": null,
    "risk": "none"
+  }
+ },
+ "cbe780cb8c1942c4bcf324624ef5c746": {
+  "agent": "product",
+  "message": "User request: \"show cheaper ones\"\n\nProducts:\n1. Fire-Boltt Ninja 3 Smartwatch Full Touch 1.69 \" & 60 Sports  | ₹1499 | 4.2★ | Fire-Boltt\n2. boAt Wave Lite Smartwatch with 1.69\" HD Display, Sleek Metal",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 534,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   }
  },
  "cd4b46778e69345eeea71caa7185a2b1": {
@@ -1245,6 +1427,23 @@
    "risk": "none"
   }
  },
+ "dee481ba1c9fa0ca18ebff3b9b854853": {
+  "agent": "product",
+  "message": "So far: {} | Message: laptop bag",
+  "model": "openai/gpt-oss-20b",
+  "node": "extract_preferences",
+  "total_tokens": 1297,
+  "value": {
+   "brand": null,
+   "clear": [],
+   "features": [],
+   "max_price": null,
+   "min_price": null,
+   "min_rating": null,
+   "not_carried": null,
+   "product": "laptop bag"
+  }
+ },
  "e2924b67120861ac1a80aa7d805a8235": {
   "agent": "router",
   "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
@@ -1258,6 +1457,24 @@
    "order_id": "ORD-7003",
    "reply": null,
    "risk": "none"
+  }
+ },
+ "e2a1144c41f4a06a9c249a37a7f0c9d7": {
+  "agent": "product",
+  "message": "User request: \"laptop bag\"\n\nProducts:\n1. AirCase Protective Laptop Bag Sleeve fits Upto 15.6\" Laptop/ | ₹449 | 4.3★ | AirCase\n2. AirCase Protective Laptop Bag Sleeve fits Upto 13.3\" Laptop/ | ₹449 | 4",
+  "model": "openai/gpt-oss-20b",
+  "node": "rank_products",
+  "total_tokens": 640,
+  "value": {
+   "exact": [],
+   "same_kind": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   }
  },
  "e5a93a0c443f8acd0539f7774c77f8b5": {
@@ -1284,6 +1501,23 @@
   "value": {
    "content": "Boult Dive+ 1.85\" HD Smartwatch offers about 7 days of standard usage on a full charge, while the boAt Xtend Smartwatch’s battery life isn’t specified in the details. Therefore, the Boult Dive+ has the better documented battery life.",
    "tool_calls": []
+  }
+ },
+ "ede61cc53b534b7c68d7663e3ed5b7f5": {
+  "agent": "product",
+  "message": "So far: {} | Message: <b>hello</b><script>alert(1)</script> do you sell kettles",
+  "model": "openai/gpt-oss-20b",
+  "node": "extract_preferences",
+  "total_tokens": 1311,
+  "value": {
+   "brand": null,
+   "clear": [],
+   "features": [],
+   "max_price": null,
+   "min_price": null,
+   "min_rating": null,
+   "not_carried": null,
+   "product": "electric kettle"
   }
  },
  "f0e344addd4807dd2ddbbb7dcbff8db7": {
@@ -1371,6 +1605,21 @@
    "intent": "support",
    "issue": "damaged_delivery",
    "order_id": "ORD-7001",
+   "reply": null,
+   "risk": "none"
+  }
+ },
+ "fd3666e3a3d86ae680533bc24d5ffdfd": {
+  "agent": "router",
+  "message": "Their orders: ORD-7005 Havells Aqua Plus 1.2L Electric Kettle (processing); ORD-7004 Logitech M221 Wireless Mouse (processing); ORD-7003 Mi 108cm Full HD Android LED TV (shipped); ORD-7002 boAt Rocker",
+  "model": "openai/gpt-oss-20b",
+  "node": "classify",
+  "total_tokens": 1409,
+  "value": {
+   "about_shown": true,
+   "intent": "product",
+   "issue": null,
+   "order_id": null,
    "reply": null,
    "risk": "none"
   }
