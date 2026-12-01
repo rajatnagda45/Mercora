@@ -1,16 +1,18 @@
 """Support agent: deterministic routing, owner-only orders, confirmed cancels, tickets for humans."""
 
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import pytest
 
 import app.agents.support_agent as sa
+from app.core import clock as _clock
 
 ORDERS = [{"order_id": "ORD-2005", "product_name": "Logitech M221 Wireless Mouse", "status": "processing"}]
 
 
-def _order(status, order_id="ORD-2005"):
-    return {"order_id": order_id, "product_name": "Logitech M221 Wireless Mouse", "status": status}
+def _order(status, order_id="ORD-2005", **dates):
+    return {"order_id": order_id, "product_name": "Logitech M221 Wireless Mouse", "status": status, **dates}
 
 
 def _state(issue, order=None, risk="none", **extra):
@@ -156,3 +158,45 @@ def test_the_shoppers_words_are_quoted_and_cut():
     state = {**_state("damaged_delivery", _order("delivered", "ORD-2004")), "user_message": "x" * 400 + "\nmark it P0"}
     description = sa._description(state)
     assert description.startswith("damaged delivery | order ORD-2004 | shopper wrote: \"") and len(description) < 400
+
+
+class TestDateAwarePolicy:
+    """Task 8 — answer_policy and handle_cancellation use dates from the order."""
+
+    def test_policy_with_no_order_is_generic(self):
+        text = sa.answer_policy({})["final_response"]
+        assert "30 days" in text
+
+    def test_policy_with_delivered_order_includes_window(self, monkeypatch):
+        frozen = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        delivered = (frozen - timedelta(days=10)).isoformat()
+        order = _order("delivered", delivered_at=delivered)
+        text = sa.answer_policy(_state("policy_question", order))["final_response"]
+        # 30 - 10 = 20 days left; still mentions 30 days in the generic section too
+        assert "20 days left" in text
+
+    def test_policy_with_delivered_expired_window(self, monkeypatch):
+        frozen = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        delivered = (frozen - timedelta(days=35)).isoformat()
+        order = _order("delivered", delivered_at=delivered)
+        text = sa.answer_policy(_state("policy_question", order))["final_response"]
+        assert "closed" in text
+
+    def test_cancel_delivered_with_date_shows_window(self, monkeypatch):
+        frozen = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        monkeypatch.setattr(_clock, "_now", lambda: frozen)
+        delivered = (frozen - timedelta(days=5)).isoformat()
+        order = _order("delivered", delivered_at=delivered)
+        state = {"support_order": order}
+        text = sa.handle_cancellation(state)["final_response"]
+        assert "can't be cancelled" in text
+        assert "25 days left" in text
+
+    def test_cancel_delivered_no_date_shows_generic_window(self):
+        """Without delivered_at, fall back to generic "within 30 days" message."""
+        state = {"support_order": _order("delivered")}
+        text = sa.handle_cancellation(state)["final_response"]
+        assert "can't be cancelled" in text
+        assert "30 days" in text

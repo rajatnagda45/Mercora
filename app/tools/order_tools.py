@@ -30,6 +30,9 @@ def fetch_order_from_db(order_id: str, user_id: str) -> Optional[dict]:
             "status": order.status,
             "carrier": order.carrier,
             "tracking_id": order.tracking_id,
+            "ordered_at": order.ordered_at.isoformat() if order.ordered_at else None,
+            "delivered_at": order.delivered_at.isoformat() if order.delivered_at else None,
+            "expected_at": order.expected_at.isoformat() if order.expected_at else None,
         }
 
     finally:

@@ -14,3 +14,6 @@ class Order(Base):
     carrier = Column(String, nullable=True)
     tracking_id = Column(String, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    ordered_at = Column(DateTime(timezone=True), nullable=True)
+    delivered_at = Column(DateTime(timezone=True), nullable=True)
+    expected_at = Column(DateTime(timezone=True), nullable=True)

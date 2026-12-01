@@ -16,8 +16,9 @@ from langgraph.graph import END, StateGraph
 from langgraph.types import interrupt
 
 from app.agents.escalation import escalation_graph
-from app.agents.order_agent import as_data, order_lines
+from app.agents.order_agent import _fmt_date, _parse_dt, _policy_line, as_data, order_lines
 from app.agents.state import SupportInput, SupportOutput, SupportState
+from app.core import clock as _clock
 from app.core.logger import get_logger, get_request_id
 from app.tools.order_tools import cancel_order_in_db, fetch_order_from_db, fetch_user_orders
 from app.tools.support_tools import get_open_ticket_for_order
@@ -84,6 +85,24 @@ def route_support(state: SupportState) -> Literal["policy", "ticket", "ask_order
 
 
 def answer_policy(state: SupportState) -> dict:
+    """Generic policy, or applied to the specific order when one is known."""
+    order = state.get("support_order")
+    if order:
+        status = _status(order)
+        delivered_at = _parse_dt(order.get("delivered_at"))
+        now = _clock._now()
+        policy = _policy_line(status, delivered_at, _parse_dt(order.get("expected_at")), now)
+        what = f"**{order.get('product_name')}** (order **{order.get('order_id')}**)"
+        if status == "delivered":
+            date_str = f" on {_fmt_date(delivered_at)}" if delivered_at else ""
+            intro = (
+                f"{what} was delivered{date_str}. {policy or 'Returns are accepted within 30 days of delivery.'}\n\n"
+            )
+        elif policy:
+            intro = f"For {what} ({status.replace('_', ' ')}): {policy}\n\n"
+        else:
+            intro = ""
+        return {"final_response": f"{intro}{POLICY_RESPONSE}"}
     return {"final_response": POLICY_RESPONSE}
 
 
@@ -122,7 +141,12 @@ def handle_cancellation(state: SupportState) -> dict:
     if status in ("shipped", "out_for_delivery", "in_transit"):
         reply = f"Order **{order_id}** has already shipped — cancellation isn't possible. Once it arrives, I can help you initiate a return."
     elif status == "delivered":
-        reply = f"Order **{order_id}** has been delivered and can't be cancelled. You can return it within our 30-day policy window."
+        delivered_at = _parse_dt(order.get("delivered_at"))
+        policy = (
+            _policy_line("delivered", delivered_at, None, _clock._now())
+            or "Returns are accepted within 30 days of delivery."
+        )
+        reply = f"Order **{order_id}** has been delivered and can't be cancelled. {policy}"
     elif status in ("cancelled", "canceled"):
         reply = f"Order **{order_id}** is already cancelled — nothing further needed."
     else:
