@@ -15,7 +15,6 @@ import os
 import random
 import threading
 import time
-from collections import OrderedDict
 from pathlib import Path
 from typing import Optional
 
@@ -33,6 +32,7 @@ from groq import (
 from langchain_core.messages import AIMessage
 from langchain_groq import ChatGroq
 
+from app.core import cache as _llm_cache
 from app.core import config
 from app.core.config import GROQ_MODEL
 from app.core.logger import get_logger, get_request_id
@@ -272,7 +272,7 @@ def call_llm(agent: str, node: str, messages: list, schema=None, tools=None):
             pass
     key = None if mode else cassette_key(messages, schema, tools)
     if key is not None:
-        cached = _cache_get(key)
+        cached = _llm_cache.get(key)
         if cached is not None:
             llm_cache_hits_total.inc()
             logger.info(f"request_id={get_request_id()} | LLM_CACHE_HIT | agent={agent} | node={node}")
@@ -281,44 +281,18 @@ def call_llm(agent: str, node: str, messages: list, schema=None, tools=None):
     if mode in ("record", "fill"):
         _store(agent, node, messages, schema, result, usage, tools)
     if key is not None and result is not None:
-        _cache_put(key, result)
+        _llm_cache.put(key, result)
     return result
 
 
 # ── Answer cache ───────────────────────────────────────────────────────────────
 # temperature=0, so the same call gets the same answer: a demo question asked again costs nothing.
 # The key holds the whole prompt (including any order details), so it only matches the same input.
-_CACHE_MAX = 512
-_cache: OrderedDict = OrderedDict()
-_cache_lock = threading.Lock()
-
-
-def _cache_get(key: str):
-    with _cache_lock:
-        entry = _cache.get(key)
-        if entry is None:
-            return None
-        stored, value = entry
-        if time.monotonic() - stored > config.LLM_CACHE_SECONDS:
-            del _cache[key]
-            return None
-        _cache.move_to_end(key)
-        return value
-
-
-def _cache_put(key: str, value) -> None:
-    if config.LLM_CACHE_SECONDS <= 0:
-        return
-    with _cache_lock:
-        _cache[key] = (time.monotonic(), value)
-        _cache.move_to_end(key)
-        while len(_cache) > _CACHE_MAX:
-            _cache.popitem(last=False)
+# The cache backend is chosen at startup (InProcessCache or RedisCache — see app/core/cache.py).
 
 
 def clear_cache() -> None:
-    with _cache_lock:
-        _cache.clear()
+    _llm_cache.clear()
 
 
 # ── Record / replay ────────────────────────────────────────────────────────────
