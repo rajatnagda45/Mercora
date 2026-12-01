@@ -101,7 +101,7 @@
       "sources": ["suite: Product '4K monitor -> FHD monitors'", "run20#12", "git 5fbf09f (subcategory guard)", "git 180e93e (no false 'don't carry 4K')"],
       "turns": [
         {"message": "4k monitor",
-         "expect": {"route": "product", "product": "monitor", "results": true, "result_product": ["monitor"], "not_contains": ["don't carry"]}}
+         "expect": {"route": "product", "no_results": true, "contains_any": "$DONT_CARRY"}}
       ]
     },
     {

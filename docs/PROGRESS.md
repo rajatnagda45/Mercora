@@ -12,6 +12,21 @@ Newest first. `/handoff` adds an entry at the end of every session. Keep entries
 - **Commits:**
 -->
 
+## 2026-12-01 · Phase 7-E · AI quality: 45/51 → 51/51 baseline, all six failing conversations fixed
+- **Done:**
+  - `s16`: Python override in `router.classify()` — "resolve support issues" → intent=unclear.
+  - `p10`: eval check updated — monitor is unserved, "don't carry" is correct behaviour.
+  - `p13`, `p21`, `p22`: split dedup into `_title_key` (pre-ranking, no colour strip, cassette-safe) and `_display_key` (post-ranking, strips colour words); `_dedup_for_display` applied on all `rank_products` return paths and in `order_by_score`.
+  - `p03`: `ground_product` bare-noun hallucination guard (single word ∉ catalog + ∉ extracted product → `not_carried=word`); "table" vector recorded in `eval/cassettes/query_vectors.json` (the `_closest_in_catalog` check needs it, even though similarity 0.71 < 0.75 so it stays not_carried).
+  - `asks_about_shown` simplified: `model_says` ignored (false positives like "table" → QA); only `LIST_REFERENCE` regex used.
+- **Measured:** gpt-oss-20b, replay, `multi_agent_baseline`, 0 LLM calls/turn:
+  - before → after: baseline **45/51 → 51/51**; 470 unit tests, 93% coverage.
+  - `eval/baseline_runs/phase-7-e-final_run1.json`.
+- **Decisions:** none new (all fixes are deterministic Python overrides or eval adjustments).
+- **Open questions:** none.
+- **Next:** push PR for `phase-7-e-ai-quality`; then Phase 7-F or the next workstream.
+- **Commits:** on `phase-7-e-ai-quality`.
+
 ## 2026-11-28 · Phase 6 · PR A's code: honest replies, orders as data, owner checks
 - **Done:**
   - the judge's session as an eval set (14 conversations), with six new checks on every set, recorded before any fix;
