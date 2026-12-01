@@ -379,6 +379,8 @@ export function addProductCards(msgRow, products) {
       img.src = p.image;
       img.alt = p.title || 'Product';
       img.loading = 'lazy';
+      img.width = 120;
+      img.height = 120;
       img.referrerPolicy = 'no-referrer-when-downgrade';
       img.addEventListener('error', placeholder);
       imgBox.appendChild(img);
