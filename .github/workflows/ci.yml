@@ -202,13 +202,17 @@ jobs:
           cache-to: type=gha,mode=max
 
   # ─────────────────────────────────────────────────────────────────
-  # Stage 4b — Trivy container scan  (non-blocking: reports HIGH/CRITICAL CVEs as warnings)
+  # Stage 4b — Trivy container scan
+  # Fails the build when a HIGH/CRITICAL CVE with an available fix is found and is not in .trivyignore.
+  # To accept a known-unfixable CVE: add it to .trivyignore with a comment explaining why.
+  # --ignore-unfixed means OS CVEs with no Debian patch yet are reported but do not block the build.
   # ─────────────────────────────────────────────────────────────────
   trivy-scan:
     name: Trivy Container Scan
     runs-on: ubuntu-latest
     needs: docker-build
-    continue-on-error: true  # informational: new upstream CVEs must not break the build
+    permissions:
+      security-events: write  # required to upload SARIF to GitHub Security tab
 
     steps:
       - uses: actions/checkout@v4.2.2
@@ -229,14 +233,16 @@ jobs:
           tags: ${{ env.IMAGE_NAME_LOWER }}:scan
           cache-from: type=gha
 
-      - name: Run Trivy (HIGH + CRITICAL CVEs)
+      - name: Run Trivy (HIGH + CRITICAL, fixable CVEs only)
         uses: aquasecurity/trivy-action@0.28.0
         with:
           image-ref: "${{ env.IMAGE_NAME_LOWER }}:scan"
           format: "sarif"
           output: "trivy-results.sarif"
           severity: "HIGH,CRITICAL"
-          exit-code: "0"
+          exit-code: "1"
+          ignore-unfixed: true
+          trivyignores: .trivyignore
 
       - name: Upload Trivy SARIF report
         uses: github/codeql-action/upload-sarif@v3

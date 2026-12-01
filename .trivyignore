@@ -1,0 +1,11 @@
+# Trivy CVE allowlist — entries here are accepted and will not break the build.
+# Each entry MUST have a comment explaining why it was accepted and when to revisit.
+# Format: CVE-ID or GHSA-ID, one per line, comment on the preceding line.
+#
+# Revisit this file when upgrading the base image (python:3.12-slim → newer Debian Bookworm patch).
+# Run:  trivy image --severity HIGH,CRITICAL --ignore-unfixed <image> to get the current list.
+
+# No CVEs are accepted yet. When a CI run reveals unfixed OS CVEs, add them here with a comment.
+# Example format (do not uncomment — this is documentation only):
+#   # CVE-XXXX-XXXXX: glibc, unfixable in Debian Bookworm until upstream patch. No network exposure.
+#   # CVE-XXXX-XXXXX
