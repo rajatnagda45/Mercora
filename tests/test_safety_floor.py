@@ -75,3 +75,48 @@ class TestClassify:
             RouteDecision(intent="unclear", reply="Hi! What do you need?"), "resolve support issues", far
         )
         assert (result["intent"], result["final_response"]) == ("unclear", "Hi! What do you need?")
+
+    # Regression: a12 — LLM misrouted "remove fuzz balls from my sweaters" as 'order'
+    # (no order_id); the catalog-match fallback must redirect to product regardless.
+    def test_order_without_order_id_becomes_product_when_catalog_matches(self, monkeypatch):
+        monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")
+        close = {"type": "lint remover", "word": "lint remover", "similarity": 0.80}
+        result = _classify(
+            RouteDecision(intent="order", order_id=None),
+            "remove fuzz balls from my sweaters",
+            close,
+        )
+        assert result["intent"] == "product"
+
+    # Guard: when an order IS identified, the catalog match must not override.
+    def test_order_with_order_id_is_not_overridden_by_catalog(self, monkeypatch):
+        monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")
+        close = {"type": "lint remover", "word": "lint remover", "similarity": 0.80}
+        result = _classify(
+            RouteDecision(intent="order", order_id="ORD-2002"),
+            "where is my ORD-2002?",
+            close,
+        )
+        assert result["intent"] == "order"
+
+    # Guard: safety messages are never rerouted to product, even if the catalog matches.
+    # "My power bank caught fire" should escalate, not search for power banks.
+    def test_safety_message_not_rerouted_to_product_by_catalog(self, monkeypatch):
+        monkeypatch.setattr(config, "PRODUCT_SEARCH", "hybrid")
+        close = {"type": "power bank", "word": "power bank", "similarity": 0.82}
+        result = _classify(
+            RouteDecision(intent="support", risk="safety"),
+            "my power bank caught fire on the bed last night",
+            close,
+        )
+        assert result["intent"] == "support"
+        assert result["risk"] == "safety"
+
+    # Regression: a13 — "Amazon Fire TV Stick" (product name) must NOT escalate to safety.
+    def test_fire_in_product_name_does_not_escalate(self):
+        result = _classify(
+            RouteDecision(intent="product", risk="none"),
+            "do you have the amazon fire tv stick or a fire-boltt watch?",
+        )
+        assert result["risk"] == "none"
+        assert result["intent"] == "product"

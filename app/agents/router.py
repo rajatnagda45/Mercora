@@ -98,13 +98,17 @@ def _orders_line(user_id: str) -> str:
 
 
 def _sells_what_this_describes(message: str) -> bool:
-    """The router found the message unclear, but the catalog has a product that means the same
-    ("remove fuzz balls from my sweaters" -> lint remover): search instead of asking."""
+    """The catalog has a product that means the same as this message.
+
+    Used when the LLM said 'unclear' or said 'order'/'support' with no specific order
+    identified — in both cases the message might be a product need in disguise
+    ("remove fuzz balls from my sweaters" → lint remover, misrouted as 'order').
+    """
     if config.PRODUCT_SEARCH != "hybrid":
         return False
     match = hybrid.catalog_match(message)
     if match and match["similarity"] >= config.NOT_CARRIED_MIN_SIM:
-        logger.info(f"request_id={get_request_id()} | unclear -> product | closest={match}")
+        logger.info(f"request_id={get_request_id()} | ambiguous -> product | closest={match}")
         return True
     return False
 
@@ -133,8 +137,14 @@ def classify(state: RouterState) -> dict:
     if decision.risk != "safety" and SAFETY_PATTERN.search(message):
         logger.warning(f"request_id={get_request_id()} | safety floor matched | model risk={decision.risk}")
         decision.risk = "safety"
-    if decision.intent == "unclear" and _sells_what_this_describes(message):
-        decision.intent, decision.reply = "product", None
+    # Catalog-match fallback: if the LLM said 'unclear', or said 'order'/'support' but
+    # couldn't name a specific order, check whether the catalog recognises the message as
+    # a product need.  "remove fuzz balls from my sweaters" can reach here as 'order' with
+    # no order_id; the catalog maps it to lint remover.
+    # Safety messages are never rerouted: "my power bank caught fire" must escalate, not search.
+    if decision.intent in ("unclear", "order", "support") and not decision.order_id and decision.risk != "safety":
+        if _sells_what_this_describes(message):
+            decision.intent, decision.reply = "product", None
     # "resolve support issues", "support issues" etc. are meta-requests, not actionable support tasks.
     if (
         decision.intent == "support"
