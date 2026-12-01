@@ -5,6 +5,7 @@ from unittest.mock import patch
 import pytest
 
 import app.agents.product_agent as pa
+import app.agents.product_rank as pr
 from app.agents.product_agent import Ranking
 
 
@@ -89,7 +90,7 @@ class TestFindProducts:
 
 class TestRankProducts:
     def _rank(self, ranking, results, prefs=None):
-        with patch.object(pa, "call_llm", return_value=ranking):
+        with patch.object(pr, "call_llm", return_value=ranking):
             return pa.rank_products({"search_results": results, "preferences": prefs or {}, "user_message": "x"})
 
     def test_exact_before_same_kind_and_other_kinds_dropped(self):
@@ -99,12 +100,12 @@ class TestRankProducts:
         assert [p["llm_tier"] for p in out["ranked_products"]] == [0, 1]
 
     def test_no_candidates_skips_the_llm(self):
-        with patch.object(pa, "call_llm") as call:
+        with patch.object(pr, "call_llm") as call:
             assert pa.rank_products({"search_results": []}) == {"ranked_products": []}
         call.assert_not_called()
 
     def test_single_unique_candidate_skips_the_llm(self):
-        with patch.object(pa, "call_llm") as call:
+        with patch.object(pr, "call_llm") as call:
             out = pa.rank_products({"search_results": [_product(1)], "preferences": {}, "user_message": "x"})
         call.assert_not_called()
         assert len(out["ranked_products"]) == 1
@@ -113,7 +114,7 @@ class TestRankProducts:
     def test_duplicate_titles_collapsed_before_llm_call(self):
         p1 = _product(1, name="boAt Wave Call Pro")
         p2 = {**_product(2), "name": "boAt Wave Call Pro"}  # same title, different id
-        with patch.object(pa, "call_llm") as call:
+        with patch.object(pr, "call_llm") as call:
             out = pa.rank_products({"search_results": [p1, p2], "preferences": {}, "user_message": "x"})
         call.assert_not_called()  # only 1 unique title → skipped
         assert len(out["ranked_products"]) == 1
@@ -139,7 +140,7 @@ class TestScore:
 
 class TestReplies:
     def _format(self, prefs, ranked, relaxed=()):
-        with patch.object(pa, "search_products", return_value=[]):
+        with patch.object(pr, "search_products", return_value=[]):
             return pa.format_recommendations(
                 {"preferences": prefs, "ranked_products": ranked, "relaxed_filters": list(relaxed)}
             )["final_response"]
@@ -167,7 +168,7 @@ class TestReplies:
 
     def test_brand_we_carry_outside_the_filters(self):
         ranked = [{**_product(1, brand="boAt"), "llm_tier": 1}]
-        with patch.object(pa, "search_products", return_value=[_product(9, brand="Sony")]):
+        with patch.object(pr, "search_products", return_value=[_product(9, brand="Sony")]):
             text = pa.format_recommendations(
                 {"preferences": {"product": "headphones", "brand": "Sony"}, "ranked_products": ranked}
             )
@@ -183,7 +184,7 @@ class TestReplies:
         "stocked,prefix", [([], "We don't carry Bose speaker."), ([_product(1)], "I couldn't find")]
     )
     def test_no_results(self, stocked, prefix):
-        with patch.object(pa, "search_products", return_value=stocked):
+        with patch.object(pr, "search_products", return_value=stocked):
             text = pa.respond_no_results({"preferences": {"product": "speaker", "brand": "Bose"}})["final_response"]
         assert text.startswith(prefix)
 
@@ -194,9 +195,9 @@ class TestReplies:
 
 def test_graph_end_to_end():
     prefs = pa.ProductSearch.model_validate({"product": "mouse", "features": ["wireless"]})
-    with patch.object(pa, "call_llm", side_effect=[prefs, Ranking(same_kind=[1], exact=[1])]), patch.object(
-        pa, "search_products", return_value=[_product(1)]
-    ):
+    with patch.object(pa, "call_llm", return_value=prefs), patch.object(
+        pr, "call_llm", return_value=Ranking(same_kind=[1], exact=[1])
+    ), patch.object(pa, "search_products", return_value=[_product(1)]):
         out = pa.product_agent_graph.invoke({"user_message": "wireless mouse", "preferences": {}})
     assert out["final_response"].startswith("Here's what I found:")
     assert out["preferences"]["features"] == ["wireless"]

@@ -1,208 +1,59 @@
+"""Product agent: search loop, graph nodes, and graph builder.
+
+Preferences schema  → app/agents/product_prefs.py
+Ranking/formatting  → app/agents/product_rank.py
+Q&A loop            → app/agents/product_qa.py
+"""
+
 import json
-import re
-from typing import List, Literal, Optional
+from typing import Literal, Optional
 
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
-from pydantic import BaseModel, Field, field_validator
 
+from app.agents.product_prefs import (  # noqa: F401 — re-exported for external callers
+    EMPTY_PREFERENCES,
+    FILTER_FIELDS,
+    LIST_REFERENCE,
+    PRICE_WORDS,
+    ProductSearch,
+    active_filters,
+    asks_about_shown,
+    closest_in_catalog,
+    ground_product,
+    merge_preferences,
+    names_a_search,
+    search_schema,
+)
+from app.agents.product_qa import product_qa_graph
+from app.agents.product_rank import (  # noqa: F401 — re-exported for external callers
+    Ranking,
+    _dedup_by_title,
+    _dedup_for_display,
+    format_recommendations,
+    order_by_score,
+    rank_products,
+    respond_no_results,
+    route_after_rank,
+    route_after_search,
+    score,
+)
 from app.agents.state import ProductInput, ProductOutput, ProductState, SearchInput, SearchOutput, SearchState
 from app.catalog.features import features_to_filters, match_attributes
-from app.catalog.runtime import catalog_blurb, fold_brand, get_catalog
-from app.catalog.schema import norm
-from app.tools.product_tools import search_products
+from app.catalog.runtime import catalog_blurb, get_catalog
 from app.core import config
-from app.search import hybrid
-from app.agents.product_qa import product_qa_graph
 from app.core.llm import call_llm
 from app.core.logger import get_logger, get_request_id
 from app.core.prompt_loader import load_prompt
+from app.search import hybrid
+from app.tools.product_tools import search_products
 
 logger = get_logger("app.agents.product_agent")
 
-# What we sell lives in the product_types table (ADR 0005): no catalog constants in code.
 CATALOG_BLURB = catalog_blurb()
 
-
-_COLOUR_WORDS = re.compile(
-    r"\b(?:black|white|silver|green|blue|red|grey|gray|gold|golden|pink|purple|rose"
-    r"|beige|brown|orange|yellow|navy|teal|maroon)\b"
-)
-
-
-def _title_key(p: dict) -> str:
-    """Normalized title for pre-ranking dedup — does NOT strip colours so the ranker sees distinct
-    colour variants as candidates (keeps cassette keys stable across colour-word changes)."""
-    return re.sub(r"[^a-z0-9]+", " ", (p.get("title") or p.get("name") or "").lower()).strip()
-
-
-def _display_key(p: dict) -> str:
-    """Normalized title for post-ranking display dedup — same normalization the eval runner uses,
-    stripping colour words so colour variants of the same model collapse to one card."""
-    raw = (p.get("title") or p.get("name") or "").lower()
-    return re.sub(r"[^a-z0-9]+", " ", _COLOUR_WORDS.sub(" ", raw)).strip()
-
-
-def _dedup_by_title(products: list) -> list:
-    seen: set = set()
-    out = []
-    for p in products:
-        k = _title_key(p)
-        if k not in seen:
-            seen.add(k)
-            out.append(p)
-    return out
-
-
-def _dedup_for_display(products: list) -> list:
-    """Like _dedup_by_title but strips colour words — removes colour-variant duplicates from the reply."""
-    seen: set = set()
-    out = []
-    for p in products:
-        k = _display_key(p)
-        if k not in seen:
-            seen.add(k)
-            out.append(p)
-    return out
-
-
-class ProductSearch(BaseModel):
-    """What this message changes in the shopper's search filters. Code merges it into the previous ones."""
-
-    product: Optional[str] = Field(None, description="the product: a type or kind from the list, or the shopper's word")
-    features: List[str] = Field(default_factory=list, description="features and specs asked for")
-    brand: Optional[str] = None
-    max_price: Optional[int] = Field(None, description="rupees")
-    min_price: Optional[int] = Field(None, description="rupees")
-    min_rating: Optional[float] = Field(None, description="out of 5")
-    not_carried: Optional[str] = Field(None, description="what they asked for, if we don't sell that kind of thing")
-    clear: List[str] = Field(
-        default_factory=list, description="filters the shopper drops: features, brand, prices, rating"
-    )
-
-    @field_validator("product", "brand", "not_carried", mode="before")
-    @classmethod
-    def _text_or_none(cls, value):
-        if not isinstance(value, str):
-            return None
-        # A malformed tool call can leak markup into a field ('"tablet" </Cat> <parameter=...'):
-        # keep the text before the first line break or tag.
-        text = re.split(r"[\n<]", value.strip(), maxsplit=1)[0]
-        return text.strip().strip("\"'").strip() or None
-
-    @field_validator("features", "clear", mode="before")
-    @classmethod
-    def _list(cls, value):
-        return [k.strip() for k in value if isinstance(k, str) and k.strip()] if isinstance(value, list) else []
-
-
-def search_schema():
-    return ProductSearch
-
-
-EMPTY_PREFERENCES = {
-    "product": None,
-    "features": [],
-    "brand": None,
-    "max_price": None,
-    "min_price": None,
-    "min_rating": None,
-}
-
-
-# Filters a shopper can drop, by name ("any brand" → clear brand). The product itself is replaced, not dropped.
-FILTER_FIELDS = ("features", "brand", "max_price", "min_price", "min_rating")
-
-
-def _different_product(old: Optional[str], new: str) -> bool:
-    """A product of another type ("earphones" after "smartwatch") starts a new search."""
-    if not old:
-        return False
-    catalog = get_catalog()
-    (a, _), (b, _) = catalog.resolve_product(old), catalog.resolve_product(new)
-    if a is not None and b is not None:
-        return a.name != b.name
-    return norm(old) != norm(new)
-
-
-def merge_preferences(previous: dict, patch: dict) -> dict:
-    """The conversation's filters, kept by code: the model only reports what the new message changes.
-
-    A different product starts fresh (the old brand, prices and features go, unless restated); `clear`
-    drops filters; new features are added to the ones already asked for.
-    """
-    merged = {**EMPTY_PREFERENCES, **{k: v for k, v in (previous or {}).items() if k in EMPTY_PREFERENCES}}
-    product = patch.get("product")
-    if product and _different_product(merged["product"], product):
-        merged = dict(EMPTY_PREFERENCES)
-    if product:
-        merged["product"] = product
-    for name in patch.get("clear") or []:
-        if name in FILTER_FIELDS:
-            merged[name] = [] if name == "features" else None
-    for name in ("brand", "max_price", "min_price", "min_rating"):
-        if patch.get(name) is not None:
-            merged[name] = patch[name]
-    have = list(merged["features"] or [])
-    merged["features"] = have + [f for f in patch.get("features") or [] if norm(f) not in {norm(h) for h in have}]
-    return merged
-
-
-def active_filters(prefs: dict) -> list:
-    """The filters shown as chips under the reply. Every chip but the product can be removed."""
-    if prefs.get("product"):
-        ptype, _ = get_catalog().resolve_product(prefs["product"])
-        category = get_catalog().resolve_category(prefs["product"]) if ptype is None else None
-        if category:
-            chips = [{"field": "category", "label": category, "removable": False}]
-        else:
-            chips = [{"field": "product", "label": prefs["product"], "removable": False}]
-    else:
-        chips = []
-    chips += [{"field": "features", "value": f, "label": f, "removable": True} for f in prefs.get("features") or []]
-    if prefs.get("brand"):
-        chips.append({"field": "brand", "label": prefs["brand"], "removable": True})
-    if prefs.get("max_price"):
-        chips.append({"field": "max_price", "label": f"under ₹{prefs['max_price']:,}", "removable": True})
-    if prefs.get("min_price"):
-        chips.append({"field": "min_price", "label": f"over ₹{prefs['min_price']:,}", "removable": True})
-    if prefs.get("min_rating"):
-        chips.append({"field": "min_rating", "label": f"{prefs['min_rating']:g}★ and up", "removable": True})
-    return chips
-
-
-def ground_product(patch: dict, message: str, previous: dict) -> dict:
-    """Check the model's product against the words the shopper actually used; the catalog decides.
-
-    - A first message whose product the model missed ("breville electric kettle" -> only a brand) gets
-      the product the message names, including one we don't sell ("iphone 15").
-    - A bare type where the message names one of its kinds ("cooking appliance" for "sandwich maker")
-      keeps the kind, so the search is as specific as the shopper was.
-    - A single bare word not in the catalog where the model hallucinated a different product is treated
-      as not_carried: "table" → not_carried="table" even if the model said "laptop stand".
-    """
-    import difflib
-
-    catalog = get_catalog()
-    named, kind, word = catalog.product_in(message)
-    if named is None:
-        # Guard: if the user's bare noun isn't in the catalog but the model extracted a product whose
-        # name doesn't appear in that word, the model is guessing — use the message word directly.
-        # Skip the guard for typos: "headfones" → "headphones" is close enough (ratio ≥ 0.7).
-        msg_word = message.strip().lower()
-        extracted = (patch.get("product") or "").lower()
-        if msg_word and " " not in msg_word and extracted and msg_word not in extracted:
-            best_ratio = max(difflib.SequenceMatcher(None, msg_word, w).ratio() for w in extracted.split())
-            if best_ratio < 0.7:
-                return {**patch, "product": None, "not_carried": msg_word}
-        return patch
-    product = patch.get("product")
-    if not product and not patch.get("not_carried") and not previous.get("product"):
-        return {**patch, "product": word}
-    ptype, pkind = catalog.resolve_product(product)
-    if ptype is not None and ptype.name == named.name and kind and not pkind:
-        return {**patch, "product": kind}
-    return patch
+# Keep the private alias so product_rank can import it without a cycle at module load time.
+_closest_in_catalog = closest_in_catalog
 
 
 def extract_preferences(state: ProductState) -> dict:
@@ -221,9 +72,6 @@ def extract_preferences(state: ProductState) -> dict:
     )
     out = ground_product(parsed.model_dump() if parsed is not None else {}, message, previous)
 
-    # Whether we sell something is decided by the catalog, not the model: a type we stock but don't
-    # sell (phones, laptops, tablets) gets its suggestion, and a "not carried" word that names a type
-    # we do sell (the model said we don't carry geysers) is searched for instead.
     ptype, _ = catalog.resolve_product(out.get("product"))
     claimed, _ = catalog.resolve_product(out.get("not_carried"))
     not_carried = None
@@ -237,12 +85,12 @@ def extract_preferences(state: ProductState) -> dict:
         out["product"] = out["not_carried"]
     nothing_asked = not any(out.get(k) for k in ("product", "features", "brand")) and not previous.get("product")
     if not_carried is None and nothing_asked and not out.get("not_carried"):
-        match = _closest_in_catalog(None, message)  # a need with no product word: "fuzz balls on sweaters"
+        match = closest_in_catalog(None, message)
         if match is not None:
             out["product"] = match["word"]
     if not_carried is not None and not_carried["suggestion"] is None:
-        match = _closest_in_catalog(out.get("not_carried"), message)
-        if match is not None:  # "lint remover" under a renamed type, "fuzz balls" -> lint remover
+        match = closest_in_catalog(out.get("not_carried"), message)
+        if match is not None:
             not_carried = None
             out["product"], out["not_carried"] = match["word"], None
     preferences = merge_preferences(state.get("preferences") or {}, out)
@@ -256,17 +104,6 @@ def extract_preferences(state: ProductState) -> dict:
         "relaxed_filters": [],
         "active_filters": [] if not_carried else active_filters(preferences),
     }
-
-
-def _closest_in_catalog(word: Optional[str], message: str) -> Optional[dict]:
-    """Before "we don't carry X" for something the catalog has no word for: is there a product that
-    means the same? Only with hybrid search on; the threshold is tuned on the dev queries."""
-    if config.PRODUCT_SEARCH != "hybrid":
-        return None
-    matches = [m for m in (hybrid.catalog_match(word), hybrid.catalog_match(message)) if m]
-    best = max(matches, key=lambda m: m["similarity"], default=None)
-    logger.info(f"request_id={get_request_id()} | not_carried check | {word!r} | closest={best}")
-    return best if best and best["similarity"] >= config.NOT_CARRIED_MIN_SIM else None
 
 
 def apply_filter_edit(state: ProductState) -> dict:
@@ -283,49 +120,11 @@ def apply_filter_edit(state: ProductState) -> dict:
     return {"preferences": prefs, "not_carried": None, "relaxed_filters": [], "active_filters": active_filters(prefs)}
 
 
-# A budget ("under 2000", "₹1500"); order ids like ORD-2005 are not prices.
-PRICE_WORDS = re.compile(
-    r"\b(?:under|below|above|over|less than|more than|budget|rs\.?)\b|₹|(?<![\w-])\d{3,}\b", re.IGNORECASE
-)
-# Pointing at the list on screen: "the first one", "which of these", "is it waterproof".
-LIST_REFERENCE = re.compile(
-    r"\b(?:first|second|third|1st|2nd|3rd|these|those|them|it|its|this one|that one|which one|which of)\b",
-    re.IGNORECASE,
-)
-
-
-def names_a_search(message: str) -> bool:
-    """Is this a new or refined search rather than a question about the cards on screen?
-
-    A brand or a budget always means a search ("what about Bajaj" shows Bajaj products, not the
-    Bajaj card). Otherwise a reference to the list means a question ("battery life of the third
-    one"), and a product word without one means a search ("philips air purifier").
-    """
-    message = message or ""
-    catalog = get_catalog()
-    words = re.findall(r"[a-z0-9+-]+", norm(message))
-    phrases = words + [f"{a} {b}" for a, b in zip(words, words[1:])]
-    if PRICE_WORDS.search(message) or any(fold_brand(p) in catalog.brands for p in phrases if len(fold_brand(p)) >= 2):
-        return True
-    if LIST_REFERENCE.search(message):
-        return False
-    return catalog.product_in(message)[0] is not None
-
-
-def asks_about_shown(message: str, model_says: bool, shown) -> bool:
-    """A question about the cards on screen rather than a search: the message points at the list
-    with a reference word ("first one", "these", "it") and names no search. model_says is kept
-    for API compatibility but ignored — the model gives false positives (e.g. "table" after mice)."""
-    if not shown or names_a_search(message):
-        return False
-    return bool(LIST_REFERENCE.search(message or ""))
-
-
 def route_entry(state: ProductState) -> Literal["edit", "qa", "extract"]:
     if state.get("filter_edit"):
         return "edit"
     if state.get("about_shown") and state.get("shown_products"):
-        return "qa"  # the router decided (asks_about_shown): the tool-using Q&A loop (ADR 0016)
+        return "qa"
     return "extract"
 
 
@@ -355,6 +154,9 @@ def route_after_extraction(state: ProductState) -> Literal["search", "ask", "una
     return "search" if has_signal else "ask"
 
 
+# ── Search loop ───────────────────────────────────────────────────────────────
+
+
 def _use_hybrid() -> bool:
     return config.PRODUCT_SEARCH == "hybrid" and hybrid.hybrid_available()
 
@@ -370,7 +172,6 @@ def search_filters(prefs: dict, message: str = "") -> dict:
     attributes, keywords = features_to_filters(ptype, prefs.get("features") or [])
     category = None
     if ptype is not None:
-        # "immersion rod" names the type and also its heater_type; the word itself is never a keyword.
         attributes = {**match_attributes(ptype, prefs["product"]), **attributes}
         if kind:
             attributes["kind"] = kind
@@ -394,9 +195,6 @@ def search_filters(prefs: dict, message: str = "") -> dict:
     }
 
 
-# ── Search loop: plan → search → (nothing found?) loosen → search … ──────────────
-# Optional filters, dropped one at a time (cumulatively) when a search finds nothing.
-# The product type is never dropped: showing a different kind of product is not a match.
 RELAXATION_ORDER = ["price", "brand", "attributes", "keywords"]
 
 
@@ -470,166 +268,7 @@ def build_search_loop():
 find_products = build_search_loop()
 
 
-class Ranking(BaseModel):
-    """1-based indices of the listed products."""
-
-    same_kind: List[int] = Field(default_factory=list, description="the kind of product asked for, any brand/spec")
-    exact: List[int] = Field(default_factory=list, description="of those, also matching brand, features and specs")
-
-
-def rank_products(state: ProductState) -> dict:
-    """LLM node: drop candidates that aren't what the shopper asked for, then order the rest."""
-    candidates = (state.get("search_results") or [])[:10]
-    if not candidates:
-        return {"ranked_products": []}
-    prefs = state.get("preferences") or {}
-    if config.PRODUCT_RANKER == "off":  # the search order as it is (evals measure retrieval this way)
-        return {
-            "ranked_products": _dedup_for_display([{**p, "llm_tier": 0, "score": score(p, prefs)} for p in candidates])[
-                :5
-            ]
-        }
-    deduped = _dedup_by_title(candidates)
-    if len(deduped) == 1:
-        # Skip the ranker when there's only one distinct product — it can only confirm it.
-        return {
-            "ranked_products": _dedup_for_display([{**deduped[0], "llm_tier": 0, "score": score(deduped[0], prefs)}])
-        }
-    listing = "\n".join(
-        f"{i}. {p['name'][:60]} | ₹{p['price']} | {p['rating']}★ | {p.get('brand') or 'N/A'}"
-        for i, p in enumerate(deduped, 1)
-    )
-    ranking = call_llm(
-        "product",
-        "rank_products",
-        [
-            SystemMessage(content=load_prompt("product_ranking")),
-            HumanMessage(content=f'User request: "{state.get("user_message", "")}"\n\nProducts:\n{listing}'),
-        ],
-        schema=Ranking,
-    )
-    if ranking is None:  # no usable answer: keep the search order, flagged as inexact
-        ranking = Ranking(same_kind=list(range(1, min(5, len(deduped)) + 1)))
-
-    exact = [i for i in ranking.exact if i in ranking.same_kind or not ranking.same_kind]
-    picked, seen = [], set()
-    for tier, indices in ((0, exact), (1, ranking.same_kind)):
-        for i in indices:
-            if 1 <= i <= len(deduped) and i not in seen:
-                seen.add(i)
-                picked.append({**deduped[i - 1], "llm_tier": tier, "score": score(deduped[i - 1], prefs)})
-    picked.sort(key=lambda p: (p["llm_tier"], -p["score"]))
-    if not picked and state.get("relaxed_filters"):
-        # The loop already widened the filters and says so in the reply; products of the requested
-        # type are what the shopper asked for, minus a spec ("usb hub with ethernet" -> usb hubs).
-        wanted = search_filters(prefs)["product_type"]
-        same_type = [p for p in deduped if wanted and p.get("type") == wanted]
-        picked = [{**p, "llm_tier": 1, "score": score(p, prefs)} for p in same_type]
-    return {"ranked_products": _dedup_for_display(picked)[:5]}
-
-
-def score(product: dict, prefs: dict) -> float:
-    """Three factors: rating, how well the price uses the budget, and match on brand and features."""
-    rating = (product.get("rating") or 0) / 5
-    budget = prefs.get("max_price")
-    if budget:
-        ratio = (product.get("price") or 0) / budget
-        price_fit = 0.0 if ratio > 1 else (1.0 if ratio >= 0.5 else 0.5)
-    else:
-        price_fit = 0.5
-    text = f"{product.get('name', '')} {product.get('brand', '')} {product.get('type', '')}".lower()
-    wanted = [w.lower() for w in [prefs.get("brand"), *(prefs.get("features") or [])] if w]
-    match = sum(w in text for w in wanted) / len(wanted) if wanted else 0.5
-    return round(0.5 * rating + 0.25 * price_fit + 0.25 * match, 3)
-
-
-def order_by_score(state: ProductState) -> dict:
-    """Ranking without the model, after a chip removal: the filters are the shopper's own, so every
-    result already is what they asked for; order them by rating, budget fit and feature match."""
-    prefs = state.get("preferences") or {}
-    scored = [{**p, "llm_tier": 0, "score": score(p, prefs)} for p in (state.get("search_results") or [])[:10]]
-    return {"ranked_products": _dedup_for_display(sorted(scored, key=lambda p: -p["score"]))[:5]}
-
-
-def route_after_search(state: ProductState) -> Literal["rank", "score"]:
-    return "score" if state.get("filter_edit") else "rank"
-
-
-def route_after_rank(state: ProductState) -> Literal["recommend", "no_results"]:
-    return "recommend" if state.get("ranked_products") else "no_results"
-
-
-def _label(prefs: dict) -> str:
-    return prefs.get("product") or (prefs.get("features") or [None])[0] or "products"
-
-
-def _stocks_brand(prefs: dict) -> bool:
-    """Do we sell this brand in this product type at all, ignoring every other filter?"""
-    product_type = search_filters(prefs)["product_type"]
-    return bool(search_products(brand=prefs["brand"], product_type=product_type, limit=1))
-
-
-def _brand_note(prefs: dict, shown: list) -> str:
-    """Say plainly when the brand asked for isn't in the results."""
-    brand = prefs.get("brand")
-    resolved = get_catalog().resolve_brand(brand) if brand else None
-    names = {brand.lower(), resolved[1].lower()} if resolved else {(brand or "").lower()}
-    if not brand or any((p.get("brand") or "").lower() in names for p in shown):
-        return ""
-    label = _label(prefs)
-    if _stocks_brand(prefs):
-        return (
-            f"I couldn't find {brand} {label} within your filters, so here are the closest options from other brands:\n"
-        )
-    return f"We don't carry {brand} {label}, so here are the closest options from other brands:\n"
-
-
-def differences(prefs: dict, shown: list, relaxed: list) -> list:
-    """How the shown products differ from the request, read off the products themselves, so a note
-    is true by construction: a budget note only when a shown product is over it, and so on. Features
-    can't be read off a product reliably, so they're named only when the search had to drop them."""
-    notes = []
-    budget = prefs.get("max_price")
-    if budget and any((p.get("price") or 0) > budget for p in shown):
-        notes.append(f"Some of these are over your ₹{budget:,} budget.")
-    floor = prefs.get("min_price")
-    if floor and any((p.get("price") or 0) < floor for p in shown):
-        notes.append(f"Some of these cost less than ₹{floor:,}.")
-    stars = prefs.get("min_rating")
-    if stars and any((p.get("rating") or 0) < stars for p in shown):
-        notes.append(f"Some of these are rated below {stars:g}★.")
-    features = prefs.get("features") or []
-    if features and ({"attributes", "keywords"} & set(relaxed)):
-        notes.append(f"The details don't confirm {', '.join(features)} for these.")
-    return notes
-
-
-def format_recommendations(state: ProductState) -> dict:
-    prefs = state.get("preferences") or {}
-    top3 = (state.get("ranked_products") or [])[:3]
-    relaxed = state.get("relaxed_filters") or []
-    # Say the results miss something only when the shown products show it (ADR 0020): the brand isn't
-    # among them, one is over budget, a feature had to be dropped. The search loop's history alone is no
-    # evidence (it reported "widened the price" when the price was never the problem), and neither is the
-    # ranker's `exact` list (empty in 65% of gpt-oss-20b's answers, matching results included).
-    notes = [n for n in [_brand_note(prefs, top3).strip(), *differences(prefs, top3, relaxed)] if n]
-    lines = ["\n".join(notes) + "\n" if notes else "Here's what I found:\n"]
-    for i, p in enumerate(top3, 1):
-        rating = f"{p['rating']:.1f}/5" if p.get("rating") is not None else "Not rated"
-        lines.append(f"{i}. **{p.get('title') or p['name']}** — {p.get('brand') or 'Unknown brand'}")
-        lines.append(f"   ₹{p['price']:,} · {rating}")
-        lines.append("")
-    shown = [{k: p.get(k) for k in ("product_id", "title", "brand", "price")} for p in top3]
-    return {"final_response": "\n".join(lines), "shown_products": shown}
-
-
-def respond_no_results(state: ProductState) -> dict:
-    prefs = state.get("preferences") or {}
-    label = _label(prefs)
-    reply = f"I couldn't find any {label} matching your request."
-    if prefs.get("brand") and not _stocks_brand(prefs):
-        reply = f"We don't carry {prefs['brand']} {label}. " + reply
-    return {"final_response": reply + " Try a different budget, brand or product."}
+# ── Main product agent graph ──────────────────────────────────────────────────
 
 
 def build_product_agent_graph():

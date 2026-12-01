@@ -6,6 +6,7 @@ from unittest.mock import patch
 from prometheus_client import REGISTRY
 
 import app.agents.product_agent as pa
+import app.agents.product_rank as pr
 import app.agents.router as router
 from app.agents.router import RouteDecision
 
@@ -81,8 +82,10 @@ def test_a_refused_confirm_is_a_single_reply(client):
 
 def test_chips_come_back_and_removing_one_skips_every_model_call(client, yaml_catalog):
     with patch.object(router, "call_llm", return_value=RouteDecision(intent="product")), patch.object(
-        pa, "call_llm", side_effect=[pa.ProductSearch(product="mouse", brand="Logitech"), pa.Ranking(same_kind=[1])]
-    ), patch.object(pa, "search_products", return_value=[MOUSE]):
+        pa, "call_llm", return_value=pa.ProductSearch(product="mouse", brand="Logitech")
+    ), patch.object(pr, "call_llm", return_value=pa.Ranking(same_kind=[1])), patch.object(
+        pa, "search_products", return_value=[MOUSE]
+    ):
         first = client.post("/chat", json={"message": "logitech mouse"}, headers={"x-user-id": "chip-user"}).json()
     assert [c["label"] for c in first["active_filters"]] == ["mouse", "Logitech"]
 

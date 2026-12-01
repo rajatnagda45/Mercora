@@ -59,6 +59,10 @@ def yaml_catalog():
     """Patch the runtime catalog everywhere search reads it."""
     catalog = build_test_catalog()
     with patch("app.agents.product_agent.get_catalog", return_value=catalog), patch(
+        "app.agents.product_prefs.get_catalog", return_value=catalog
+    ), patch("app.agents.product_rank.get_catalog", return_value=catalog), patch(
+        "app.catalog.runtime.get_catalog", return_value=catalog
+    ), patch(
         "app.tools.product_tools.get_catalog", return_value=catalog
     ):
         yield catalog

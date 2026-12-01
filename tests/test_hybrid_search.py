@@ -9,6 +9,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 import app.agents.product_agent as pa
+import app.agents.product_rank as pr
 from app.agents.state import ProductState
 from app.core import config
 from app.search import embeddings, hybrid
@@ -152,7 +153,7 @@ class TestRankerOff:
     def test_keeps_the_search_order_without_a_model_call(self, monkeypatch):
         monkeypatch.setattr(config, "PRODUCT_RANKER", "off")
         candidates = [{"product_id": f"P{i}", "name": f"n{i}", "price": 100, "rating": 4.0} for i in range(7)]
-        with patch.object(pa, "call_llm") as llm:
+        with patch.object(pr, "call_llm") as llm:
             out = pa.rank_products(ProductState(search_results=candidates, preferences={}))
         llm.assert_not_called()
         assert [p["product_id"] for p in out["ranked_products"]] == ["P0", "P1", "P2", "P3", "P4"]
@@ -526,7 +527,7 @@ class TestRankerAfterWidening:
         state = ProductState(
             search_results=candidates, preferences={"product": "usb hub"}, relaxed_filters=relaxed, user_message="x"
         )
-        with patch.object(pa, "call_llm", return_value=ranking):
+        with patch.object(pr, "call_llm", return_value=ranking):
             return pa.rank_products(state)["ranked_products"]
 
     def test_requested_type_is_shown_when_the_ranker_rejects_a_widened_search(self):
